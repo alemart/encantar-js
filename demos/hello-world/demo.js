@@ -79,9 +79,12 @@ async function startARSession()
 function animate(time, frame)
 {
     const session = frame.session;
-    const deltaTime = session.time.delta; // given in seconds
+    const deltaTime = session.time.delta;
+    const canvas = session.viewport.canvas;
 
     mix(frame);
+    update(deltaTime, session);
+    render(canvas);
 
     session.requestAnimationFrame(animate);
 }
@@ -101,7 +104,7 @@ function mix(frame)
                 const viewMatrix = result.viewer.pose.viewMatrix;
                 const modelMatrix = trackable.pose.transform.matrix;
 
-                doSomethingWith(projectionMatrix, viewMatrix, modelMatrix);
+                align(projectionMatrix, viewMatrix, modelMatrix);
                 return true;
             }
         }
@@ -111,34 +114,21 @@ function mix(frame)
 }
 
 /**
- * Template function
- * @param {SpeedyMatrix} projectionMatrix
- * @param {SpeedyMatrix} viewMatrix
- * @param {SpeedyMatrix} modelMatrix
- * @returns {void}
- */
-function doSomethingWith(projectionMatrix, viewMatrix, modelMatrix)
-{
-    /*
-    console.log('projectionMatrix', projectionMatrix.toString());
-    console.log('viewMatrix', viewMatrix.toString());
-    console.log('modelMatrix', modelMatrix.toString());
-    */
-}
-
-/**
  * Start the Demo
  * @returns {void}
  */
 function main()
 {
-    startARSession().then(session => {
+    Promise.resolve()
+    .then(() => preload())
+    .then(() => startARSession())
+    .then(session => {
 
-        const canvas = session.viewport.canvas; // render your virtual scene on this <canvas>
-
+        init(session);
         session.requestAnimationFrame(animate); // start the animation loop
 
-    }).catch(error => {
+    })
+    .catch(error => {
 
         alert(error.message);
 
@@ -146,5 +136,73 @@ function main()
 }
 
 document.addEventListener('DOMContentLoaded', main);
+
+// -----------------------------------------------------------------------------
+// Below you'll find template functions. You're supposed to fill them in.
+// -----------------------------------------------------------------------------
+
+/**
+ * Align the virtual scene to the physical scene
+ * @param {SpeedyMatrix} projectionMatrix
+ * @param {SpeedyMatrix} viewMatrix
+ * @param {SpeedyMatrix} modelMatrix
+ * @returns {void}
+ */
+function align(projectionMatrix, viewMatrix, modelMatrix)
+{
+    // Use the provided matrices to align your virtual scene to the physical scene
+
+    /*
+    console.log('projectionMatrix', projectionMatrix.toString());
+    console.log('viewMatrix', viewMatrix.toString());
+    console.log('modelMatrix', modelMatrix.toString());
+
+    // How to read a matrix:
+    const entries = modelMatrix.read(); // entries in column-major format as an array of numbers
+    console.log(entries);
+
+    // For more information about SpeedyMatrix, check the API Reference
+    */
+}
+
+/**
+ * Render the virtual scene
+ * @param {HTMLCanvasElement} canvas
+ * @returns {void}
+ */
+function render(canvas)
+{
+    // Render your virtual scene to the provided <canvas>
+}
+
+/**
+ * Update the virtual scene
+ * @param {number} deltaTime seconds since the last frame
+ * @param {Session} session AR session
+ * @returns {void}
+ */
+function update(deltaTime, session)
+{
+    // Update the elements of your virtual scene
+}
+
+/**
+ * Initialize the virtual scene
+ * @param {Session} session AR session
+ * @returns {void}
+ */
+function init(session)
+{
+    // Initialize your virtual scene
+}
+
+/**
+ * Preload the virtual scene
+ * @returns {Promise<void>}
+ */
+async function preload()
+{
+    // Preload libraries and data such as 3D models and sounds
+}
 
 })();
