@@ -20,7 +20,9 @@
  * A pose represents a position and an orientation in 3D space
  */
 
+import { Quaternion } from './quaternion';
 import { Transform } from './transform';
+import { Vector3 } from './vector3';
 
 
 
@@ -36,11 +38,28 @@ export class Pose
 
     /**
      * Constructor
-     * @param transform usually a rigid transform in a 3D space (e.g., world space, viewer space or other)
+     * @param transform a rigid transform in a 3D space (e.g., world space, viewer space or other)
      */
     constructor(transform: Transform)
     {
+        // no validation: ensuring that scale is vec3(1.0) requires decomposing the transform
         this._transform = transform;
+    }
+
+    /**
+     * The position represented by the pose
+     */
+    get position(): Vector3
+    {
+        return this._transform.position;
+    }
+
+    /**
+     * The orientation represented by the pose
+     */
+    get orientation(): Quaternion
+    {
+        return this._transform.orientation;
     }
 
     /**
