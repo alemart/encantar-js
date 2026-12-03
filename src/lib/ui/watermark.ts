@@ -46,8 +46,8 @@
 import { Nullable } from '../utils/utils';
 import { AR_FLAGS } from '../utils/metadata';
 
-const WATERMARK_CONTENT = '<svg width="96" height="48" xmlns="http://www.w3.org/2000/svg"><text x="8" y="31" fill="currentColor" font-family="sans-serif" font-weight="bold" font-size="10px" text-decoration="none">Made with</text><text x="8" y="43" fill="currentColor" font-family="sans-serif" font-weight="bold" font-size="14px" text-decoration="underline">encantar.js</text></svg>';
-const WATERMARK_COLOR = `rgba(255, 255, 255, 0.5)`;
+const WATERMARK_CONTENT = '<svg width="96" height="48" xmlns="http://www.w3.org/2000/svg"><text x="8" y="12" fill="currentColor" font-family="sans-serif" font-weight="bold" font-size="10px" text-decoration="underline">Made with</text><text x="8" y="25" fill="currentColor" font-family="sans-serif" font-weight="bold" font-size="14px" text-decoration="underline">encantar.js</text></svg>';
+const WATERMARK_COLOR = `rgba(255, 255, 255, 0.8)`;
 const WATERMARK_HIGHLIGHTED_COLOR = `rgba(255, 215, 0, 0.8)`;
 
 const ABOUT_BACKGROUND_COLOR = 'whitesmoke';
@@ -58,16 +58,17 @@ const ABOUT_SECONDARY_HIGHLIGHTED_COLOR = 'black';
 const ABOUT_TEXT_COLOR = '#333';
 const ABOUT_TEXT_SIZE = '16px';
 const ABOUT_FONT_FAMILY = 'sans-serif';
-const ABOUT_WEBSITE = 'https://github.com/alemart/encantar-js';
+const ABOUT_LINK_STYLE = `color:${ABOUT_PRIMARY_COLOR};text-decoration:underline`;
 
-const ABOUT_ICON = '&#x1F9D9;&#x200D;&#x2642;';
-const ABOUT_TITLE = ABOUT_ICON + '<br>encantar.js';
-const ABOUT_SUBTITLE = 'GPU-accelerated Augmented Reality library for the web';
-const ABOUT_COPYRIGHT = 'Copyright (C) 2022-2026 Alexandre Martins'.replace('(C)', '&copy;');
-const ABOUT_LEGAL = `This work is made with <a href="${ABOUT_WEBSITE}" rel="external" style="color:${ABOUT_PRIMARY_COLOR};text-decoration:underline">encantar.js</a>, a free and open-source library for creating Augmented Reality experiences for the web. You can redistribute it under the terms of the <a href="https://www.gnu.org/licenses" rel="license" style="color:${ABOUT_PRIMARY_COLOR};text-decoration:underline">GNU General Public License version 3</a>. This library is provided "AS IS", WITHOUT ANY WARRANTY.`;
-const ABOUT_SUPPLEMENT = 'With encantar.js, a modern web browser is all you need to experience Augmented Reality (AR). Discover how you too can create magical AR content that works everywhere, with no need to download apps!';
-const ABOUT_PRIMARY_ACTION = 'Show me';
-const ABOUT_SECONDARY_ACTION = 'Not now';
+const ABOUT_WEBSITE = 'https://alemart.github.io/encantar-js';
+const ABOUT_TITLE = `<a href="${ABOUT_WEBSITE}" rel="external" style="${ABOUT_LINK_STYLE}">encantar.js</a>`;
+const ABOUT_SUBTITLE = 'Open Source WebAR library';
+const ABOUT_COPYRIGHT = 'Copyright (C) 2022-2026 Alexandre Martins';
+const ABOUT_LEGAL = `This AR work is made with <a href="${ABOUT_WEBSITE}" rel="external" style="${ABOUT_LINK_STYLE}">encantar.js Hobby Edition</a>, a GPU-accelerated Augmented Reality library for the web licensed under the <a href="https://www.gnu.org/licenses" rel="license" style="${ABOUT_LINK_STYLE}">GNU General Public License version 3</a> (GPL). encantar.js is created by <a href="https://github.com/alemart" rel="external" style="${ABOUT_LINK_STYLE}">Alexandre Martins</a> using computer vision.`;
+const ABOUT_SUPPLEMENT = `With a <a href="${ABOUT_WEBSITE}" rel="external" style="${ABOUT_LINK_STYLE}">Professional License</a>, you may remove this notice and use the library in proprietary software, unbound by the terms of the GPL.`;
+const ABOUT_ACTION = 'OK';
+//const ABOUT_PRIMARY_ACTION = 'Tell me more';
+//const ABOUT_SECONDARY_ACTION = 'Not now';
 
 /**
  * About box
@@ -98,6 +99,7 @@ class AboutBox
     init(parent: Node): void
     {
         this._parent = parent;
+        this._nudge();
     }
 
     /**
@@ -163,12 +165,13 @@ class AboutBox
         const firstParagraph = document.createElement('p');
         const secondParagraph = document.createElement('p');
         const buttonWrapper = document.createElement('div');
-        const quitButton = document.createElement('button');
-        const infoButton = document.createElement('button');
+        const button = document.createElement('button');
+        /*const quitButton = document.createElement('button');
+        const infoButton = document.createElement('button');*/
 
         dialog.style.width = '67%';
         dialog.style.minWidth = '300px';
-        dialog.style.maxWidth = '800px';
+        dialog.style.maxWidth = '700px';
         dialog.style.borderRadius = '8px';
         dialog.style.border = 'none';
         dialog.style.backgroundColor = ABOUT_BACKGROUND_COLOR;
@@ -192,16 +195,16 @@ class AboutBox
         title.innerHTML = ABOUT_TITLE;
         wrapper.appendChild(title);
 
-        subtitle.style.fontSize = '1.35em';
+        subtitle.style.fontSize = '1.5em';
         subtitle.style.color = ABOUT_PRIMARY_COLOR;
-        subtitle.style.margin = '4px 0';
+        subtitle.style.margin = '4px 0 0 0';
         subtitle.innerHTML = ABOUT_SUBTITLE;
         wrapper.appendChild(subtitle);
 
-        copyright.style.fontSize = '1.1em';
+        copyright.style.fontSize = '1.0em';
         copyright.style.color = ABOUT_PRIMARY_COLOR;
-        copyright.style.margin = '4px 0';
-        copyright.innerHTML = ABOUT_COPYRIGHT;
+        copyright.style.margin = '4px 0 0 0';
+        copyright.innerHTML = ABOUT_COPYRIGHT.replace('(C)', '&copy;');
         wrapper.appendChild(copyright);
 
         textWrapper.style.padding = '8px 0';
@@ -211,7 +214,7 @@ class AboutBox
         firstParagraph.innerHTML = ABOUT_LEGAL;
         textWrapper.appendChild(firstParagraph);
 
-        secondParagraph.innerText = ABOUT_SUPPLEMENT;
+        secondParagraph.innerHTML = ABOUT_SUPPLEMENT;
         textWrapper.appendChild(secondParagraph);
 
         buttonWrapper.style.display = 'flex';
@@ -224,6 +227,25 @@ class AboutBox
             el.style.border = '2px solid ' + border;
         });
 
+        button.style.cursor = 'pointer';
+        button.style.fontSize = ABOUT_TEXT_SIZE;
+        button.style.fontWeight = 'bold';
+        button.style.fontFamily = ABOUT_FONT_FAMILY;
+        button.style.color = ABOUT_SECONDARY_COLOR;
+        button.style.backgroundColor = ABOUT_PRIMARY_COLOR;
+        button.style.border = '2px solid ' + ABOUT_PRIMARY_COLOR;
+        button.style.padding = '12px 24px';
+        button.style.outline = 'none';
+        (button.style as any)['-webkit-tap-highlight-color'] = 'transparent';
+        button.innerText = ABOUT_ACTION;
+        button.setAttribute('autofocus', '');
+        button.addEventListener('click', () => dialog.close());
+        button.addEventListener('pointerdown', highlight(button, ABOUT_PRIMARY_HIGHLIGHTED_COLOR, ABOUT_SECONDARY_HIGHLIGHTED_COLOR, ABOUT_PRIMARY_HIGHLIGHTED_COLOR));
+        button.addEventListener('pointerup', highlight(button, ABOUT_PRIMARY_COLOR, ABOUT_SECONDARY_COLOR, ABOUT_PRIMARY_COLOR));
+        button.addEventListener('pointerleave', highlight(button, ABOUT_PRIMARY_COLOR, ABOUT_SECONDARY_COLOR, ABOUT_PRIMARY_COLOR));
+        buttonWrapper.appendChild(button);
+
+        /*
         infoButton.style.cursor = 'pointer';
         infoButton.style.fontSize = ABOUT_TEXT_SIZE;
         infoButton.style.fontWeight = 'bold';
@@ -259,8 +281,22 @@ class AboutBox
         quitButton.addEventListener('pointerup', highlight(quitButton, ABOUT_SECONDARY_COLOR, ABOUT_PRIMARY_COLOR, ABOUT_PRIMARY_COLOR));
         quitButton.addEventListener('pointerleave', highlight(quitButton, ABOUT_SECONDARY_COLOR, ABOUT_PRIMARY_COLOR, ABOUT_PRIMARY_COLOR));
         buttonWrapper.appendChild(quitButton);
+        */
 
         return dialog;
+    }
+
+    /**
+     * Nudge
+     * @param ttl in ms
+     */
+    private _nudge(ttl = 28800000): void
+    {
+        // I don't like to nudge, but let's do it anyway
+        if(!(AR_FLAGS & 1) && Math.abs(2 * Math.max(0, Date.now() - (+localStorage.getItem('nudge')! || 0)) - ttl) >= ttl) {
+            localStorage.setItem('nudge', String(Date.now()));
+            this.show();
+        }
     }
 }
 
