@@ -32,7 +32,7 @@
                 <!-- Use a webcam -->
                 <ar-camera-source></ar-camera-source>
 
-                <!-- Use a video element (see <a-assets>) -->
+                <!-- Use a video element -->
                 <!--
                 <ar-video-source video="#my-video"></ar-video-source>
                 -->
@@ -83,51 +83,51 @@
             <!-- A 3D camera adapted for AR -->
             <ar-camera></ar-camera>
 
+            <!-- Light -->
+            <a-light type="ambient" intensity="3.1416"></a-light>
+
             <!-- The mage -->
             <ar-root reference-image="mage">
-
-                <!-- Switch from top view to front view -->
-                <a-entity rotation="-90 0 0" position="0 -0.8 0">
-
-                    <!-- Light -->
-                    <a-light type="ambient" intensity="3.1416"></a-light>
+                <a-entity position="0 -0.8 0">
 
                     <!-- 3D model -->
                     <a-entity
                         gltf-model="#mage-model" gltf-anim="clip: Idle"
-                        rotation="90 0 0" scale="0.7 0.7 0.7">
+                        scale="0.7 0.7 0.7">
                     </a-entity>
 
                     <!-- Magic circle -->
-                    <a-plane width="4" height="4"
+                    <a-plane width="4" height="4" rotation="-90 0 0"
                         material="src: #magic-circle; color: #beefff; side: double; shader: flat; transparent: true; opacity: 1"
                         animation="property: object3D.rotation.z; from: 360; to: 0; dur: 8000; loop: true; easing: linear">
                     </a-plane>
 
                 </a-entity>
-
             </ar-root>
 
             <!-- The cat -->
             <ar-root reference-image="cat">
-                <a-entity rotation="-90 0 0" position="0 -0.8 0">
-                    <a-light type="ambient" intensity="1.0"></a-light>
+                <a-entity position="0 -0.8 0">
 
+                    <!-- 3D model -->
                     <a-entity
                         gltf-model="#cat-model" gltf-anim="clip: Cheer"
-                        rotation="90 0 0" scale="0.7 0.7 0.7">
+                        scale="0.7 0.7 0.7">
                     </a-entity>
 
-                    <a-plane width="4" height="4"
+                    <!-- Magic circle -->
+                    <a-plane width="4" height="4" rotation="-90 0 0"
                         material="src: #magic-circle; color: #ffa; side: double; shader: flat; transparent: true; opacity: 1"
                         animation="property: object3D.rotation.z; from: 360; to: 0; dur: 8000; loop: true; easing: linear">
                     </a-plane>
 
-                    <a-entity position="0 -0.5 2">
-                        <a-plane width="3" height="1.5" rotation="90 0 0"
+                    <!-- 3D label -->
+                    <a-entity position="0 2 0.5">
+                        <a-plane width="3" height="1.5"
                             material="src: #it-works; color: #fff; side: double; shader: flat; transparent: true; opacity: 1">
                         </a-plane>
                     </a-entity>
+
                 </a-entity>
             </ar-root>
 
@@ -137,12 +137,6 @@
                 <a-asset-item id="mage-model" src="../assets/mage.glb"></a-asset-item>
                 <img id="magic-circle" src="../assets/magic-circle.png">
                 <img id="it-works" src="../assets/it-works.png">
-                <!--
-                <video id="my-video" hidden muted loop playsinline autoplay>
-                    <source src="../assets/my-video.webm" type="video/webm" />
-                    <source src="../assets/my-video.mp4" type="video/mp4" />
-                </video>
-                -->
             </a-assets>
 
         </a-scene>
