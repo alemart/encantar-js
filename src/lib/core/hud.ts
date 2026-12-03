@@ -138,13 +138,6 @@ export class HUD
         this.#fullscreenButton.init(parent, wantFullscreenButton);
         this.#watermark.init(parent);
 
-        for(const element of parent.children as any as HTMLElement[]) {
-            if(element.style.getPropertyValue('pointer-events') == '')
-                element.style.pointerEvents = 'auto'; // accept pointer input
-            if(element.style.getPropertyValue('z-index') == '')
-                element.style.zIndex = '1000000';
-        }
-
         const container = this._container;
         container.style.position = 'absolute';
         container.style.left = container.style.top = '0px';
@@ -152,6 +145,18 @@ export class HUD
         container.style.padding = container.style.margin = '0px';
         container.style.zIndex = String(zIndex);
         container.style.userSelect = 'none';
+        container.style.setProperty('pointer-events', 'none', 'important');
+
+        for(const container of [this._internalContainer, this._container]) {
+            for(const element of container.children as any as HTMLElement[]) {
+                if(element.style.getPropertyValue('pointer-events') == '')
+                    element.style.setProperty('pointer-events', 'auto', 'important'); // accept pointer input
+                if(container === this._internalContainer) {
+                    const z = Math.max(1000000, zIndex + 1);
+                    element.style.setProperty('z-index', String(z));
+                }
+            }
+        }
 
         this._visible = true;
     }

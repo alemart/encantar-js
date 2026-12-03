@@ -112,27 +112,16 @@ export class PointerSource implements Source
     _setViewport(viewport: Viewport | null): void
     {
         // unlink previous viewport, if any
-        if(this._viewport !== null) {
-            this._viewport.hud.container.style.removeProperty('pointer-events');
-            this._viewport._subContainer.style.removeProperty('pointer-events');
-            this._viewport.container.style.removeProperty('pointer-events');
-            this._viewport.canvas.style.removeProperty('pointer-events');
+        if(this._viewport !== null)
             this._removeEventListeners(this._viewport.canvas);
-        }
 
         // link new viewport, if any
         if((this._viewport = viewport) !== null) {
             this._addEventListeners(this._viewport.canvas);
-            this._viewport.canvas.style.pointerEvents = 'auto';
-            this._viewport.container.style.pointerEvents = 'none';
-            this._viewport._subContainer.style.pointerEvents = 'none';
-            this._viewport.hud.container.style.pointerEvents = 'none';
 
-            // Make HUD elements accept pointer events
-            for(const element of this._viewport.hud.container.children as any as HTMLElement[]) {
-                if(element.style.getPropertyValue('pointer-events') == '')
-                    element.style.pointerEvents = 'auto';
-            }
+            // this shouldn't happen
+            if(this._viewport.canvas.style.pointerEvents !== 'auto')
+                Utils.warning(`Unsuitable pointer-events for viewport.canvas: "${this._viewport.canvas.style.pointerEvents}"`);
         }
     }
 

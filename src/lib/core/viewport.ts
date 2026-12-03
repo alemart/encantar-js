@@ -171,6 +171,8 @@ class ViewportContainers
     {
         this._container.style.touchAction = 'none';
         this._container.style.backgroundColor = 'black';
+        this._container.style.setProperty('pointer-events', 'none', 'important');
+        this._subContainer.style.setProperty('pointer-events', 'none', 'important');
     }
 
     /**
@@ -178,6 +180,8 @@ class ViewportContainers
      */
     release(): void
     {
+        this._subContainer.style.removeProperty('pointer-events');
+        this._container.style.removeProperty('pointer-events');
         this._container.style.removeProperty('background-color');
         this._container.style.removeProperty('touch-action');
     }
@@ -225,6 +229,7 @@ class ViewportCanvases
         );
 
         this._foregroundCanvas.style.background = 'transparent';
+        this._foregroundCanvas.style.setProperty('pointer-events', 'auto', 'important'); // accept pointer input
 
         this._backgroundCanvas = this._styleCanvas(
             this._createCanvas(initialSize),
@@ -302,13 +307,15 @@ class ViewportCanvases
      */
     private _styleCanvas(canvas: HTMLCanvasElement, zIndex: number): HTMLCanvasElement
     {
-        canvas.style.position = 'absolute';
-        canvas.style.left = '0px';
-        canvas.style.top = '0px';
-        canvas.style.width = '100%';
-        canvas.style.height = '100%';
-        canvas.style.zIndex = String(zIndex);
-        canvas.style.objectFit = 'unset';
+        const style = canvas.style;
+
+        style.position = 'absolute';
+        style.left = '0px';
+        style.top = '0px';
+        style.width = '100%';
+        style.height = '100%';
+        style.zIndex = String(zIndex);
+        style.objectFit = 'unset';
 
         return canvas;
     }
