@@ -35,7 +35,7 @@ import { AR_WEBSITE } from './utils/metadata';
 // Display a notice
 Utils.log(
     `encantar.js Free Edition version ${Utils.engineVersion}. ` +
-    `GPU-accelerated Augmented Reality for the web by Alexandre Martins. ` +
+    `GPU-accelerated Augmented Reality library for the web by Alexandre Martins. ` +
     AR_WEBSITE
 );
 
