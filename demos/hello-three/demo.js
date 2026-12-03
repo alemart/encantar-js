@@ -14,16 +14,11 @@ import { encantar, ARDemo } from 'three-with-encantar';
  */
 class Utils
 {
-    static async loadGLTF(filepath, yAxisIsUp = true)
+    static _gltfLoader = new GLTFLoader();
+
+    static loadGLTF(filepath)
     {
-        const loader = new GLTFLoader();
-        const gltf = await loader.loadAsync(filepath);
-
-        // glTF defines +y as up. We expect +z to be up (when XY is the ground plane)
-        if(yAxisIsUp)
-            gltf.scene.rotateX(Math.PI / 2);
-
-        return gltf;
+        return Utils._gltfLoader.loadAsync(filepath);
     }
 
     static createAnimationAction(gltf, name = null, loop = THREE.LoopRepeat)
@@ -57,12 +52,6 @@ class Utils
         const mesh = new THREE.Mesh(geometry, material);
 
         return mesh;
-    }
-
-    static switchToFrontView(ar)
-    {
-        // top view is the default
-        ar.root.rotation.set(-Math.PI / 2, 0, 0);
     }
 
     static referenceImageName(ar)
@@ -188,11 +177,6 @@ class EnchantedDemo extends ARDemo
     init()
     {
         const ar = this.ar;
-
-        // Change the point of view. All virtual objects are descendants of
-        // ar.root, a node that is automatically aligned to the physical scene.
-        // Adjusting ar.root will adjust all virtual objects.
-        Utils.switchToFrontView(ar);
         ar.root.position.set(0, -0.8, 0);
 
         // Initialize objects
@@ -241,6 +225,7 @@ class EnchantedDemo extends ARDemo
         magicCircle.material.transparent = true;
         magicCircle.material.opacity = 1;
         magicCircle.scale.set(4, 4, 1);
+        magicCircle.rotation.set(-Math.PI / 2, 0, 0);
 
         // make it a child of ar.root
         const ar = this.ar;
@@ -255,9 +240,8 @@ class EnchantedDemo extends ARDemo
         const text = Utils.createImagePlane('../assets/it-works.png');
         text.material.transparent = true;
         text.material.opacity = 1;
-        text.position.set(0, -0.5, 2);
+        text.position.set(0, 2, 0.5);
         text.scale.set(3, 1.5, 1);
-        text.rotateX(Math.PI / 2);
 
         const ar = this.ar;
         ar.root.add(text);
