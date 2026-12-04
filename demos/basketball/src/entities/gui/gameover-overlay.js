@@ -36,53 +36,58 @@ export class GameOverOverlay extends GUIControl
         const rank = new BABYLON.GUI.TextBlock('rank');
         const message = new BABYLON.GUI.TextBlock('message');
         const circle = new BABYLON.GUI.Ellipse();
+        const circleShadow = new BABYLON.GUI.Ellipse();
+        const highlightColor = '#fff780';
+        const defaultColor = 'white';
+        const shadowColor = 'rgba(0, 0, 0, 0.8)';
 
         container.background = 'rgba(51, 51, 76, 0.75)';
         container.zIndex = 1;
 
-        title.textHorizontalAlignment = BABYLON.GUI.Control.HORIZONTAL_ALIGNMENT_CENTER;
-        title.textVerticalAlignment = BABYLON.GUI.Control.VERTICAL_ALIGNMENT_CENTER;
         title.text = 'Rank';
-        title.color = 'white';
-        title.fontFamily = 'sans-serif';
+        title.color = defaultColor;
         title.fontStyle = 'bold';
         title.fontSize = 80;
         title.top = '-192px';
         title.left = '0px';
-        title.resizeToFit = true;
-        container.addControl(title);
 
-        rank.horizontalAlignment = BABYLON.GUI.Control.HORIZONTAL_ALIGNMENT_CENTER;
-        rank.verticalAlignment = BABYLON.GUI.Control.VERTICAL_ALIGNMENT_CENTER;
         rank.text = '';
-        rank.color = 'white';
-        rank.fontFamily = 'sans-serif';
+        rank.color = highlightColor;
         rank.fontStyle = 'bold';
-        rank.fontSize = 112;
-        rank.resizeToFit = true;
-        container.addControl(rank);
+        rank.fontSize = 96;
 
-        circle.horizontalAlignment = BABYLON.GUI.Control.HORIZONTAL_ALIGNMENT_CENTER;
-        circle.verticalAlignment = BABYLON.GUI.Control.VERTICAL_ALIGNMENT_CENTER;
-        circle.width = '192px';
-        circle.height = circle.width;
-        circle.color = 'white';
-        circle.thickness = 16;
-        container.addControl(circle);
-
-        message.horizontalAlignment = BABYLON.GUI.Control.HORIZONTAL_ALIGNMENT_CENTER;
-        message.verticalAlignment = BABYLON.GUI.Control.VERTICAL_ALIGNMENT_CENTER;
         message.text = '';
         message.textWrapping = true;
-        message.color = 'white';
-        message.fontFamily = 'sans-serif';
+        message.color = defaultColor;
         message.fontSize = 56;
         message.top = '192px';
         message.left = '0px';
         message.paddingLeft = '10%';
         message.paddingRight = '10%';
-        message.resizeToFit = true;
-        container.addControl(message);
+
+        for(const text of [title, rank, message]) {
+            text.textHorizontalAlignment = BABYLON.GUI.Control.HORIZONTAL_ALIGNMENT_CENTER;
+            text.textVerticalAlignment = BABYLON.GUI.Control.VERTICAL_ALIGNMENT_CENTER;
+            text.fontFamily = 'sans-serif';
+            text.shadowOffsetX = 2;
+            text.shadowOffsetY = 4;
+            text.shadowColor = shadowColor;
+            text.resizeToFit = true;
+            container.addControl(text);
+        }
+
+        circle.color = highlightColor;
+        circleShadow.color = shadowColor;
+        circleShadow.top = '4px';
+        circleShadow.left = '2px';
+
+        for(const element of [circleShadow, circle]) {
+            element.horizontalAlignment = BABYLON.GUI.Control.HORIZONTAL_ALIGNMENT_CENTER;
+            element.verticalAlignment = BABYLON.GUI.Control.VERTICAL_ALIGNMENT_CENTER;
+            element.width = element.height = '192px';
+            element.thickness = 16;
+            container.addControl(element);
+        }
 
         return container;
     }

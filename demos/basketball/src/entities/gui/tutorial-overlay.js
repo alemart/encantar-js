@@ -48,11 +48,14 @@ export class TutorialOverlay extends GUIControl
         text.color = 'white';
         text.fontFamily = 'sans-serif';
         text.fontStyle = 'bold';
-        text.fontSize = 96;
+        text.fontSize = 72;
         text.top = '0%';
         text.left = 0;
         text.zIndex = 1;
         text.resizeToFit = true;
+        text.shadowOffsetX = 2;
+        text.shadowOffsetY = 4;
+        text.shadowColor = 'rgba(0, 0, 0, 0.8)';
         container.addControl(text);
 
         hand.horizontalAlignment = BABYLON.GUI.Control.HORIZONTAL_ALIGNMENT_RIGHT;
