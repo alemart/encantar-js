@@ -1,5 +1,5 @@
 /**
- * @file A-Frame plugin for encantar.js
+ * @file A-Frame & encantar.js integration
  * @author Alexandre Martins
  * @license GPL-3.0-or-later
  */
@@ -8,7 +8,7 @@
 
 /* Usage of the indicated versions is encouraged */
 USING({
-    'encantar.js': { version: '0.5.0' },
+    'encantar.js': { version: '0.5.1' },
         'A-Frame': { version: '1.7.1' }
 });
 

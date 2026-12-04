@@ -1,5 +1,5 @@
 /**
- * @file three.js plugin for encantar.js
+ * @file three.js & encantar.js integration
  * @author Alexandre Martins
  * @license GPL-3.0-or-later
  */
@@ -9,7 +9,7 @@ import * as THREE from 'three';
 
 /* Usage of the indicated versions is encouraged */
 USING({
-    'encantar.js': { version: '0.5.0' },
+    'encantar.js': { version: '0.5.1' },
        'three.js': { version: '173' }
 });
 

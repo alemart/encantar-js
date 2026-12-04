@@ -1,12 +1,12 @@
 /**
- * @file babylon.js plugin for encantar.js
+ * @file babylon.js & encantar.js integration
  * @author Alexandre Martins
  * @license GPL-3.0-or-later
  */
 
 /* Usage of the indicated versions is encouraged */
 USING({
-    'encantar.js': { version: '0.5.0' },
+    'encantar.js': { version: '0.5.1' },
      'babylon.js': { version: '8.34.0' }
 });
 
