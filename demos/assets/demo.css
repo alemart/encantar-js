@@ -13,6 +13,7 @@ body {
     height: 100%;
     object-fit: contain;
     pointer-events: none;
+    image-rendering: pixelated;
     opacity: 0.75;
     z-index: 0;
 }
