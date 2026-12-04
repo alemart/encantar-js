@@ -270,7 +270,7 @@ function generateBanner()
 
     return [
     `/*!`,
-    ` * encantar.js Free Edition version ${version}`,
+    ` * encantar.js Hobby Edition version ${version}`,
     ` * ${description}`,
     ` * Copyright 2022-${year} ${author.replace('@', ' at ')}`,
     ` * ${homepage}`,

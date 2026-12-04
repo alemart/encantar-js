@@ -50,10 +50,10 @@ See also: [Guidelines for Images](guidelines-for-images.md).
 There are two editions of encantar.js. They are functionally equivalent, but have significant differences in usage rights.
 
 - [Purchase the Professional Edition](/buy){ ._blank } for distributing proprietary projects (browser delivery counts as distribution). Use it in production. No need to keep the Watermark Notices.
-- [Use the Free Edition (GPL)](https://github.com/alemart/encantar-js){ ._blank } for distributing **free projects** with the Watermark Notices and under the [GNU GPL](license.md). You may **not** distribute non-free/proprietary applications with it. However, you may use it for internal prototyping. Using it in production is not allowed.
+- [Use the Hobby Edition (GPL)](https://github.com/alemart/encantar-js){ ._blank } for distributing **free projects** with the Watermark Notices and under the [GNU GPL](license.md). You may **not** distribute non-free/proprietary applications with it. However, you may use it for internal prototyping. Using it in production is not allowed.
 
-|   | Free Edition (GPL) | Professional Edition |
-| - | ------------------ | -------------------- |
+|   | Hobby Edition (GPL) | Professional Edition |
+| - | ------------------- | -------------------- |
 | Your codebase | Same | Same |
 | Best for | Free apps / Internal prototyping | Non-free apps / Client work |
 | Keep Watermark Notices | **Mandatory** | Waived |
@@ -131,7 +131,7 @@ The Professional Edition is priced for individual creatives and small shops. Whi
 
 ### What if I'm a non-profit organization?
 
-If you distribute your applications, and all their parts, as free and open-source software under the GPL, while also keeping the Watermark Notices, then you may use the Free Edition. Otherwise you must purchase a license, just like individuals doing non-profit works with the library.
+If you distribute your applications, and all their parts, as free and open-source software under the GPL, while also keeping the Watermark Notices, then you may use the Hobby Edition. Otherwise you must purchase a license, just like individuals doing non-profit works with the library.
 
 ### What if the product is beyond my means, considering my country's currency?
 
@@ -151,7 +151,7 @@ No. The special permission does not extend to the code of any versions of the li
 
 Yes, provided that you [purchase the Professional Edition](/buy).
 
-When using the Free Edition, you can only replace the watermark with an equivalent feature that retains the same author attributions and legal notices. Such feature must be **convenient and prominently visible in the user interface** and let users know clearly that both the library and your own application are free software licensed under the GPLv3.
+When using the Hobby Edition, you can only replace the watermark with an equivalent feature that retains the same author attributions and legal notices. Such feature must be **convenient and prominently visible in the user interface** and let users know clearly that both the library and your own application are free software licensed under the GPLv3.
 
 Let's take a look at the requirement:
 
@@ -165,7 +165,7 @@ The definition of "Appropriate Legal Notices" is in Section 0 of the license:
 
 > An interactive user interface displays "Appropriate Legal Notices" to the extent that it includes a **convenient and prominently visible** feature that (1) displays an appropriate copyright notice, and (2) tells the user that there is no warranty for the work (except to the extent that warranties are provided), that licensees may convey the work under this License, and how to view a copy of this License. If the interface presents a list of user commands or options, such as a menu, a prominent item in the list meets this criterion.
 
-The encantar.js watermark and its accompanying About box fulfill the aforementioned requirement by default. They are displayed conveniently and prominently on the screen: an approach suitable for mobile AR. Any other design must meet the same requirement. Therefore, when using the Free Edition you can't remove the watermark entirely, only change its form.
+The encantar.js watermark and its accompanying About box fulfill the aforementioned requirement by default. They are displayed conveniently and prominently on the screen: an approach suitable for mobile AR. Any other design must meet the same requirement. Therefore, when using the Hobby Edition you can't remove the watermark entirely, only change its form.
 
 ### Why pay for this library if it's open-source?
 
