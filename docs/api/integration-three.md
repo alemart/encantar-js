@@ -1,6 +1,6 @@
-# Three.js plugin
+# Three.js integration
 
-Documentation of the [three.js](https://threejs.org){ ._blank } plugin. Study the [demos](../demos.md) for practical examples.
+Documentation of the [three.js](https://threejs.org){ ._blank } integration. Study the [demos](../demos.md) for practical examples.
 
 ## Basics
 
@@ -60,11 +60,11 @@ document.addEventListener('DOMContentLoaded', main);
 
 !!! note
 
-    You should **not** call [session.requestAnimationFrame()](./session.md#requestanimationframe) when using this plugin. The plugin already calls it.
+    You should **not** call [session.requestAnimationFrame()](./session.md#requestanimationframe) when using this integration. The integration already calls it.
 
 ## ARDemo
 
-`ARDemo` is the base class for Augmented Reality experiences. It's an abstract class, meaning that you must extend it. It operates within the [lifecycle](#lifecycle) of your AR experience. The plugin will call its methods and control the flow of the program. Simply call [encantar](#encantar) to start the magic!
+`ARDemo` is the base class for Augmented Reality experiences. It's an abstract class, meaning that you must extend it. It operates within the [lifecycle](#lifecycle) of your AR experience. The integration will call its methods and control the flow of the program. Simply call [encantar](#encantar) to start the magic!
 
 ### ar
 

@@ -4,7 +4,7 @@ An A-Frame component and primitive for creating buttons. Buttons respond to clic
 
 !!! tip "Important"
 
-    AR Buttons **require** an [ar-pointer-tracker](../api/plugin-aframe.md#ar-pointer-tracker) in your scene!
+    AR Buttons **require** an [ar-pointer-tracker](../api/integration-aframe.md#ar-pointer-tracker) in your scene!
 
 ![AR Buttons](../img/addon-buttons.gif){ .responsive }
 

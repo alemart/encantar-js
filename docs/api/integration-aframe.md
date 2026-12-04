@@ -1,6 +1,6 @@
-# A-Frame plugin
+# A-Frame integration
 
-Documentation of the [A-Frame](https://aframe.io){ ._blank } plugin. Study the [demos](../demos.md) for elaborate examples.
+Documentation of the [A-Frame](https://aframe.io){ ._blank } integration. Study the [demos](../demos.md) for elaborate examples.
 
 *Since:* 0.3.0
 

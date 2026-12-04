@@ -316,7 +316,7 @@ function main()
     const demo = new EnchantedDemo();
 
     if(typeof encantar === 'undefined')
-        throw new Error(`Can't find the babylon.js plugin for encantar.js`);
+        throw new Error(`Can't find the babylon.js & encantar.js integration script`);
 
     encantar(demo).catch(error => {
         alert(error.message);

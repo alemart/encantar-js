@@ -1224,7 +1224,7 @@ function USING(libs)
     window.addEventListener('load', () => {
         try { AR, AFRAME;
             const versionOf = { 'encantar.js': AR.version.replace(/-.*$/, ''), 'A-Frame': AFRAME.version };
-            const check = (x,v,w) => v != w ? console.warn(`\n\n\nWARNING\n\nThis plugin has been tested with ${x} version ${v}. The version in use is ${w}. Usage of ${x} version ${v} is recommended instead.\n\n\n`) : void 0;
+            const check = (x,v,w) => v != w ? console.warn(`\n\n\nWARNING\n\nThis integration has been tested with ${x} version ${v}. The version in use is ${w}. Usage of ${x} version ${v} is recommended instead.\n\n\n`) : void 0;
             for(const [lib, expected] of Object.entries(libs))
                 check(lib, expected.version, versionOf[lib]);
         }

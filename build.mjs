@@ -51,30 +51,30 @@ program.command('lib')
 
 
 // -----------------------------------------------------------------------------
-// Plugins
+// integrations
 // -----------------------------------------------------------------------------
-program.command('plugins')
-    .description('build the plugins')
-    .argument('[plugin_name]', 'if specified, build only a specific plugin')
-    .option('-d, --output-directory <outdir>', 'output directory', path.join('dist', 'plugins'))
+program.command('integrations')
+    .description('build the integrations')
+    .argument('[integration_name]', 'if specified, build only a specific integration')
+    .option('-d, --output-directory <outdir>', 'output directory', path.join('dist', 'integrations'))
     .option('-m, --minify', 'whether or not to minify the output')
     .action(async (name, options) => {
 
-        console.log(`🔨 Building the${options.minify ? ' minified' : ''} plugins to ${options.outputDirectory}...`);
+        console.log(`🔨 Building the${options.minify ? ' minified' : ''} integrations to ${options.outputDirectory}...`);
 
         try {
-            const plugins = fs.readdirSync(path.join('src', 'plugins'))
+            const integrations = fs.readdirSync(path.join('src', 'integrations'))
                               .filter(file => file.endsWith('.js'))
                               .map(file => file.replace(/\.js$/, ''))
-                              .filter(plugin => !name || plugin === name);
+                              .filter(integration => !name || integration === name);
 
-            if(plugins.length == 0 && name)
+            if(integrations.length == 0 && name)
                 throw new Error('Not Found: ' + name);
 
-            for(const plugin of plugins) {
-                console.log(plugin);
+            for(const integration of integrations) {
+                console.log(integration);
                 await buildExtra({
-                    filepath: path.join('src', 'plugins', plugin + '.js'),
+                    filepath: path.join('src', 'integrations', integration + '.js'),
                     outdir: options.outputDirectory,
                     minify: options.minify,
                 });

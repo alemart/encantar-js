@@ -88,10 +88,10 @@ nav:
       - 'Time': 'api/time-manager.md'
       - 'Settings': 'api/settings.md'
       - 'Resolution': 'api/resolution.md'
-    - 'Plugins':
-      - 'A-Frame': 'api/plugin-aframe.md'
-      - 'Babylon.js': 'api/plugin-babylon.md'
-      - 'Three.js': 'api/plugin-three.md'
+    - 'Integrations':
+      - 'A-Frame': 'api/integration-aframe.md'
+      - 'Babylon.js': 'api/integration-babylon.md'
+      - 'Three.js': 'api/integration-three.md'
     - 'Trackers':
       - 'Image tracker':
         - 'ImageTracker': 'api/image-tracker.md'

@@ -4,7 +4,7 @@ Documentation of A-Frame components bundled with the core.
 
 ## ar-scan-gimmick
 
-Use `ar-scan-gimmick` to display an image in the [HUD](../api/hud.md) while the physical scene is being scanned (i.e., before an image target is tracked). Make sure to add the entity to [ar-hud](../api/plugin-aframe.md#ar-hud).
+Use `ar-scan-gimmick` to display an image in the [HUD](../api/hud.md) while the physical scene is being scanned (i.e., before an image target is tracked). Make sure to add the entity to [ar-hud](../api/integration-aframe.md#ar-hud).
 
 *Example*
 

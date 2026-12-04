@@ -109,7 +109,7 @@ You may play different videos depending on the target that is being tracked. Thi
 
 | Property | Description | Default |
 | -------- | ----------- | ------- |
-| `reference-image` | The name of a [reference image](../api/plugin-aframe.md#ar-reference-image). | `""` |
+| `reference-image` | The name of a [reference image](../api/integration-aframe.md#ar-reference-image). | `""` |
 | `src` | Query selector of a `<video>` element. | `""` |
 
 ## Declarative handlers

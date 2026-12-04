@@ -49,7 +49,7 @@ The Add-On includes a working example, but here is how it works in a nutshell:
 
 | Event name | Description | Fields of `event.custom` |
 | ---------- | ----------- | ------------------------ |
-| `"arsnapshotready"` | A new snapshot is ready. | `file`: the snapshot represented as a [File](https://developer.mozilla.org/en-US/docs/Web/API/File){ ._blank } object. <br> `ar`: a reference to the [AR System](../api/plugin-aframe.md#ar-system). |
+| `"arsnapshotready"` | A new snapshot is ready. | `file`: the snapshot represented as a [File](https://developer.mozilla.org/en-US/docs/Web/API/File){ ._blank } object. <br> `ar`: a reference to the [AR System](../api/integration-aframe.md#ar-system). |
 
 ## Customization
 
@@ -98,7 +98,7 @@ document.addEventListener('arsnapshotready', function(event) {
 
 });
 
-// check out the docs of the A-Frame plugin for details on 'arready'
+// check out the docs of the A-Frame integration for details on 'arready'
 document.addEventListener('arready', function() {
 
     const button = document.querySelector('ar-snapshot-button');

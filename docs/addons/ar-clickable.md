@@ -4,7 +4,7 @@ An A-Frame component that turns 3D and 2D objects into "clickables" that respond
 
 !!! tip "Important"
 
-    AR Clickables **require** an [ar-pointer-tracker](../api/plugin-aframe.md#ar-pointer-tracker) in your scene!
+    AR Clickables **require** an [ar-pointer-tracker](../api/integration-aframe.md#ar-pointer-tracker) in your scene!
 
 ![AR Clickables](../img/addon-clickables.gif){ .responsive }
 
