@@ -948,6 +948,9 @@ AFRAME.registerComponent('ar-image-tracker', ARComponent({
         /** resolution of the tracker */
         'resolution': { type: 'string', default: 'sm' },
 
+        /** the name of the 3D plane associated to any tracked image in world space */
+        'imagePlane': { type: 'string', default: 'xy' },
+
     },
 
     validate()
@@ -959,7 +962,8 @@ AFRAME.registerComponent('ar-image-tracker', ARComponent({
     /* async */ tracker()
     {
         const tracker = AR.Tracker.Image({
-            resolution: this.data.resolution
+            resolution: this.data.resolution,
+            imagePlane: this.data.imagePlane
         });
         const referenceImages = [];
 

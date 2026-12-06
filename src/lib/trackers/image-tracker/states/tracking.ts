@@ -72,6 +72,10 @@ const NUMBER_OF_PBOS = 2;
 /** Motion model */
 const NO_MOTION = Speedy.Matrix.Eye(3);
 
+/** XY -> XZ conversion: rotate by 90 degrees around the x-axis */
+const XY_TO_XZ = Speedy.Matrix(4, 4, [1,0,0,0,  0,0,1,0,  0,-1,0,0,  0,0,0,1]);
+
+
 
 
 /**
@@ -412,6 +416,9 @@ export class ImageTrackerTrackingState extends ImageTrackerState
 
             // the target moves and the camera stays fixed at the origin
             const modelMatrix = this._camera.computeViewMatrix(); // p_view = V M p_model
+            if(this._imageTracker.imagePlane == 'xz')
+                modelMatrix.setToSync(modelMatrix.times(XY_TO_XZ));
+
             const transform = new Transform(modelMatrix);
             const pose = new Pose(transform);
             const viewer = new Viewer(this._fixedCamera); // view matrix = I
@@ -423,6 +430,10 @@ export class ImageTrackerTrackingState extends ImageTrackerState
             const transform = new Transform(modelMatrix);
             const pose = new Pose(transform);
             const viewer = new Viewer(this._camera);
+
+            // after I wrote this commented block of code, I added the XY_TO_XZ
+            // conversion above. There is no conversion here, but I just left
+            // this code here for reference, as a reminder of my reasoning
             */
 
             // the trackable object

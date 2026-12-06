@@ -269,12 +269,13 @@ The `<ar-trackers>` primitive is used to specify the [trackers](./tracker.md) th
 **Properties**
 
 * `resolution: string`. The [resolution of the tracker](./image-tracker.md#resolution). See also: [Resolution](./resolution.md).
+* `imagePlane: string`. The name of the 3D plane associated to any tracked image in world space. By default, tracked images are associated to the XY plane. Depending on your workflow, you may find it helpful to associate them with the XZ plane instead. See also: [imagePlane](./image-tracker.md#imageplane) *Since:* 0.5.1
 
 **Example**
 
 ```html
 <ar-trackers>
-    <ar-image-tracker resolution="md">
+    <ar-image-tracker resolution="md" imagePlane="xy">
         <ar-reference-image name="mage" src="mage.png"></ar-reference-image>
         <ar-reference-image name="magic" src="magic.png"></ar-reference-image>
     </ar-image-tracker>

@@ -20,6 +20,7 @@ Instantiate an image tracker with the specified `options`.
 
 * `options: object, optional`. An object with the following keys (all are optional):
     * `resolution: Resolution`. The [resolution](resolution.md) of the tracker. Make sure that the [resolution of the video](camera-source.md#resolution) is at least as high as this. Suggested values: `"sm"`, `"sm+"`, `"md"`, `"md+"`.
+    * `imagePlane: string`. The name of the 3D plane associated to any tracked image in world space. Possible values: `"xy"`, `"xz"`. Defaults to `"xy"`. See also: [imagePlane](#imageplane). *Since:* 0.5.1
 
 **Returns**
 
@@ -28,9 +29,7 @@ A new image tracker.
 **Example**
 
 ```js
-const tracker = AR.Tracker.Image({
-    resolution: "sm"
-});
+const tracker = AR.Tracker.Image();
 ```
 
 ### AR.Tracker.ImageTracker
@@ -72,6 +71,14 @@ A [database](reference-image-database.md) of [reference images](reference-image.
 The [resolution](resolution.md) adopted by the computer vision algorithms implemented in the tracker. Higher resolutions improve the tracking quality, but are computationally more expensive. Note that this resolution is different from, and should not be larger than, the [resolution of the camera](camera-source.md#resolution)!
 
 *Note:* this property is read-only since 0.4.0. Set the resolution when [instantiating](#instantiation) the tracker.
+
+### imagePlane
+
+`tracker.imagePlane: string, read-only`
+
+The name of the 3D plane associated to any tracked image in world space. By default, tracked images are associated to the XY plane. Depending on your workflow, you may find it helpful to associate them with the XZ plane instead. You may set a different plane at [instantiation](#instantiation) time.
+
+*Since:* 0.5.1
 
 ## Events
 

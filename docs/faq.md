@@ -190,11 +190,11 @@ Yes. A draft is available [under request](contact.md).
 
 ### Why do my models appear "laid down" in AR?
 
-encantar.js uses a right-handed coordinate system with the Z-axis pointing "up". The same convention is used in [Blender](https://www.blender.org){ ._blank }. When exporting your own models, make sure that the Z-axis points "up" and that the ground plane is the XY-plane. If your models appear "laid down" in AR, this is probably the issue.
+By default, encantar.js uses a right-handed coordinate system in which the z-axis is perpendicular to the tracked image, similar to [Blender](https://www.blender.org){ ._blank } in which the ground plane is XY and the z-axis points up. Nonetheless, you can [choose a different convention for the tracker](api/image-tracker.md#imageplane), so that the y-axis is perpendicular to the tracked image instead. This makes it easy to adapt the tracker to your workflow if, in your 3D scene, the ground plane is XZ.
 
-!!! info "Fix with code"
+!!! tip "Fix in your 3D engine"
 
-    Fixing the orientation of the model is the preferred solution. However, you can also fix the issue with code: add a node (entity) to the scene graph and make it rotate its children by 90 degrees around the x-axis.
+    Alternatively, you can also fix the issue in your 3D engine. In your scene graph, put your 3D models under a new parent node (entity) and change its transform: set a rotation of 90 degrees around the x-axis.
 
 ### Can I increase the resolution of the tracking?
 

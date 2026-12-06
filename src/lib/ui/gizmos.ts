@@ -28,8 +28,11 @@ import { SpeedyKeypoint, SpeedyMatchedKeypoint } from 'speedy-vision/types/core/
 import { Viewport } from '../core/viewport';
 import { CameraModel } from '../geometry/camera-model';
 import { Tracker, TrackerOutput } from '../trackers/tracker';
-import { ImageTrackerOutput } from '../trackers/image-tracker/image-tracker';
+import { ImageTrackerOutput, ImageTrackerTrackableImagePlane } from '../trackers/image-tracker/image-tracker';
 import { NIS_SIZE } from '../trackers/image-tracker/settings';
+
+/** Color of each axis: (X,Y,Z) */
+const AXIS_COLOR = [ '#f00', '#0f0', '#00f' ];
 
 
 
@@ -128,6 +131,7 @@ class ImageTrackerGizmos implements GizmosRenderer
         const keypointsNIS = output.keypointsNIS;
         const polylineNDC = output.polylineNDC;
         const camera = output.camera;
+        const result = output.exports;
 
         // debug
         //ctx.fillStyle = '#000';
@@ -143,8 +147,8 @@ class ImageTrackerGizmos implements GizmosRenderer
             this._renderPolylineNDC(ctx, polylineNDC, viewportSize);
 
         // render the axes of the 3D coordinate system
-        if(camera !== undefined)
-            this._renderAxes(ctx, camera, viewportSize);
+        if(camera !== undefined && result !== undefined)
+            this._renderAxes(ctx, camera, viewportSize, result.tracker.imagePlane);
     }
 
     /**
@@ -264,11 +268,8 @@ class ImageTrackerGizmos implements GizmosRenderer
      * @param viewportSize viewport size
      * @param lineWidth
      */
-    private _renderAxes(ctx: CanvasRenderingContext2D, camera: CameraModel, viewportSize: SpeedySize, lineWidth = 4): void
+    private _renderAxes(ctx: CanvasRenderingContext2D, camera: CameraModel, viewportSize: SpeedySize, imagePlane: ImageTrackerTrackableImagePlane = 'xy', lineWidth = 4): void
     {
-        const RED = '#f00', GREEN = '#0f0', BLUE = '#00f';
-        const color = [ RED, GREEN, BLUE ]; // color of each axis: (X,Y,Z)
-        const length = 1; // length of each axis-corresponding line, given in normalized space units
         const w = viewportSize.width;
         const h = viewportSize.height;
         const iw = 1 / (camera.imageSize.width / 2);
@@ -283,31 +284,39 @@ class ImageTrackerGizmos implements GizmosRenderer
         [ 0  0  0  L ]             corresponding to the 3 axes (typically 1)
         [ 1  1  1  1 ]
 
-        Each column of the resulting matrix will give us the pixel coordinates
-        we're looking for: origin and the axes.
-
-        Note: we're working with homogeneous coordinates
+        These are the homogeneous coordinates of four points. Each column of the
+        resulting matrix will give us the pixel coordinates we're looking for:
+        origin and axes.
 
         */
 
-        const p = camera.matrix.read();
-        const l = length;
+        const p = camera.matrix.read(), l = 1;
         const o = [ p[9], p[10], p[11] ]; // origin of the coordinate system
         const x = [ l*p[0]+p[9], l*p[1]+p[10], l*p[2]+p[11] ]; // x-axis
         const y = [ l*p[3]+p[9], l*p[4]+p[10], l*p[5]+p[11] ]; // y-axis
         const z = [ l*p[6]+p[9], l*p[7]+p[10], l*p[8]+p[11] ]; // z-axis
-        const axis = [ x, y, z ];
+        const axis = [ x, y, z ], order = [ 0, 1, 2 ];
+
+        // if the image plane is XZ, rotate the points by pi/2 around the x-axis
+        if(imagePlane == 'xz') {
+            axis[1] = z; axis[2] = y;
+            axis[2][0] = -l*p[3]+p[9];
+            axis[2][1] = -l*p[4]+p[10];
+            axis[2][2] = -l*p[5]+p[11];
+            order[1] = 2; order[2] = 1;
+        }
 
         // draw each axis
         const ox = o[0] / o[2], oy = o[1] / o[2];
-        for(let i = 0; i < 3; i++) {
+        for(let j = 0; j < 3; j++) {
+            const i = order[j];
             const q = axis[i];
             const x = q[0] / q[2], y = q[1] / q[2];
 
             ctx.beginPath();
             ctx.moveTo((ox * iw * 0.5 + 0.5) * w, (oy * ih * 0.5 + 0.5) * h);
             ctx.lineTo((x * iw * 0.5 + 0.5) * w, (y * ih * 0.5 + 0.5) * h);
-            ctx.strokeStyle = color[i];
+            ctx.strokeStyle = AXIS_COLOR[i];
             ctx.lineWidth = lineWidth;
             ctx.stroke();
         }

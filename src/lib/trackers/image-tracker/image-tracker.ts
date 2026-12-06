@@ -113,16 +113,23 @@ export interface ImageTrackerOutput extends TrackerOutput
 /** All possible states of an Image Tracker */
 export type ImageTrackerStateName = 'initial' | 'training' | 'scanning' | 'pre-tracking-a' | 'pre-tracking-b' | 'tracking';
 
+/** The name of the 3D plane associated to any tracked image in world space */
+export type ImageTrackerTrackableImagePlane = 'xy' | 'xz'; // yz is an uncommon convention
+
 /** Options for instantiating an ImageTracker */
 export interface ImageTrackerOptions
 {
     /** resolution of the tracker; it helps define the AR screen space */
     resolution?: Resolution;
+
+    /** the name of the 3D plane associated to any tracked image in world space */
+    imagePlane?: ImageTrackerTrackableImagePlane;
 }
 
 /** Default options for instantiating an ImageTracker */
-const DEFAULT_OPTIONS: Readonly<ImageTrackerOptions> = {
-    resolution: 'sm'
+const DEFAULT_OPTIONS: Readonly<Required<ImageTrackerOptions>> = {
+    resolution: 'sm',
+    imagePlane: 'xy'
 };
 
 /** Tracker type */
@@ -159,6 +166,9 @@ export class ImageTracker extends AREventTarget<ImageTrackerEvent> implements Tr
     /** the AR resolution size, used in GPU processing, defines the AR screen space */
     private _resolution: Resolution;
 
+    /** the name of the 3D plane associated to any tracked image in world space */
+    private _imagePlane: ImageTrackerTrackableImagePlane;
+
 
 
     /**
@@ -189,6 +199,11 @@ export class ImageTracker extends AREventTarget<ImageTrackerEvent> implements Tr
         // user settings
         options = Object.assign({}, DEFAULT_OPTIONS, options);
         this._resolution = options.resolution!;
+        this._imagePlane = options.imagePlane!;
+
+        // validate
+        if(this._imagePlane != 'xy' && this._imagePlane != 'xz')
+            throw new IllegalArgumentError('Invalid imagePlane: ' + this._imagePlane);
     }
 
     /**
@@ -241,6 +256,17 @@ export class ImageTracker extends AREventTarget<ImageTrackerEvent> implements Tr
     {
         // this property is readonly, but this setter has been kept because
         // it wasn't readonly in previous versions of the engine. FIXME
+    }
+
+    /**
+     * The name of the 3D plane associated to any tracked image in world space.
+     * By default, tracked images are associated to the XY plane. Depending on
+     * your workflow, you may find it helpful to associate them with the XZ
+     * plane instead. You may set a different plane at instantiation time.
+     */
+    get imagePlane(): ImageTrackerTrackableImagePlane
+    {
+        return this._imagePlane;
     }
 
     /**
