@@ -26,13 +26,26 @@ import { SpeedySize } from 'speedy-vision/types/core/speedy-size';
 import { SpeedyMatrix } from 'speedy-vision/types/core/speedy-matrix';
 import { SpeedyKeypoint, SpeedyMatchedKeypoint } from 'speedy-vision/types/core/speedy-keypoint';
 import { Viewport } from '../core/viewport';
-import { CameraModel } from '../geometry/camera-model';
 import { Tracker, TrackerOutput } from '../trackers/tracker';
-import { ImageTrackerOutput, ImageTrackerTrackableImagePlane } from '../trackers/image-tracker/image-tracker';
+import { ImageTrackerOutput, ImageTrackerResult } from '../trackers/image-tracker/image-tracker';
 import { NIS_SIZE } from '../trackers/image-tracker/settings';
 
 /** Color of each axis: (X,Y,Z) */
-const AXIS_COLOR = [ '#f00', '#0f0', '#00f' ];
+const AXES_COLOR = [ '#f00', '#0f0', '#00f' ];
+
+/** Thickness of each axis */
+const AXES_THICKNESS = 4;
+
+/** Four points in homogeneous coordinates; canonical base */
+const AXES_POINTS = Speedy.Matrix(4, 4, [
+    0, 0, 0, 1,
+    1, 0, 0, 1,
+    0, 1, 0, 1,
+    0, 0, 1, 1
+]);
+
+/** A helper permutation */
+const AXES_ORDER = [0, 1, 2];
 
 
 
@@ -121,34 +134,34 @@ class ImageTrackerGizmos implements GizmosRenderer
      */
     render(viewport: Viewport, output: ImageTrackerOutput): void
     {
+        const viewportSize = viewport._realSize;
         const canvas = viewport._backgroundCanvas;
         const ctx = canvas.getContext('2d', { alpha: false });
 
         if(!ctx)
             return;
 
-        const viewportSize = viewport._realSize;
-        const keypointsNIS = output.keypointsNIS;
-        const polylineNDC = output.polylineNDC;
-        const camera = output.camera;
-        const result = output.exports;
-
+        /*
         // debug
-        //ctx.fillStyle = '#000';
-        //ctx.fillRect(0, 0, canvas.width, canvas.height);
-        //ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = '#000';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        */
 
         // render keypoints
+        const keypointsNIS = output.keypointsNIS;
         if(keypointsNIS !== undefined)
             this._splitAndRenderKeypointsNIS(ctx, keypointsNIS, viewportSize);
 
         // render polylines
+        const polylineNDC = output.polylineNDC;
         if(polylineNDC !== undefined)
             this._renderPolylineNDC(ctx, polylineNDC, viewportSize);
 
         // render the axes of the 3D coordinate system
-        if(camera !== undefined && result !== undefined)
-            this._renderAxes(ctx, camera, viewportSize, result.tracker.imagePlane);
+        const result = output.exports;
+        if(result !== undefined)
+            this._renderAxes(ctx, result, viewportSize);
     }
 
     /**
@@ -264,63 +277,64 @@ class ImageTrackerGizmos implements GizmosRenderer
     /**
      * Render the axes of a 3D coordinate system
      * @param ctx canvas 2D context
-     * @param camera camera model
+     * @param result result of the Image Tracker
      * @param viewportSize viewport size
-     * @param lineWidth
      */
-    private _renderAxes(ctx: CanvasRenderingContext2D, camera: CameraModel, viewportSize: SpeedySize, imagePlane: ImageTrackerTrackableImagePlane = 'xy', lineWidth = 4): void
+    private _renderAxes(ctx: CanvasRenderingContext2D, result: ImageTrackerResult, viewportSize: SpeedySize): void
     {
-        const w = viewportSize.width;
-        const h = viewportSize.height;
-        const iw = 1 / (camera.imageSize.width / 2);
-        const ih = -1 / (camera.imageSize.height / 2);
+        if(result.trackables.length == 0)
+            return;
 
-        /*
+        // map points from local space to clip space
+        const points = AXES_POINTS;
+        const modelMatrix = result.trackables[0].pose.transform.matrix;
+        const viewMatrix = result.viewer.pose.viewMatrix;
+        const projectionMatrix = result.viewer.view.projectionMatrix;
+        const modelViewProjection = projectionMatrix.times(viewMatrix.times(modelMatrix));
+        const projectedPoints = Speedy.Matrix(modelViewProjection.times(points));
+        
+        // map points from clip space to viewport space, i.e.,
+        // -1 <= x,y,z <= 1 --> x in [0,w]; y in [0,h]; z in [0,1]
+        const w = viewportSize.width / 2,
+              h = viewportSize.height / 2,
+              p = projectedPoints.read();
 
-        Multiply the 3x4 camera matrix by:
+        for(let col4 = 0; col4 < 16; col4 += 4) {
+            //for(let row = 0; row < 4; row++)
+            for(let row = 0; row < 3; row++)
+                p[row+col4] /= p[3+col4];
+            p[0+col4] *= w; p[0+col4] += w;
+            p[1+col4] *= -h; p[1+col4] += h;
+            //p[2+col4] *= 0.5; p[2+col4] += 0.5;
 
-        [ 0  L  0  0 ]
-        [ 0  0  L  0 ] , where L = length in normalized space of the lines
-        [ 0  0  0  L ]             corresponding to the 3 axes (typically 1)
-        [ 1  1  1  1 ]
-
-        These are the homogeneous coordinates of four points. Each column of the
-        resulting matrix will give us the pixel coordinates we're looking for:
-        origin and axes.
-
-        */
-
-        const p = camera.matrix.read(), l = 1;
-        const o = [ p[9], p[10], p[11] ]; // origin of the coordinate system
-        const x = [ l*p[0]+p[9], l*p[1]+p[10], l*p[2]+p[11] ]; // x-axis
-        const y = [ l*p[3]+p[9], l*p[4]+p[10], l*p[5]+p[11] ]; // y-axis
-        const z = [ l*p[6]+p[9], l*p[7]+p[10], l*p[8]+p[11] ]; // z-axis
-        const axis = [ x, y, z ], order = [ 0, 1, 2 ];
-
-        // if the image plane is XZ, rotate the points by pi/2 around the x-axis
-        if(imagePlane == 'xz') {
-            axis[1] = z; axis[2] = y;
-            axis[2][0] = -l*p[3]+p[9];
-            axis[2][1] = -l*p[4]+p[10];
-            axis[2][2] = -l*p[5]+p[11];
-            order[1] = 2; order[2] = 1;
+            /* note: mapping z to [0,1] or mapping the homogeneous row to 1 is
+               not strictly needed, unless we want a pretty matrix */
         }
+
+        // figure out the draw order
+        // the order differs according to imageTracker.imagePlane
+        const order = AXES_ORDER.sort((a, b) => {
+            const za = p[2+((1+a)*4)], zb = p[2+((1+b)*4)];
+            return +(za < zb) - +(za > zb);
+        });
 
         // draw each axis
-        const ox = o[0] / o[2], oy = o[1] / o[2];
+        const ox = p[0], oy = p[1]; // origin
         for(let j = 0; j < 3; j++) {
             const i = order[j];
-            const q = axis[i];
-            const x = q[0] / q[2], y = q[1] / q[2];
+            const vx = p[0+(i+1)*4], vy = p[1+(i+1)*4];
 
             ctx.beginPath();
-            ctx.moveTo((ox * iw * 0.5 + 0.5) * w, (oy * ih * 0.5 + 0.5) * h);
-            ctx.lineTo((x * iw * 0.5 + 0.5) * w, (y * ih * 0.5 + 0.5) * h);
-            ctx.strokeStyle = AXIS_COLOR[i];
-            ctx.lineWidth = lineWidth;
+            ctx.moveTo(ox, oy);
+            ctx.lineTo(vx, vy);
+            ctx.strokeStyle = AXES_COLOR[i];
+            ctx.lineWidth = AXES_THICKNESS;
+            ctx.stroke();
+
+            // add light effect
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.33)';
+            ctx.lineWidth = AXES_THICKNESS / 2;
             ctx.stroke();
         }
-
-        //console.log("Origin",ox,oy);
     }
 }
