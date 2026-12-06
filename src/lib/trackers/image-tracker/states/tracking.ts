@@ -457,7 +457,6 @@ export class ImageTrackerTrackingState extends ImageTrackerState
                 //keypointsNIS: image !== undefined ? keypoints : undefined, // debug only
                 image: image,
                 polylineNDC: ImageTrackerUtils.findPolylineNDC(this._poseHomography),
-                camera: this._camera,
             };
 
             // save the last output

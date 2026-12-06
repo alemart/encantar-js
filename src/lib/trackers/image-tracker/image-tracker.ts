@@ -105,9 +105,6 @@ export interface ImageTrackerOutput extends TrackerOutput
 
     /** optional polyline for visualizing & testing */
     readonly polylineNDC?: SpeedyPoint2[];
-
-    /** optional camera model for visualizing & testing */
-    readonly camera?: CameraModel;
 }
 
 /** All possible states of an Image Tracker */
