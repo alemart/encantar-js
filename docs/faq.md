@@ -50,25 +50,25 @@ See also: [Guidelines for Images](guidelines-for-images.md).
 There are two editions of encantar.js. They are functionally equivalent, but have significant differences in usage rights.
 
 - [Purchase the Professional Edition](/buy){ ._blank } for distributing proprietary projects (browser delivery counts as distribution). Use it in production. No need to keep the Watermark Notices.
-- [Use the Hobby Edition (GPL)](https://github.com/alemart/encantar-js){ ._blank } for distributing **free projects** with the Watermark Notices and under the [GNU GPL](license.md). You may **not** distribute non-free/proprietary applications with it. However, you may use it for internal prototyping. Using it in production is not allowed.
+- [Use the Hobby Edition](https://github.com/alemart/encantar-js/releases){ ._blank } for distributing **free projects** with the Watermark Notices and licensed under the [GNU GPL](license.md). You may **not** distribute non-free/proprietary applications with it. However, you may use it for internal prototyping. Using it in production is not allowed.
 
 |   | Hobby Edition (GPL) | Professional Edition |
 | - | ------------------- | -------------------- |
 | Your codebase | Same | Same |
 | Best for | Free apps / Internal prototyping | Non-free apps / Client work |
-| Keep Watermark Notices | **Mandatory** | Waived |
-| Your projects must be free | **Mandatory** | Waived |
+| Keep Watermark Notices | Mandatory | **Waived** |
+| Your projects must be free | Mandatory | **Waived** |
 | Production use | No, unless your app is GPL | **Yes** |
 | Suitable for proprietary works | No | **Yes** |
 
 <div style="text-align:center" markdown>
 !!! info "The Professional Edition is great for:"
 
-    👨‍💻 **Innovators** using AR in various fields of activity
+    🎨 **Artists &amp; creatives** requiring brand control
 
     💼 **Small agencies** doing proprietary client work
 
-    🎨 **Artists &amp; creatives** requiring brand control
+    👨‍💻 **Innovators** using AR in various fields of activity
 
     [Buy Now](/buy){ .md-button .md-button--primary ._blank }
 </div>
