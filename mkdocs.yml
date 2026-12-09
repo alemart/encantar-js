@@ -91,6 +91,7 @@ nav:
     - 'Integrations':
       - 'A-Frame': 'api/integration-aframe.md'
       - 'Babylon.js': 'api/integration-babylon.md'
+      - 'PlayCanvas': 'api/integration-playcanvas.md'
       - 'Three.js': 'api/integration-three.md'
     - 'Trackers':
       - 'Image tracker':
