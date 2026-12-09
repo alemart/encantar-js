@@ -554,6 +554,10 @@ export class Session extends AREventTarget<SessionEvent>
         const canvas = this._viewport._backgroundCanvas;
         const ctx = canvas.getContext('2d', { alpha: false });
 
+        // skip?
+        if(canvas.hidden)
+            return;
+
         // error?
         if(!ctx)
             return;
