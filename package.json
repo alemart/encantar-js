@@ -23,6 +23,7 @@
     "magic",
     "aframe",
     "babylonjs",
+    "playcanvas",
     "threejs",
     "3d"
   ],

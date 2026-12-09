@@ -51,7 +51,7 @@ program.command('lib')
 
 
 // -----------------------------------------------------------------------------
-// integrations
+// Integrations
 // -----------------------------------------------------------------------------
 program.command('integrations')
     .description('build the integrations')
@@ -63,10 +63,12 @@ program.command('integrations')
         console.log(`🔨 Building the${options.minify ? ' minified' : ''} integrations to ${options.outputDirectory}...`);
 
         try {
-            const integrations = fs.readdirSync(path.join('src', 'integrations'))
-                              .filter(file => file.endsWith('.js'))
-                              .map(file => file.replace(/\.js$/, ''))
-                              .filter(integration => !name || integration === name);
+            const files = fs.readdirSync(path.join('src', 'integrations'));
+            const extensionOf = basename => files.find(file => file.startsWith(basename))?.replace(/^.*(\.\w+)$/, '$1') ?? '';
+            const integrations = files
+                            .filter(file => /\.m?js$/.test(file))
+                            .map(file => file.replace(/\.m?js$/, ''))
+                            .filter(integration => !name || integration === name);
 
             if(integrations.length == 0 && name)
                 throw new Error('Not Found: ' + name);
@@ -74,7 +76,7 @@ program.command('integrations')
             for(const integration of integrations) {
                 console.log(integration);
                 await buildExtra({
-                    filepath: path.join('src', 'integrations', integration + '.js'),
+                    filepath: path.join('src', 'integrations', integration + extensionOf(integration)),
                     outdir: options.outputDirectory,
                     minify: options.minify,
                 });
@@ -104,10 +106,12 @@ program.command('addons')
         console.log(`🔨 Building the${options.minify ? ' minified' : ''} addons to ${options.outputDirectory}...`);
 
         try {
-            const addons = fs.readdirSync(path.join('src', 'addons'))
-                             .filter(file => file.endsWith('.js'))
-                             .map(file => file.replace(/\.js$/, ''))
-                             .filter(addon => !name || addon === name);
+            const files = fs.readdirSync(path.join('src', 'addons'));
+            const extensionOf = basename => files.find(file => file.startsWith(basename))?.replace(/^.*(\.\w+)$/, '$1') ?? '';
+            const addons = files
+                           .filter(file => /\.m?js$/.test(file))
+                           .map(file => file.replace(/\.m?js$/, ''))
+                           .filter(addon => !name || addon === name);
 
             if(addons.length == 0 && name)
                 throw new Error('Not Found: ' + name);
@@ -115,7 +119,7 @@ program.command('addons')
             for(const addon of addons) {
                 console.log(addon);
                 await buildExtra({
-                    filepath: path.join('src', 'addons', addon + '.js'),
+                    filepath: path.join('src', 'addons', addon + extensionOf(addon)),
                     outdir: options.outputDirectory,
                     minify: options.minify,
                 });
@@ -246,6 +250,13 @@ function buildLibrary({ format = 'iife', outdir = 'dist', minify = false } = {})
 
 function buildExtra({ filepath = '', outdir = 'dist', minify = false } = {})
 {
+    if(filepath.endsWith('.mjs')) { // if related to PlayCanvas
+        if(!minify)
+            fs.copyFileSync(filepath, path.join(outdir, path.basename(filepath)));
+        //else ; // no minified version
+        return Promise.resolve();
+    }
+
     return esbuild.build({
         platform: 'browser',
         target: ['es2020'],
