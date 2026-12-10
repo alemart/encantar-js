@@ -67,8 +67,6 @@ const ABOUT_COPYRIGHT = 'Copyright (C) 2022-2026 Alexandre Martins';
 const ABOUT_LEGAL = `This AR work is made with <a href="${ABOUT_WEBSITE}" rel="external" style="${ABOUT_LINK_STYLE}">encantar.js Hobby Edition</a>, a GPU-accelerated Augmented Reality library for the web licensed under the <a href="https://www.gnu.org/licenses" rel="license" style="${ABOUT_LINK_STYLE}">GNU General Public License version 3</a> (GPL). encantar.js is created by <a href="https://github.com/alemart" rel="external" style="${ABOUT_LINK_STYLE}">Alexandre Martins</a> using computer vision.`;
 const ABOUT_SUPPLEMENT = `With a <a href="${ABOUT_WEBSITE}" rel="external" style="${ABOUT_LINK_STYLE}">Professional License</a>, you may remove this notice and use the library in proprietary software, unbound by the terms of the GPL.`;
 const ABOUT_ACTION = 'OK';
-//const ABOUT_PRIMARY_ACTION = 'Tell me more';
-//const ABOUT_SECONDARY_ACTION = 'Not now';
 
 /**
  * About box
@@ -99,7 +97,6 @@ class AboutBox
     init(parent: Node): void
     {
         this._parent = parent;
-        this._nudge();
     }
 
     /**
@@ -164,11 +161,10 @@ class AboutBox
         const copyright = document.createElement('h3');
         const firstParagraph = document.createElement('p');
         const secondParagraph = document.createElement('p');
-        const buttonWrapper = document.createElement('div');
         const button = document.createElement('button');
-        /*const quitButton = document.createElement('button');
-        const infoButton = document.createElement('button');*/
+        const closeButton = document.createElement('button');
 
+        dialog.style.position = 'relative';
         dialog.style.width = '67%';
         dialog.style.minWidth = '300px';
         dialog.style.maxWidth = '700px';
@@ -186,28 +182,29 @@ class AboutBox
         dialog.style.letterSpacing = '0.25px';
         dialog.addEventListener('click', e => dialog === e.target && dialog.close());
 
-        wrapper.style.padding = '24px';
+        wrapper.style.padding = '20px';
         dialog.appendChild(wrapper);
 
-        title.style.fontSize = '2.25em'; // check portrait mode
+        title.style.fontSize = '2.0em'; // check portrait mode
         title.style.color = ABOUT_PRIMARY_COLOR;
-        title.style.margin = '4px 0';
+        title.style.margin = '2px 0 0 0';
         title.innerHTML = ABOUT_TITLE;
         wrapper.appendChild(title);
 
-        subtitle.style.fontSize = '1.5em';
+        subtitle.style.fontSize = '1.15em';
         subtitle.style.color = ABOUT_PRIMARY_COLOR;
-        subtitle.style.margin = '4px 0 0 0';
+        subtitle.style.margin = '2px 0 0 0';
         subtitle.innerHTML = ABOUT_SUBTITLE;
         wrapper.appendChild(subtitle);
 
-        copyright.style.fontSize = '1.0em';
+        copyright.style.fontSize = '1.15em';
         copyright.style.color = ABOUT_PRIMARY_COLOR;
-        copyright.style.margin = '4px 0 0 0';
+        copyright.style.margin = '2px 0 0 0';
         copyright.innerHTML = ABOUT_COPYRIGHT.replace('(C)', '&copy;');
         wrapper.appendChild(copyright);
 
-        textWrapper.style.padding = '8px 0';
+        textWrapper.style.fontSize = '1.0em';
+        textWrapper.style.padding = '4px 0';
         textWrapper.style.textAlign = 'justify';
         wrapper.appendChild(textWrapper);
 
@@ -217,18 +214,15 @@ class AboutBox
         secondParagraph.innerHTML = ABOUT_SUPPLEMENT;
         textWrapper.appendChild(secondParagraph);
 
-        buttonWrapper.style.display = 'flex';
-        buttonWrapper.style.justifyContent = 'center';
-        wrapper.appendChild(buttonWrapper);
-
-        const highlight = (el: HTMLElement, bg: string, fg: string, border: string) => (() => {
-            el.style.backgroundColor = bg;
+        const highlight = (el: HTMLElement, fg: string, bg: string = '', border: string = '') => (() => {
             el.style.color = fg;
-            el.style.border = '2px solid ' + border;
+            if(bg) el.style.backgroundColor = bg;
+            if(border) el.style.border = '2px solid ' + border;
         });
 
         button.style.cursor = 'pointer';
-        button.style.fontSize = ABOUT_TEXT_SIZE;
+        button.style.textAlign = 'center';
+        button.style.fontSize = '1.0em';
         button.style.fontWeight = 'bold';
         button.style.fontFamily = ABOUT_FONT_FAMILY;
         button.style.color = ABOUT_SECONDARY_COLOR;
@@ -240,63 +234,32 @@ class AboutBox
         button.innerText = ABOUT_ACTION;
         button.setAttribute('autofocus', '');
         button.addEventListener('click', () => dialog.close());
-        button.addEventListener('pointerdown', highlight(button, ABOUT_PRIMARY_HIGHLIGHTED_COLOR, ABOUT_SECONDARY_HIGHLIGHTED_COLOR, ABOUT_PRIMARY_HIGHLIGHTED_COLOR));
-        button.addEventListener('pointerup', highlight(button, ABOUT_PRIMARY_COLOR, ABOUT_SECONDARY_COLOR, ABOUT_PRIMARY_COLOR));
-        button.addEventListener('pointerleave', highlight(button, ABOUT_PRIMARY_COLOR, ABOUT_SECONDARY_COLOR, ABOUT_PRIMARY_COLOR));
-        buttonWrapper.appendChild(button);
+        button.addEventListener('pointerdown', highlight(button, ABOUT_SECONDARY_HIGHLIGHTED_COLOR, ABOUT_PRIMARY_HIGHLIGHTED_COLOR, ABOUT_PRIMARY_HIGHLIGHTED_COLOR));
+        button.addEventListener('pointerup', highlight(button, ABOUT_SECONDARY_COLOR, ABOUT_PRIMARY_COLOR, ABOUT_PRIMARY_COLOR));
+        button.addEventListener('pointerleave', highlight(button, ABOUT_SECONDARY_COLOR, ABOUT_PRIMARY_COLOR, ABOUT_PRIMARY_COLOR));
+        wrapper.appendChild(button);
 
-        /*
-        infoButton.style.cursor = 'pointer';
-        infoButton.style.fontSize = ABOUT_TEXT_SIZE;
-        infoButton.style.fontWeight = 'bold';
-        infoButton.style.fontFamily = ABOUT_FONT_FAMILY;
-        infoButton.style.color = ABOUT_SECONDARY_COLOR;
-        infoButton.style.backgroundColor = ABOUT_PRIMARY_COLOR;
-        infoButton.style.border = '2px solid ' + ABOUT_PRIMARY_COLOR;
-        infoButton.style.padding = '12px 24px';
-        infoButton.style.outline = 'none';
-        (infoButton.style as any)['-webkit-tap-highlight-color'] = 'transparent';
-        infoButton.innerText = ABOUT_PRIMARY_ACTION;
-        infoButton.setAttribute('autofocus', '');
-        infoButton.addEventListener('click', () => (location.href = ABOUT_WEBSITE, dialog.close()));
-        infoButton.addEventListener('pointerdown', highlight(infoButton, ABOUT_PRIMARY_HIGHLIGHTED_COLOR, ABOUT_SECONDARY_HIGHLIGHTED_COLOR, ABOUT_PRIMARY_HIGHLIGHTED_COLOR));
-        infoButton.addEventListener('pointerup', highlight(infoButton, ABOUT_PRIMARY_COLOR, ABOUT_SECONDARY_COLOR, ABOUT_PRIMARY_COLOR));
-        infoButton.addEventListener('pointerleave', highlight(infoButton, ABOUT_PRIMARY_COLOR, ABOUT_SECONDARY_COLOR, ABOUT_PRIMARY_COLOR));
-        buttonWrapper.appendChild(infoButton);
-
-        quitButton.style.cursor = 'pointer';
-        quitButton.style.fontSize = ABOUT_TEXT_SIZE;
-        quitButton.style.fontWeight = 'bold';
-        quitButton.style.fontFamily = ABOUT_FONT_FAMILY;
-        quitButton.style.color = ABOUT_PRIMARY_COLOR;
-        quitButton.style.backgroundColor = ABOUT_SECONDARY_COLOR;
-        quitButton.style.border = '2px solid ' + ABOUT_PRIMARY_COLOR;
-        quitButton.style.padding = '12px 24px';
-        quitButton.style.marginLeft = '12px';
-        quitButton.style.outline = 'none';
-        (quitButton.style as any)['-webkit-tap-highlight-color'] = 'transparent';
-        quitButton.innerText = ABOUT_SECONDARY_ACTION;
-        quitButton.addEventListener('click', () => dialog.close());
-        quitButton.addEventListener('pointerdown', highlight(quitButton, ABOUT_PRIMARY_HIGHLIGHTED_COLOR, ABOUT_SECONDARY_HIGHLIGHTED_COLOR, ABOUT_PRIMARY_HIGHLIGHTED_COLOR));
-        quitButton.addEventListener('pointerup', highlight(quitButton, ABOUT_SECONDARY_COLOR, ABOUT_PRIMARY_COLOR, ABOUT_PRIMARY_COLOR));
-        quitButton.addEventListener('pointerleave', highlight(quitButton, ABOUT_SECONDARY_COLOR, ABOUT_PRIMARY_COLOR, ABOUT_PRIMARY_COLOR));
-        buttonWrapper.appendChild(quitButton);
-        */
+        closeButton.style.position = 'absolute';
+        closeButton.style.top = '0';
+        closeButton.style.right = '0';
+        closeButton.style.cursor = 'pointer';
+        closeButton.style.fontSize = '1.6em';
+        closeButton.style.fontWeight = 'bold';
+        closeButton.style.fontFamily = ABOUT_FONT_FAMILY;
+        closeButton.style.color = ABOUT_PRIMARY_COLOR;
+        closeButton.style.backgroundColor = 'transparent';
+        closeButton.style.border = '0';
+        closeButton.style.padding = '8px 16px 16px 16px';
+        closeButton.style.outline = 'none';
+        (closeButton.style as any)['-webkit-tap-highlight-color'] = 'transparent';
+        closeButton.innerHTML = '&times;';
+        closeButton.addEventListener('click', () => dialog.close());
+        closeButton.addEventListener('pointerdown', highlight(closeButton, ABOUT_PRIMARY_HIGHLIGHTED_COLOR));
+        closeButton.addEventListener('pointerup', highlight(closeButton, ABOUT_PRIMARY_COLOR));
+        closeButton.addEventListener('pointerleave', highlight(closeButton, ABOUT_PRIMARY_COLOR));
+        dialog.appendChild(closeButton);
 
         return dialog;
-    }
-
-    /**
-     * Nudge
-     * @param ttl in ms
-     */
-    private _nudge(ttl = 28800000): void
-    {
-        // I don't like to nudge, but let's do it anyway
-        if(!(AR_FLAGS & 1) && Math.abs(2 * Math.max(0, Date.now() - (+localStorage.getItem('nudge')! || 0)) - ttl) >= ttl) {
-            localStorage.setItem('nudge', String(Date.now()));
-            this.show();
-        }
     }
 }
 
@@ -403,12 +366,6 @@ export class Watermark
         button.draggable = false;
         button.hidden = !!(AR_FLAGS & 1);
 
-        /*button.style.fontFamily = 'sans-serif';
-        button.style.fontVariant = 'small-caps';
-        button.style.fontSize = '16px';
-        button.style.fontWeight = 'bold';
-        button.style.textDecoration = 'underline';
-        button.style.textAlign = 'left';*/
         button.style.color = WATERMARK_COLOR;
         button.innerHTML = WATERMARK_CONTENT;
         (button as any).ariaDescription = 'Made with encantar.js';
