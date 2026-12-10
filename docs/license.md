@@ -1,4 +1,4 @@
-# License
+<h1>License</h1>
 
 encantar.js is a software library licensed under the GNU General Public License
 version 3, supplemented with the following additional terms:
