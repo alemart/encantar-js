@@ -1,11 +1,11 @@
 # encantar.js: GPU-accelerated Augmented Reality library for the web
 
 <div align="center">
-✅ High performance WebAR — ✅ Easy to use & deploy — ✅ Works anywhere (iOS, Android, Desktops)<br><br>
+✅ Blazing fast WebAR — ✅ Easy to use & self-host — ✅ Works everywhere (iOS, Android, Desktops)<br><br>
 
-🪄 [Download the library](https://encantar.dev/download) | 💫 [Try the demos](https://encantar.dev/demos) | 📚 [Follow the tutorial](https://encantar.dev/tutorial)
+🪄 [**Get started at encantar.dev**](https://encantar.dev)
 
-<a href="https://encantar.dev/demos/hello-aframe/poster.html" target="_blank"><img src="docs/img/mage.gif" alt="Demo" height="144"></a> <a href="https://encantar.dev/demos/basketball/poster.html" target="_blank"><img src="docs/img/basketball.gif" alt="Game" height="144"></a> <a href="https://encantar.dev/addons/ar-video-player" target="_blank"><img src="docs/img/video-player.gif" alt="Video Player" height="144"></a>
+<img src="docs/img/mage.gif" alt="AR Demo" height="144"> <img src="docs/img/basketball.gif" alt="AR Game" height="144"> <img src="docs/img/video-player.gif" alt="AR Video Player" height="144">
 </div>
 
 -----
@@ -14,18 +14,11 @@
 
 * **Broad compatibility** - Create WebAR experiences for all platforms: iOS, Android, Desktops. WebXR support isn't required thanks to encantar's custom trackers based on Computer Vision.
 * **High performance** - Deliver blazing fast AR experiences to a wide user base through encantar's GPU-accelerated trackers and WebAssembly-powered computational wizardry.
-* **Easy to use** - Use encantar's user-friendly API with the 3D engine of your choice: [A-Frame](https://encantar.dev/api/integration-aframe), [babylon.js](https://encantar.dev/api/integration-babylon), [three.js](https://encantar.dev/api/integration-three), or any other! A static HTML page that you can host anywhere is all you need for WebAR!
+* **Easy to use** - Use encantar's user-friendly API with the 3D engine of your choice: [A-Frame](https://encantar.dev/api/integration-aframe), [Babylon.js](https://encantar.dev/api/integration-babylon), [PlayCanvas](https://encantar.dev/api/integration-playcanvas), [Three.js](https://encantar.dev/api/integration-three), or any other! A static HTML page that you can host anywhere is all you need for WebAR!
 * **Frictionless for users** - With encantar.js, users don't need to download apps. They can simply open your web page, typically by scanning a QR code, and easily experience Augmented Reality in the browser.
 * **Image tracking** - Track [custom images](https://encantar.dev/guidelines-for-images) such as cartoons or photos with ease — there is no need for manual training steps or custom setups. This is also known as Natural Feature Tracking.
 * **Pointer tracking** - Create interactive experiences based on touch and mouse input with a convenient and user-friendly API.
 * **Addons** - Enchant your users with [additional features](https://encantar.dev/addons) that enhance the core of encantar.js!
-
-## Documentation
-
-* [Get started with encantar.js](https://encantar.dev/tutorial)
-* [Guidelines for Images](https://encantar.dev/guidelines-for-images)
-* [API Spellbook](https://encantar.dev/api)
-* [FAQ](https://encantar.dev/faq)
 
 ## About
 
