@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>encantar.js: GPU-accelerated Augmented Reality library for the web</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ config.site_description }}">
+  <meta name="author" content="Alexandre Martins">
+  <meta property="og:title" content="{% if page.title %}{{ page.title }} - {% endif %}{{ config.site_name }}">
+  <meta property="og:description" content="{{ config.site_description }}">
+  <meta property="og:url" content="{{ config.site_url }}">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="robots" content="index, follow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
+  <script data-goatcounter="https://encantar-js.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <script>
+(function() {
+
+window.addEventListener('load', function() {
+  setupReveal();
+});
+
+function setupReveal()
+{
+  if(typeof IntersectionObserver === 'undefined')
+    return;
+
+  const ratio = 0.25;
+  const observer = new IntersectionObserver(entries => {
+    for(const entry of entries) {
+      if(entry.intersectionRatio >= ratio)
+        entry.target.classList.remove('unrevealed');
+    }
+  }, { threshold: [0, ratio] });
+
+  const reveals = {
+    'article:nth-child(odd)': 'reveal-left',
+    'article:nth-child(even)': 'reveal-right',
+    'section:not(#about) h2': 'reveal',
+    '#about': 'reveal-left',
+  };
+
+  for(const [selector, className] of Object.entries(reveals)) {
+    for(const element of document.querySelectorAll(selector)) {
+        element.classList.add(className);
+        element.classList.add('unrevealed');
+        observer.observe(element);
+    }
+  }
+}
+
+})();
+  </script>
+  <style>
+:root {
+  --white: #ffffff;
+  --violet: #6d28d9;
+  --violet-deep: #4c1d95;
+  --violet-bright: #7c3aed;
+  --gold: #ffd500;
+  --gold-warm: #f59e0b;
+  --gold-soft: #fef08a;
+  --card-bg: #8549e6;
+  --secondary-button: #8e55eb;
+  --primary-button: #1e1b4b;
+  --radius: 1.25rem;
+  --max-width: 56rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Lato", sans-serif;
+  color: var(--white);
+  background: linear-gradient(180deg, var(--violet-bright) 0%, var(--violet) 45%, var(--violet-deep) 100%);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+#intro > *,
+main > section {
+  max-width: var(--max-width);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+#intro {
+  padding: 4rem 1.25rem 2.5rem;
+  text-align: center;
+}
+
+#intro h1 {
+  margin: 0 auto;
+  text-align: center;
+  font-size: min(5.5rem, 15vw);
+  font-weight: bold;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--white);
+  text-shadow: 0 0 32px rgba(255, 255, 255, 0.85);
+}
+
+#intro h2 {
+  margin: 1.5rem auto 0;
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--gold-soft);
+}
+
+#intro p {
+  margin: 1.2rem auto 0;
+  color: var(--white);
+  font-size: 1.26rem;
+}
+
+#intro p strong {
+  color: var(--white);
+  font-weight: bold;
+}
+
+#intro p em {
+  font-style: normal;
+  font-weight: bold;
+  color: var(--gold-soft);
+  text-decoration: none;
+}
+
+#intro nav {
+  margin: 2rem auto;
+}
+
+#intro nav a {
+  width: 100%;
+}
+
+a.button {
+  text-align: center;
+  min-height: 44px;
+  padding: 0.7rem 1.65rem;
+  border: none;
+  border-radius: 9999px;
+  font-size: 1.0rem;
+  font-weight: bold;
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+  background-color: var(--white);
+  color: var(--secondary-button);
+  box-shadow: 0 6px 18px rgba(30, 27, 75, 0.22);
+}
+
+a.button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+}
+
+a.button.primary-button {
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-warm) 100%);
+  color: var(--primary-button);
+  /*box-shadow: 0 8px 22px rgba(255, 213, 0, 0.3);*/
+}
+
+a.button.primary-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(255, 213, 0, 0.45);
+}
+
+#intro figure {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 2.5rem auto 0;
+  border: none;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 18px 42px rgba(30, 27, 75, 0.35);
+}
+
+#intro figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+main {
+  padding: 0 1.25rem;
+}
+
+main > section {
+  padding: 3rem 0;
+}
+
+section h2 {
+  margin: 0 0 2rem;
+  text-align: center;
+  font-size: 1.8rem;
+  font-weight: bold;
+  letter-spacing: -0.02em;
+  color: var(--white);
+}
+
+section > div {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+article {
+  padding: 1.75rem;
+  border: none;
+  border-radius: var(--radius);
+  background-color: var(--card-bg);
+  color: var(--white);
+  box-shadow: 0 14px 32px rgba(30, 27, 75, 0.22);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+article:hover {
+/*
+  transform: translateY(-2px);
+  box-shadow: 0 18px 38px rgba(30, 27, 75, 0.28);
+*/
+  transform: scale(1.02);
+}
+
+#get-started article {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+#get-started article a {
+  margin-top: auto;
+  padding-top: 0.7rem;
+}
+
+article h3 {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: bold;
+  color: var(--white);
+}
+
+article p {
+  margin: 0.5rem 0 0;
+  color: var(--white);
+  font-size: 1rem;
+}
+
+#about {
+  text-align: center;
+  padding-bottom: 4.5rem;
+  background-image: url(img/site-footer.png);
+  background-size: 70%;
+  background-repeat: no-repeat;
+  background-position: 50% 100%;
+}
+
+#about p {
+  max-width: 40rem;
+  margin: 0 auto 1.75rem;
+  color: var(--white);
+  font-size: 1.1rem;
+}
+
+#about p a {
+  color: var(--gold);
+  font-weight: bold;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 213, 0, 0.6);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+#about p a:hover {
+  color: var(--white);
+}
+
+.reveal, .reveal-left, .reveal-right {
+  opacity: 1;
+  transition: transform 0.5s ease-out, opacity 0.5s ease-out;
+}
+
+.reveal.unrevealed {
+  opacity: 0;
+  transform: translateY(2rem);
+}
+
+.reveal-left.unrevealed {
+  opacity: 0;
+  transform: translateX(-5rem);
+}
+
+.reveal-right.unrevealed {
+  opacity: 0;
+  transform: translateX(5rem);
+}
+
+@media (min-width: 540px) {
+  #intro nav a {
+    width: auto;
+  }
+}
+
+@media (min-width: 700px) {
+  #intro {
+    padding: 3.5rem 1.5rem 3.5rem;
+  }
+
+  main > section {
+    padding: 4rem 0;
+  }
+
+  section > div {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+}
+  </style>
+</head>
+<body>
+
+<header id="intro">
+  <h1>encantar.js</h1>
+  <h2>Create AR for the browser. Self-host. No app store.</h2>
+  <p>Just scan a QR code and you're instantly in. Run in <em>any</em> device.</p>
+  <nav>
+    <a href="#get-started" class="button primary-button">Get Started</a>
+  </nav>
+  <figure>
+    <a href="img/site-poster.webp" target="_blank">
+      <img src="img/site-poster.webp" alt="Augmented Reality demo poster with QR code">
+    </a>
+  </figure>
+</header>
+
+<main>
+
+  <section id="why">
+    <h2>Why encantar.js</h2>
+    <div>
+      <article>
+        <h3>WebAR on any device</h3>
+        <p>Support for iOS, Android, and even Desktops! No need for native AR / WebXR. No need to install apps or enable experimental browser flags.</p>
+      </article>
+      <article>
+        <h3>Self-hosted &amp; open source</h3>
+        <p>Your WebAR project is just a static website that you can host anywhere, with no lock-in or gatekeeping. Open source puts you in control.</p>
+      </article>
+      <article>
+        <h3>Blazing fast Augmented Reality</h3>
+        <p>encantar.js delivers high-performance WebAR thanks to a powerful combination of GPU acceleration, WebAssembly, and mathemagical wizardry.</p>
+      </article>
+      <article>
+        <h3>Bring your tools</h3>
+        <p>Choose your preferred 3D framework or library. Official integrations exist for A-Frame, Babylon.js, PlayCanvas, and Three.js.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="get-started">
+    <h2>Get Started</h2>
+    <div>
+      <article>
+        <h3>Start with No Code</h3>
+        <p>Begin by visually editing the AR Starter Kit. No need to code anything. You won't believe how easy it is to get started with WebAR!</p>
+        <a href="/api/integration-playcanvas" class="button primary-button">Quick start</a>
+      </article>
+      <article>
+        <h3>Bring images to life</h3>
+        <p>Create enchanted posters, flyers, books, murals, business cards, and more with Image Tracking and in your preferred 3D engine.</p>
+        <a href="/demos" class="button primary-button">Try the demos</a>
+      </article>
+      <article>
+        <h3>Learn WebAR</h3>
+        <p>Learn the magical recipes and formulae for a comprehensive view of the technical aspects of Augmented Reality on the web.</p>
+        <a href="/tutorial" class="button">Read the tutorial</a>
+      </article>
+      <article>
+        <h3>Browse the source</h3>
+        <p>encantar.js is transparent open source software. If you're a computer geek and a math nerd, discover how the magic is made!</p>
+        <a href="https://github.com/alemart/encantar-js" target="_blank" class="button">View on GitHub</a>
+      </article>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2>About</h2>
+    <p>encantar.js is created by <a href="https://github.com/alemart" target="_blank">Alexandre Martins</a>, a software engineer from Brazil. It's based on <a href="https://github.com/alemart/speedy-vision" target="_blank">speedy-vision</a>, a computer vision library created by the same author.</p>
+    <a href="/contact" class="button">Get in touch</a>
+  </section>
+
+</main>
+
+</body>
+</html>
