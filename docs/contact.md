@@ -1,5 +1,5 @@
-# Contact
+# Support & consulting
 
-I'm happy to help with library-specific questions. Just reach out to me at <a class="contact-link"><noscript>support@this.domain</noscript></a>. Note that my support does not include services like custom development or debugging your application, unless we have a separate agreement.
+Dedicated support and on-demand consulting are available for your project. The software engineer behind encantar.js can offer you technical guidance, troubleshoot issues, provide answers, suggest next steps, and deliver custom development for your project.
 
-See also: [FAQ](faq.md), [API Reference](/api).
+[Book support](/support){ .md-button ._blank }

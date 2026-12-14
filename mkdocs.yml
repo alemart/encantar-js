@@ -31,12 +31,12 @@ plugins:
   - redirects:
       redirect_maps:
         'api/index.md': 'api/ar.md'
-        'buy/index.md': 'https://store.encantar.dev/l/augmented-reality-framework-for-webar'
+        'buy/index.md': 'https://store.encantar.dev/l/augmented-reality-framework-for-webar?wanted=true'
         'buy/ar-button.md': 'https://store.encantar.dev/l/video-player-for-webar'
         'buy/ar-clickable.md': 'https://store.encantar.dev/l/video-player-for-webar'
         'buy/ar-video-player.md': 'https://store.encantar.dev/l/video-player-for-webar'
         'buy/ar-snapshot-button.md': 'https://store.encantar.dev/l/photo-app-for-webar'
-        'download.md': 'https://encantar.dev/faq#licensing'
+        'support.md': 'https://ko-fi.com/alemart/commissions'
 
 markdown_extensions:
   - admonition
@@ -61,8 +61,9 @@ dev_addr: 127.0.0.1:8008
 
 nav:
   - 'Home': 'index.md'
-  - 'Demos':
+  - 'Try encantar.js':
     - 'Demos': 'demos.md'
+    - 'Download': 'download.md'
   - 'Add-Ons':
     - 'Add-Ons': 'addons/index.md'
     - 'AR Button': 'addons/ar-button.md'
@@ -71,7 +72,7 @@ nav:
     - 'Take Photos': 'addons/ar-snapshot-button.md'
     - 'Asset Manager': 'addons/asset-manager.md'
     - 'More Add-Ons': 'addons/more-addons.md'
-  - 'Learn':
+  - 'Learn WebAR':
     - 'Introduction': 'tutorial/index.md'
     - 'Concepts': 'tutorial/concepts.md'
     - 'Set up a web server': 'tutorial/set-up-a-web-server.md'
@@ -138,9 +139,9 @@ nav:
       - 'SpeedySize': 'api/speedy-size.md'
       - 'SpeedyMatrix': 'api/speedy-matrix.md'
       - 'SpeedyPromise': 'api/speedy-promise.md'
-  - 'Help':
+  - 'Get support':
+    - 'Support & consulting': 'contact.md'
     - 'FAQ': 'faq.md'
-    - 'Contact': 'contact.md'
     - 'Guidelines for Images': 'guidelines-for-images.md'
     - 'License': 'license.md'
-    - 'GPL vs LGPL on the web': 'why-gpl-over-lgpl.md'
+    - 'GPL library': 'why-gpl-over-lgpl.md'

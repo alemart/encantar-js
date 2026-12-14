@@ -30,23 +30,5 @@ document.addEventListener('DOMContentLoaded', function() {
 {% endblock %}
 
 {% block footer %}
-{% if False %}
-<a href="/contact" id="support-button" class="md-button" style="right:12px;left:initial;bottom:18px">
-    &#x1F468;&#x200D;&#x1F4BB;
-    Need help?
-</a>
-{% elif False %}
-<!-- Think of a different layout? -->
-<button id="support-button" style="right:12px;left:initial;bottom:18px" onclick="document.getElementById('support-widget').classList.toggle('invisible')">
-    &#x1F468;&#x200D;&#x1F4BB;
-    Need help?
-</button>
-<section id="support-widget" class="md-typeset invisible" style="right:12px;left:initial;bottom:80px;width:350px">
-    <h4>Get expert help</h4>
-    <p>If you have any questions, please send your inquiries to <a class="contact-link" href="#"></a>. I will respond to you as soon as possible.</p>
-</section>
-{% elif False %}
-<script src="/js/donate.js"></script>
-{% endif %}
 {{ super() }}
 {% endblock %}

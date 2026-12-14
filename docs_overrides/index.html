@@ -17,14 +17,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
   <script data-goatcounter="https://encantar-js.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   <script>
-(function() {
-
-window.addEventListener('load', function() {
-  setupReveal();
-});
-
-function setupReveal()
-{
+window.addEventListener('load', () => {
   if(typeof IntersectionObserver === 'undefined')
     return;
 
@@ -50,9 +43,7 @@ function setupReveal()
         observer.observe(element);
     }
   }
-}
-
-})();
+});
   </script>
   <style>
 :root {
@@ -131,7 +122,7 @@ main > section {
   font-weight: bold;
 }
 
-#intro p em {
+#intro em {
   font-style: normal;
   font-weight: bold;
   color: var(--gold-soft);
@@ -146,8 +137,10 @@ main > section {
   width: 100%;
 }
 
-a.button {
-  text-align: center;
+a.button, a.primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   min-height: 44px;
   padding: 0.7rem 1.65rem;
   border: none;
@@ -155,25 +148,23 @@ a.button {
   font-size: 1.0rem;
   font-weight: bold;
   text-decoration: none;
-  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
   background-color: var(--white);
   color: var(--secondary-button);
   box-shadow: 0 6px 18px rgba(30, 27, 75, 0.22);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
 }
 
-a.button:hover {
+a.primary-button {
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-warm) 100%);
+  color: var(--primary-button);
+}
+
+a.button:hover, a.primary-button:hover {
   transform: translateY(-2px);
   filter: brightness(1.08);
 }
 
-a.button.primary-button {
-  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-warm) 100%);
-  color: var(--primary-button);
-  /*box-shadow: 0 8px 22px rgba(255, 213, 0, 0.3);*/
-}
-
-a.button.primary-button:hover {
-  transform: translateY(-2px);
+a.primary-button:hover {
   box-shadow: 0 12px 28px rgba(255, 213, 0, 0.45);
 }
 
@@ -227,22 +218,18 @@ article {
 }
 
 article:hover {
-/*
-  transform: translateY(-2px);
-  box-shadow: 0 18px 38px rgba(30, 27, 75, 0.28);
-*/
   transform: scale(1.02);
 }
 
-#get-started article {
+#next-steps article {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 0.75rem;
 }
 
-#get-started article a {
-  margin-top: auto;
+#next-steps article a {
+  margin-top: 0.5rem;
   padding-top: 0.7rem;
 }
 
@@ -282,10 +269,11 @@ article p {
   text-decoration-color: rgba(255, 213, 0, 0.6);
   text-decoration-thickness: 2px;
   text-underline-offset: 3px;
+  margin-top: 1.75rem;
 }
 
 #about p a:hover {
-  color: var(--white);
+  color: var(--gold-soft);
 }
 
 .reveal, .reveal-left, .reveal-right {
@@ -333,11 +321,11 @@ article p {
 <body>
 
 <header id="intro">
-  <h1>encantar.js</h1>
+  <h1>encant<em>ar</em>.js</h1>
   <h2>Create AR for the browser. Self-host. No app store.</h2>
-  <p>Just scan a QR code and you're instantly in. Run in <em>any</em> device.</p>
+  <p>Just scan a QR code and you're instantly in. Run on <em>any</em> device.</p>
   <nav>
-    <a href="#get-started" class="button primary-button">Get Started</a>
+    <a href="#why" class="primary-button">Get started</a>
   </nav>
   <figure>
     <a href="img/site-poster.webp" target="_blank">
@@ -353,7 +341,7 @@ article p {
     <div>
       <article>
         <h3>WebAR on any device</h3>
-        <p>Support for iOS, Android, and even Desktops! No need for native AR / WebXR. No need to install apps or enable experimental browser flags.</p>
+        <p>Run WebAR on iOS, Android, and even Desktops! No need for native AR support / WebXR. No app installs or experimental browser flags &mdash; just standard web.</p>
       </article>
       <article>
         <h3>Self-hosted &amp; open source</h3>
@@ -361,7 +349,7 @@ article p {
       </article>
       <article>
         <h3>Blazing fast Augmented Reality</h3>
-        <p>encantar.js delivers high-performance WebAR thanks to a powerful combination of GPU acceleration, WebAssembly, and mathemagical wizardry.</p>
+        <p>encantar.js delivers 60 FPS lightweight WebAR thanks to a powerful combination of GPU acceleration, WebAssembly, and mathemagical wizardry.</p>
       </article>
       <article>
         <h3>Bring your tools</h3>
@@ -370,27 +358,27 @@ article p {
     </div>
   </section>
 
-  <section id="get-started">
-    <h2>Get Started</h2>
+  <section id="next-steps">
+    <h2>What to do next</h2>
     <div>
       <article>
         <h3>Start with No Code</h3>
-        <p>Begin by visually editing the AR Starter Kit. No need to code anything. You won't believe how easy it is to get started with WebAR!</p>
-        <a href="/api/integration-playcanvas" class="button primary-button">Quick start</a>
+        <p>Get started by visually editing the AR Starter Kit. Customize a working WebAR project in minutes, with no coding required.</p>
+        <a href="/api/integration-playcanvas" class="primary-button">Quick start</a>
       </article>
       <article>
         <h3>Bring images to life</h3>
         <p>Create enchanted posters, flyers, books, murals, business cards, and more with Image Tracking and in your preferred 3D engine.</p>
-        <a href="/demos" class="button primary-button">Try the demos</a>
+        <a href="/demos" class="primary-button">Try the demos</a>
       </article>
       <article>
         <h3>Learn WebAR</h3>
-        <p>Learn the magical recipes and formulae for a comprehensive view of the technical aspects of Augmented Reality on the web.</p>
+        <p>Dive into the technical aspects of Augmented Reality for the web. Learn the magical recipes and formulae with a step-by-step guide.</p>
         <a href="/tutorial" class="button">Read the tutorial</a>
       </article>
       <article>
-        <h3>Browse the source</h3>
-        <p>encantar.js is transparent open source software. If you're a computer geek and a math nerd, discover how the magic is made!</p>
+        <h3>Browse the source code</h3>
+        <p>encantar.js is open source software. It makes WebAR technology accessible to everyone, regardless of background or budget.</p>
         <a href="https://github.com/alemart/encantar-js" target="_blank" class="button">View on GitHub</a>
       </article>
     </div>

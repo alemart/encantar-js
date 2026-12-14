@@ -30,7 +30,7 @@ Using encantar.js in the PlayCanvas Editor is a great choice for creating WebAR 
 First of all, [enter the PlayCanvas Editor](https://playcanvas.com/editor){ ._blank } and create a new **Empty Project** (WebXR is **not** required). Once you do, follow these steps:
 
 1. At the center of the Editor, you'll find the **Assets Panel**. Click the **\[+\]** button at the top and create a new folder. Select that new folder by left-clicking it. Rename it to _encantar_ by changing the Name field in the **Inspector**, located to the right of the Assets Panel. <figure>![](../img/playcanvas-new-folder.png)</figure>
-2. [Download encantar.js](/download){ ._blank } and upload it to your PlayCanvas project: (use the **\[+\]** button again)
+2. [Download encantar.js](../download.md){ ._blank } and upload it to your PlayCanvas project: (use the **\[+\]** button again)
     1. Upload dist/encantar.**module.js** to the encantar folder. Rename it to encantar.**mjs**.
     2. Upload the PlayCanvas integration, dist/integrations/playcanvas-with-encantar.mjs.
     3. Optionally, upload dist/addons/scan-gimmick.mjs. This is an aesthetic addon.
@@ -108,7 +108,7 @@ Click the **Publish / Download** button at the sidebar, located to the left of t
 
 Now that you've got the Image Tracking working, the next step is to use the [PlayCanvas API](https://developer.playcanvas.com){ ._blank } to create your interactive experiences. Unleash your creativity and build something amazing!
 
-If you need further assistance, [study the demos](#try-the-demos) or [get in touch](../contact.md).
+If you need further assistance, [study the demos](../demos.md) or [get in touch](../contact.md).
 
 Congratulations on making it this far!
 
