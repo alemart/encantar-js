@@ -1,11 +1,38 @@
+:root {
+  --violet: #6d28d9;
+  --violet-deep: #4c1d95;
+  --violet-bright: #7c3aed;
+}
+
 body {
-    background-color: #673ab6;
-    background-image: url(../assets/poster.svg);
+    background-image: url(../assets/loading.svg), radial-gradient(circle at center, var(--violet-bright) 0%, var(--violet) 45%, var(--violet-deep) 100%);
     background-position: center;
     background-repeat: no-repeat;
     height: 100vh;
     margin: 0;
     padding: 0;
+}
+
+body::before {
+    content: "";
+    margin: 72px auto 0 auto;
+    width: 50px;
+    height: 50px;
+    border: 8px solid rgba(255, 255, 255, 0.5);
+    border-top: 8px solid #fff885;
+    border-radius: 50%;
+    animation: spin 1s cubic-bezier(.46,.03,.52,.96) infinite;
+
+    display: inline-block;
+    position: fixed;
+    top: calc(50% - 25px);
+    left: calc(50% - 25px);
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
 }
 
 #scan {
