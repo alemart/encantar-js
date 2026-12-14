@@ -451,7 +451,7 @@ export class Quaternion
         let dot = this._dot(q);
 
         // this and q are assumed to be unit quaternions;
-        // (Math.abs(dot) > 1) may be true due to floating point errors
+        // |dot| may be greater than 1 due to floating point errors
         dot = Math.max(-1, Math.min(dot, 1)); // prevent NaN when computing acos
 
         // clamp t to [0,1]
@@ -470,28 +470,22 @@ export class Quaternion
         // if omega is approximately zero, use linear interpolation, so that
         // we don't divide by zero (note that slerp -> lerp when omega -> 0
         // because sin x -> x when x -> 0)
-        if(dot > 0.999) {
-            const sa = 1 - t, sb = t;
+        let a = 1 - t, b = t;
+        if(dot < 0.999) {
 
-            this._x = sa * x + sb * q._x;
-            this._y = sa * y + sb * q._y;
-            this._z = sa * z + sb * q._z;
-            this._w = sa * w + sb * q._w;
+            const omega = Math.acos(dot); // not NaN
+            const c = Math.sin(omega);
 
-            return this._normalize();
+            a = Math.sin((1 - t) * omega) / c;
+            b = Math.sin(t * omega) / c;
+
         }
 
-        // compute slerp
-        const omega = Math.acos(dot); // not NaN
-        const a = Math.sin((1-t) * omega),
-              b = Math.sin(t * omega),
-              c = Math.sin(omega);
-        const sa = a/c, sb = b/c;
-
-        this._x = sa * x + sb * q._x;
-        this._y = sa * y + sb * q._y;
-        this._z = sa * z + sb * q._z;
-        this._w = sa * w + sb * q._w;
+        // interpolate
+        this._x = a * x + b * q._x;
+        this._y = a * y + b * q._y;
+        this._z = a * z + b * q._z;
+        this._w = a * w + b * q._w;
 
         return this._normalize();
     }
