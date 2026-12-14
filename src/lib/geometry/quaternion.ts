@@ -423,6 +423,81 @@ export class Quaternion
     }
 
     /**
+     * Dot product
+     * @param q a quaternion
+     * @returns the dot product between this and q
+     * @internal
+     */
+    _dot(q: Quaternion): number
+    {
+        return (
+            this._x * q._x +
+            this._y * q._y +
+            this._z * q._z +
+            this._w * q._w
+        );
+    }
+
+    /**
+     * Spherical linear interpolation
+     * @param q unit quaternion
+     * @param t in [0,1]; 0 maps to this, and 1 maps to q
+     * @returns this quaternion, modified after interpolation
+     * @internal
+     */
+    _slerp(q: Quaternion, t: number): Quaternion
+    {
+        let x = this._x, y = this._y, z = this._z, w = this._w;
+        let dot = this._dot(q);
+
+        // this and q are assumed to be unit quaternions;
+        // (Math.abs(dot) > 1) may be true due to floating point errors
+        dot = Math.max(-1, Math.min(dot, 1)); // prevent NaN when computing acos
+
+        // clamp t to [0,1]
+        t = Math.max(0, Math.min(t, 1));
+
+        // if omega > pi/2, slerp will take the long path around the hypersphere
+        // unless we invert one of the quaternions
+        if(dot < 0) {
+            x = -x;
+            y = -y;
+            z = -z;
+            w = -w;
+            dot = -dot;
+        }
+
+        // if omega is approximately zero, use linear interpolation, so that
+        // we don't divide by zero (note that slerp -> lerp when omega -> 0
+        // because sin x -> x when x -> 0)
+        if(dot > 0.999) {
+            const sa = 1 - t, sb = t;
+
+            this._x = sa * x + sb * q._x;
+            this._y = sa * y + sb * q._y;
+            this._z = sa * z + sb * q._z;
+            this._w = sa * w + sb * q._w;
+
+            return this._normalize();
+        }
+
+        // compute slerp
+        const omega = Math.acos(dot); // not NaN
+        const a = Math.sin((1-t) * omega),
+              b = Math.sin(t * omega),
+              c = Math.sin(omega);
+        const sa = a/c, sb = b/c;
+
+        this._x = sa * x + sb * q._x;
+        this._y = sa * y + sb * q._y;
+        this._z = sa * z + sb * q._z;
+        this._w = sa * w + sb * q._w;
+
+        return this._normalize();
+    }
+
+
+    /**
      * Clone this quaternion
      * @returns a clone of this quaternion
      * @internal
