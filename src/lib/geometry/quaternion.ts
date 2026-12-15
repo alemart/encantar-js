@@ -523,5 +523,43 @@ export class Quaternion
         return this;
     }
 
+    /**
+     * Right multiplication, i.e., this * q
+     * @param q
+     * @returns this quaternion, multiplied
+     * @internal
+     */
+    _rightMultiply(q: Quaternion): Quaternion
+    {
+        const px = this._x, py = this._y, pz = this._z, pw = this._w;
+        const qx = q._x, qy = q._y, qz = q._z, qw = q._w;
 
+        // p * q = this * q
+        this._x = px * qw + pw * qx + py * qz - pz * qy;
+        this._y = py * qw + pw * qy + pz * qx - px * qz;
+        this._z = pz * qw + pw * qz + px * qy - py * qx;
+        this._w = pw * qw - (px * qx + py * qy + pz * qz);
+
+        return this;
+    }
+
+    /**
+     * Left multiplication, i.e., p * this
+     * @param p
+     * @returns this quaternion, multiplied
+     * @internal
+     */
+    _leftMultiply(p: Quaternion): Quaternion
+    {
+        const px = p._x, py = p._y, pz = p._z, pw = p._w;
+        const qx = this._x, qy = this._y, qz = this._z, qw = this._w;
+
+        // p * q = p * this
+        this._x = px * qw + pw * qx + py * qz - pz * qy;
+        this._y = py * qw + pw * qy + pz * qx - px * qz;
+        this._z = pz * qw + pw * qz + px * qy - py * qx;
+        this._w = pw * qw - (px * qx + py * qy + pz * qz);
+
+        return this;
+    }
 }
