@@ -171,6 +171,16 @@ export class Quaternion
     }
 
     /**
+     * Clone this quaternion
+     * @returns a clone of this quaternion
+     * @internal
+     */
+    _clone(): Quaternion
+    {
+        return new Quaternion(this._x, this._y, this._z, this._w);
+    }
+
+    /**
      * Normalize this quaternion
      * @returns this quaternion, normalized
      * @internal
@@ -261,7 +271,7 @@ export class Quaternion
         /*
 
         Let q = x i + y j + z k + w be a unit quaternion and
-        p = x_p i + y_p j + z_p k be a purely imaginary quaternion (w_p = 0)
+        p = x_p i + y_p j + z_p k be a pure imaginary quaternion (w_p = 0)
         representing a vector or point P = (x_p, y_p, z_p) in 3D space.
 
         Let's rewrite q as q = v + w, where v = x i + y j + z k, and then
@@ -458,7 +468,8 @@ export class Quaternion
         t = Math.max(0, Math.min(t, 1));
 
         // if omega > pi/2, slerp will take the long path around the hypersphere
-        // unless we invert one of the quaternions
+        // let's take the additive inverse of one of the quaternions instead
+        // (unit quaternions +q and -q encode the same rotation)
         if(dot < 0) {
             x = -x;
             y = -y;
@@ -490,14 +501,27 @@ export class Quaternion
         return this._normalize();
     }
 
-
     /**
-     * Clone this quaternion
-     * @returns a clone of this quaternion
+     * Invert this quaternion
+     * @returns this quaternion, inverted
      * @internal
      */
-    _clone(): Quaternion
+    _invert(): Quaternion
     {
-        return new Quaternion(this._x, this._y, this._z, this._w);
+        // since q q* = q* q = |q|^2, it follows that q^(-1) = q* / |q|^2
+        const x = this._x, y = this._y, z = this._z, w = this._w;
+        const len2 = x*x + y*y + z*z + w*w;
+
+        if(len2 < EPSILON)
+            return this;
+
+        this._x = -x / len2;
+        this._y = -y / len2;
+        this._z = -z / len2;
+        this._w = +w / len2;
+
+        return this;
     }
+
+
 }
