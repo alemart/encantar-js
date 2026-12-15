@@ -286,6 +286,27 @@ export class Vector2
     }
 
     /**
+     * Linear interpolation
+     * @param v other vector
+     * @param t in [0,1]; 0 maps to this, and 1 maps to v
+     * @returns this vector, modified after interpolation
+     * @internal
+     */
+    _lerp(v: Vector2, t: number): Vector2
+    {
+        const ux = this._x, uy = this._y;
+        const vx = v._x, vy = v._y;
+
+        const b = Math.max(0, Math.min(t, 1));
+        const a = 1 - b;
+
+        this._x = a * ux + b * vx;
+        this._y = a * uy + b * vy;
+
+        return this;
+    }
+
+    /**
      * Clone this vector
      * @returns a clone of this vector
      * @internal

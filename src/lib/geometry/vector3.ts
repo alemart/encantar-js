@@ -321,6 +321,28 @@ export class Vector3
     }
 
     /**
+     * Linear interpolation
+     * @param v other vector
+     * @param t in [0,1]; 0 maps to this, and 1 maps to v
+     * @returns this vector, modified after interpolation
+     * @internal
+     */
+    _lerp(v: Vector3, t: number): Vector3
+    {
+        const ux = this._x, uy = this._y, uz = this._z;
+        const vx = v._x, vy = v._y, vz = v._z;
+
+        const b = Math.max(0, Math.min(t, 1));
+        const a = 1 - b;
+
+        this._x = a * ux + b * vx;
+        this._y = a * uy + b * vy;
+        this._z = a * uz + b * vz;
+
+        return this;
+    }
+
+    /**
      * Compute the rotation q p q* in place, where q is a unit quaternion,
      * q* is its conjugate and multiplicative inverse, and p is this vector
      * @param q unit quaternion
