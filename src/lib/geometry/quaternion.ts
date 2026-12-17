@@ -28,6 +28,9 @@ import { Vector3 } from './vector3';
 /** Small number */
 const EPSILON = 1e-6;
 
+/** Not-a-Number */
+const NAN = Number.NaN;
+
 // public / non-internal methods do not change the contents of the quaternion
 
 
@@ -210,6 +213,22 @@ export class Quaternion
         this._x = -this._x;
         this._y = -this._y;
         this._z = -this._z;
+
+        return this;
+    }
+
+    /**
+     * Scale this quaternion by a scalar
+     * @param s scalar
+     * @returns this quaternion, scaled
+     * @internal
+     */
+    _scale(s: number): Quaternion
+    {
+        this._x *= s;
+        this._y *= s;
+        this._z *= s;
+        this._w *= s;
 
         return this;
     }
@@ -482,7 +501,7 @@ export class Quaternion
         // we don't divide by zero (note that slerp -> lerp when omega -> 0
         // because sin x -> x when x -> 0)
         let a = 1 - t, b = t;
-        if(dot < 0.999) {
+        if(dot < 0.9994) { // acos(threshold) ~ 2 degrees
 
             const omega = Math.acos(dot); // not NaN
             const c = Math.sin(omega);
@@ -561,5 +580,207 @@ export class Quaternion
         this._w = pw * qw - (px * qx + py * qy + pz * qz);
 
         return this;
+    }
+
+    /**
+     * Raise this quaternion to the m-th power
+     * @param m
+     * @returns this quaternion
+     * @internal
+     */
+    _pow(m: number): Quaternion
+    {
+        /*
+
+        Let u be a pure quaternion of unit length. These results hold:
+
+        u^0 = u^1 u^(-1) = u^(-1) u^1 = u* u = u u* = -<u,u*> = -<u*,u> = 1
+        u^1 = u
+        u^2 = u u = -<u,u> = -(|u|^2) = -1
+        u^3 = (u u) u = u (u u) = -u
+        u^4 = (u u) (u u) = 1
+
+        <.,.> denotes the dot product.
+
+        Multiplication with a scalar is commutative.
+
+        -----
+
+        Let v be a non-zero pure quaternion. Write it as v = |v| u, where |v| is
+        the length of v and u is the pure quaternion of unit length v / |v|.
+        Let's derive Euler's formula using Taylor's expansion for exp:
+
+        exp(v) = exp(|v|u) = sum_n>=0 { (|v|u)^n / n! } =
+        sum_n>=0 { (|v|^n u^n) / n! } = sum_n>=0 { u^n (|v|^n / n!) } =
+        ( |v|^0/0! - |v|^2/2! + |v|^4/4! - |v|^6/6! + ... ) +
+        ( |v|^1/1! - |v|^3/3! + |v|^5/5! - |v|^7/7! + ... ) u =
+        cos |v| + u sin |v|
+
+        If v is zero, then v is a scalar and exp(v) = 1.
+
+        -----
+
+        Let q be a unit quaternion. Write it as q = w + v, where v is a pure
+        quaternion and w is the real part of q. Moreover, write v = |v| u as
+        above, so that q = w + |v| u. Since 1 = |q| = |q|^2 = w^2 + |v|^2,
+        there is a real number t such that w = cos t and |v| = sin t. Hence,
+        q = cos t + u sin t = exp(tu) for some t.
+
+        Additionally, since the length |v| must be non-negative, it follows that
+        0 <= |v| = sin t, meaning that we can choose t such that 0 <= t <= pi.
+
+        Suppose that |v| > 0. If cos t = w and sin t = |v| > 0, then we can find
+        t by computing atan2(|v|, w). Moreover, u = v / |v|.
+
+        Now suppose that |v| = 0. This means that q is the real number w = +-1.
+        If w is 1, set t = 0. If w is -1, set t = pi. In both cases, set u to
+        any pure quaternion of unit length, e.g., u = i.
+
+        This is how we convert q to polar form.
+
+        -----
+
+        Raising a unit quaternion q to the m-th power can be done as follows:
+
+        q^m = exp((tu)*m) = exp((tm)*u) = exp((mt)*u) = cos(mt) + u sin(mt).
+
+        As above, we pick 0 <= t <= pi and u as a pure quaternion of length 1.
+        Recall that multiplication with a scalar is commutative. Moreover,
+
+        |q^m|^2 = |cos(mt) + u sin(mt)|^2 = cos(mt)^2 + |u|^2 sin(mt)^2 = 1
+
+        Raising a unit quaternion to a scalar does not change its length.
+
+        -----
+
+        Let q~ be a non-zero quaternion. Write it as q~ = |q~| q, where q is
+        the unit quaternion q~ / |q~|. Let's convert q~ to polar form:
+
+        q~ = |q~| ( cos t + u sin t ) = |q~| exp(tu)
+
+        and raise it to the m-th power:
+
+        (q~)^m = |q~|^m exp((tu)*m) = |q~|^m ( cos(mt) + u sin(mt) )
+
+        Note that the resulting quaternion is scaled by |q~|^m.
+
+        If q~ is zero, then q~ is a scalar and (q~)^m = 0 if m > 0.
+
+        */
+
+        const x = this._x, y = this._y, z = this._z, w = this._w;
+        const vlen2 = x*x + y*y + z*z;
+        const len2 = vlen2 + w*w;
+        const len = Math.sqrt(len2);
+        const vlen = Math.sqrt(vlen2);
+
+        // not an unit quaternion?
+        if(Math.abs(len - 1.0) > 1e-4) {
+
+            // is it zero?
+            if(len < EPSILON) {
+                if(m > 0)
+                    return this._set(0, 0, 0, 0);
+                else if(m == 0)
+                    return this._set(0, 0, 0, 1);
+                else
+                    return this._set(NAN, NAN, NAN, NAN);
+            }
+
+            // convert to unit quaternion and scale
+            const scale = Math.pow(len, m);
+            return this._scale(1/len)._pow(m)._scale(scale);
+
+        }
+
+        // Now we have an unit quaternion
+
+        // is it the scalar +1 or -1?
+        if(vlen < EPSILON) {
+            if(w > 0)
+                return this._set(0, 0, 0, 1); // 1^m = 1
+
+            const t = Math.PI;
+            return this._set(Math.sin(m*t), 0, 0, Math.cos(m*t)); // length 1
+        }
+
+        // convert to polar form
+        const t = Math.atan2(vlen, w);
+        const cos = Math.cos(m*t), sin = Math.sin(m*t);
+        const ux = x / vlen, uy = y / vlen, uz = z / vlen; // uw = 0
+
+        // cos(mt) + u sin(mt)
+        return this._set(
+            ux * sin,
+            uy * sin,
+            uz * sin,
+            cos
+        );
+    }
+
+    /**
+     * Compute the logarithm of this quaternion
+     * @returns this quaternion, modified
+     * @internal
+     */
+    _log(): Quaternion
+    {
+        /*
+
+        Let q be a unit quaternion. Write it in polar form q = exp(tu), with
+        0 <= t <= pi and u as a pure quaternion of length 1 as before. Define
+        the logarithm of q as the inverse of the exponential:
+
+        ln q = tu
+
+        As stated before, q^m = (exp(ln q))^m = exp(m * ln q) = exp(m tu).
+
+        Moreover, let q~ be a non-zero quaternion. Write it as q~ = |q~| q,
+        where q is the unit quaternion q~ / |q~|. Converting q~ to polar form
+        gives q~ = |q~| exp(tu) = exp(ln |q~|) exp(tu) = exp(ln |q~| + tu).
+        Define the logarithm of q~ as the inverse of the exponential:
+
+        ln q~ = ln |q~| + tu
+
+        Again, exp(ln |q~|) is a scalar, meaning: multiplication is commutative.
+
+        */
+
+        const x = this._x, y = this._y, z = this._z, w = this._w;
+        const vlen2 = x*x + y*y + z*z;
+        const len2 = vlen2 + w*w;
+        const len = Math.sqrt(len2);
+        const vlen = Math.sqrt(vlen2);
+
+        // not an unit quaternion?
+        if(Math.abs(len - 1.0) > 1e-4) {
+
+            // is it zero?
+            if(len < EPSILON)
+                return this._set(NAN, NAN, NAN, NAN);
+
+            // convert to unit quaternion and adapt
+            this._scale(1/len)._log();
+            this._w = Math.log(len);
+            return this;
+
+        }
+
+        // Now we have an unit quaternion
+
+        // is it the scalar +1 or -1?
+        if(vlen < EPSILON) {
+            if(w > 0)
+                return this._set(0, 0, 0, 0); // exp(0) = 1 = w = q => ln q = 0
+
+            return this._set(NAN, NAN, NAN, NAN);
+        }
+
+        // convert to polar form
+        const t = Math.atan2(vlen, w);
+        const ux = x / vlen, uy = y / vlen, uz = z / vlen; // uw = 0
+
+        // 0 + t u
+        return this._set(t * ux, t * uy, t * uz, 0);
     }
 }
