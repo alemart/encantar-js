@@ -13,6 +13,7 @@ body {
     padding: 0;
 }
 
+/* spinner */
 body::before {
     content: "";
     margin: 72px auto 0 auto;
@@ -21,7 +22,7 @@ body::before {
     border: 8px solid rgba(255, 255, 255, 0.5);
     border-top: 8px solid #fff885;
     border-radius: 50%;
-    animation: spin 1s cubic-bezier(.46,.03,.52,.96) infinite;
+    animation: spin 1s linear infinite;
 
     display: inline-block;
     position: fixed;
