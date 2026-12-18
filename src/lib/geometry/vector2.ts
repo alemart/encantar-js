@@ -226,6 +226,20 @@ export class Vector2
     }
 
     /**
+     * Copy this vector to v
+     * @param v a vector
+     * @returns this vector
+     * @internal
+     */
+    _copyTo(v: Vector2): Vector2
+    {
+        v._x = this._x;
+        v._y = this._y;
+
+        return this;
+    }
+
+    /**
      * Normalize this vector
      * @returns this vector, normalized
      * @internal

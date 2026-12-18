@@ -253,7 +253,7 @@ export class Quaternion
     }
 
     /**
-     * Copy q to this
+     * Copy q to this quaternion
      * @param q a quaternion
      * @returns this quaternion
      * @internal
@@ -264,6 +264,22 @@ export class Quaternion
         this._y = q._y;
         this._z = q._z;
         this._w = q._w;
+
+        return this;
+    }
+
+    /**
+     * Copy this quaternion to q
+     * @param q a quaternion
+     * @returns this quaternion
+     * @internal
+     */
+    _copyTo(q: Quaternion): Quaternion
+    {
+        q._x = this._x;
+        q._y = this._y;
+        q._z = this._z;
+        q._w = this._w;
 
         return this;
     }
