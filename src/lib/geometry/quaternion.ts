@@ -193,7 +193,7 @@ export class Quaternion
         const length = this.length();
 
         if(length < EPSILON) // zero?
-            return this;
+            return this._set(0, 0, 0, 1);
 
         this._x /= length;
         this._y /= length;
