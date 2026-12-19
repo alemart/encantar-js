@@ -554,16 +554,16 @@ export class Quaternion
     _invert(): Quaternion
     {
         // since q q* = q* q = |q|^2, it follows that q^(-1) = q* / |q|^2
-        const x = this._x, y = this._y, z = this._z, w = this._w;
-        const len2 = x*x + y*y + z*z + w*w;
+        const len2 = this._dot(this);
 
+        //if(len2 / EPSILON < EPSILON)
         if(len2 < EPSILON)
-            return this;
+            return this._set(NAN, NAN, NAN, NAN);
 
-        this._x = -x / len2;
-        this._y = -y / len2;
-        this._z = -z / len2;
-        this._w = +w / len2;
+        this._x = -this._x / len2;
+        this._y = -this._y / len2;
+        this._z = -this._z / len2;
+        this._w = +this._w / len2;
 
         return this;
     }
