@@ -235,10 +235,10 @@ export class Quaternion
 
     /**
      * Set the coordinates of this quaternion
-     * @param x x-coordinate
-     * @param y y-coordinate
-     * @param z z-coordinate
-     * @param w w-coordinate
+     * @param x x coordinate (imaginary)
+     * @param y y coordinate (imaginary)
+     * @param z z coordinate (imaginary)
+     * @param w w coordinate (real)
      * @returns this quaternion
      * @internal
      */
@@ -320,7 +320,7 @@ export class Quaternion
 
         q = cos(t) + u sin(t)
 
-        (since 0 <= |v| = sin(t), it follows that 0 <= t <= pi)
+        (since 0 <= |v| = sin(t), it follows that we can pick 0 <= t <= pi)
 
         A rotation of P, of 2t radians around axis u, can be computed as:
 
@@ -492,6 +492,15 @@ export class Quaternion
      */
     _slerp(q: Quaternion, t: number): Quaternion
     {
+        /*
+
+        slerp(q0,q,t) can also be expressed as (q q0^-1)^t q0. This curve is
+        analogous to the line t(p - p0) + p0 (lerp). The derivatives of both
+        w.r.t. to t are constants. This means that that we move from t = t0
+        to t = t1 with constant speed in both cases.
+
+        */
+
         let x = this._x, y = this._y, z = this._z, w = this._w;
         let dot = this._dot(q);
 
@@ -513,12 +522,13 @@ export class Quaternion
             dot = -dot;
         }
 
-        // if omega is approximately zero, use linear interpolation, so that
-        // we don't divide by zero (note that slerp -> lerp when omega -> 0
+        // if omega is approx. zero, use normalized linear interpolation, so
+        // that we don't divide by zero (note: slerp -> nlerp when omega -> 0
         // because sin x -> x when x -> 0)
         let a = 1 - t, b = t;
         if(dot < 0.9994) { // acos(threshold) ~ 2 degrees
 
+            // acos is numerically unstable around the edges (+-1)
             const omega = Math.acos(dot); // not NaN
             const c = Math.sin(omega);
 
@@ -646,11 +656,12 @@ export class Quaternion
         0 <= |v| = sin t, meaning that we can choose t such that 0 <= t <= pi.
 
         Suppose that |v| > 0. If cos t = w and sin t = |v| > 0, then we can find
-        t by computing atan2(|v|, w). Moreover, u = v / |v|.
+        t by computing atan2(|v|, w) or acos(w) (atan2 is numerically better).
+        Moreover, u = v / |v|.
 
         Now suppose that |v| = 0. This means that q is the real number w = +-1.
-        If w is 1, set t = 0. If w is -1, set t = pi. In both cases, set u to
-        any pure quaternion of unit length, e.g., u = i.
+        If w is 1, set t = acos(1) = 0. If w is -1, set t = acos(-1) = pi. In
+        both cases, set u to any pure quaternion of unit length, e.g., u = i.
 
         This is how we convert q to polar form.
 
