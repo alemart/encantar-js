@@ -25,11 +25,26 @@ import { Vector3 } from './vector3';
 import { Vector2 } from './vector2';
 import { NotSupportedError } from '../utils/errors';
 
-/** Two pi */
-const TWO_PI = 2.0 * Math.PI;
+/** Default alpha for low pass filters */
+const DEFAULT_ALPHA = 1; // identity filter
+
+/** Default beta coefficient (slope of the cutoff frequency) */
+const DEFAULT_BETA = 0; // no slope = constant cutoff frequency
+
+/** Default minimum cutoff frequency in Hz */
+const DEFAULT_MINCUTOFF = 1;
+
+/** Default cutoff frequency in Hz used in the filter of the derivative of the signal */
+const DEFAULT_DCUTOFF = 1;
 
 /** Minimum frequency in Hz */
 const MIN_FREQUENCY = 1e-6;
+
+/** Minimum delta time in seconds */
+const MIN_DELTATIME = 1e-5;
+
+/** Two pi */
+const TWO_PI = 2.0 * Math.PI;
 
 /** Helper type */
 type Constructor<T> = new (...args: any[]) => T;
@@ -116,7 +131,7 @@ class FilterableNumber implements Filterable<number>
     interpolate(src: number, dest: number, t: number): this
     {
         // linear interpolation
-        //t = Math.max(0, Math.min(t, 1)); // not needed
+        //t = Math.max(0, Math.min(t, 1)); // clamped in LowPassFilter
         this._value = src * (1 - t) + dest * t;
         return this;
     }
@@ -292,7 +307,7 @@ class FilterableDerivativeOfUnitQuaternion implements Filterable<Quaternion>
     interpolate(src: Quaternion, dest: Quaternion, t: number): this
     {
         // linear interpolation between two scalars
-        //t = Math.max(0, Math.min(t, 1)); // not needed
+        //t = Math.max(0, Math.min(t, 1)); // clamped in LowPassFilter
         this._value._set(0, 0, 0, src.w * (1 - t) + dest.w * t);
         return this;
     }
@@ -411,7 +426,7 @@ abstract class LowPassFilter<T>
      */
     constructor(filterable: Filterable<T>)
     {
-        this._alpha = 1.0; // identity filter
+        this._alpha = DEFAULT_ALPHA;
         this._isInitialized = false;
         this._prev = filterable;
     }
@@ -592,7 +607,7 @@ abstract class OneEuroFilter<T>
      * @param minCutoff minimum cutoff frequency in Hz, used to reduce jitter
      * @param dCutoff cutoff frequency of the derivative, in Hz
      */
-    constructor(filter: LowPassFilter<T>, derivativeFilter: LowPassFilter<T>, samplingFrequency: number, beta: number = 0, minCutoff: number = 1, dCutoff: number = 1)
+    constructor(filter: LowPassFilter<T>, derivativeFilter: LowPassFilter<T>, samplingFrequency: number, beta: number = DEFAULT_BETA, minCutoff: number = DEFAULT_MINCUTOFF, dCutoff: number = DEFAULT_DCUTOFF)
     {
         this._isInitialized = false;
         this._beta = Math.max(0, +beta);
@@ -665,7 +680,7 @@ abstract class OneEuroFilter<T>
     }
 
     /**
-     * Beta coefficient (cutoff slope): used to reduce lag
+     * Beta coefficient (slope of the cutoff frequency): used to reduce lag
      */
     get beta(): number
     {
@@ -733,7 +748,7 @@ abstract class OneEuroFilter<T>
         if(value === undefined)
             this._maxDeltaTime = undefined;
         else
-            this._maxDeltaTime = Math.max(1.0 / Math.max(MIN_FREQUENCY, +value), 1e-5);
+            this._maxDeltaTime = Math.max(1.0 / Math.max(MIN_FREQUENCY, +value), MIN_DELTATIME);
     }
 
     /**
@@ -745,7 +760,7 @@ abstract class OneEuroFilter<T>
     {
         // x is (2*pi) * (cutoffFrequency / samplingFrequency)
         // we assume that both cutoffFrequency and deltaTime are positive, so
-        // that 0 <= alpha = x/(x+1) < 1
+        // that 0 < alpha = x/(x+1) < 1
         const x = TWO_PI * cutoffFrequency * this._deltaTime;
         return x / (x + 1);
     }
