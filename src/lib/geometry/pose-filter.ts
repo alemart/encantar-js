@@ -22,25 +22,25 @@
 
 import Speedy from 'speedy-vision';
 import { SpeedyMatrix } from 'speedy-vision/types/core/speedy-matrix';
-import { Settings } from '../core/settings';
 import { Quaternion } from './quaternion';
 import { Vector3 } from './vector3';
+import { OneEuroFilterForVector3s, OneEuroFilterForQuaternions } from './one-euro-filter';
 import { IllegalArgumentError } from '../utils/errors';
 
-/** Number of translation samples */
-const TRANSLATION_SAMPLES = 5;
+/** Initial estimate of the sampling rate, in Hz */
+const SAMPLING_RATE = 60;
 
-/** Number of rotation samples */
-const ROTATION_SAMPLES = 12;
+/** Minimum cutoff frequency for the position - adjust to reduce jitter */
+const POSITION_MINCUTOFF = 1.0;
 
-/** A vector representing "no translation" */
-const NO_TRANSLATION = Vector3.Zero();
+/** Beta parameter for the position - adjust to reduce lag */
+const POSITION_BETA = 1.2; // 0.8;
 
-/** A quaternion representing "no rotation" */
-const NO_ROTATION = Quaternion.Identity();
+/** Minimum cutoff frequency for the orientation - adjust to reduce jitter */
+const ORIENTATION_MINCUTOFF = 0.25; //0.5;
 
-/** The zero quaternion */
-const ZERO_QUATERNION = new Quaternion(0, 0, 0, 0);
+/** Beta parameter for the orientation - adjust to reduce lag */
+const ORIENTATION_BETA = (180 / Math.PI) * 0.03; //0.05;
 
 
 
@@ -51,20 +51,18 @@ const ZERO_QUATERNION = new Quaternion(0, 0, 0, 0);
  */
 export class PoseFilter
 {
-    /** smooth rotation */
-    private _smoothRotation: Quaternion;
+    /** position filter */
+    private _positionFilter: OneEuroFilterForVector3s;
 
-    /** smooth translation */
-    private _smoothTranslation: Vector3;
+    /** orientation filter */
+    private _orientationFilter: OneEuroFilterForQuaternions;
 
-    /** samples of rotations */
-    private _rotationSample: Quaternion[];
+    /** position helper */
+    private _position: Vector3;
 
-    /** samples of translations */
-    private _translationSample: Vector3[];
+    /** orientation helper */
+    private _orientation: Quaternion;
 
-    /** empty buffers? (i.e., no samples collected?) */
-    private _isEmpty: boolean;
 
 
 
@@ -73,11 +71,16 @@ export class PoseFilter
      */
     constructor()
     {
-        this._smoothRotation = Quaternion.Identity();
-        this._smoothTranslation = Vector3.Zero();
-        this._rotationSample = Array.from({ length: ROTATION_SAMPLES }, () => Quaternion.Identity());
-        this._translationSample = Array.from({ length: TRANSLATION_SAMPLES }, () => Vector3.Zero());
-        this._isEmpty = true;
+        this._position = new Vector3();
+        this._orientation = new Quaternion();
+
+        this._positionFilter = new OneEuroFilterForVector3s(SAMPLING_RATE);
+        this._positionFilter.beta = POSITION_BETA;
+        this._positionFilter.minCutoff = POSITION_MINCUTOFF;
+
+        this._orientationFilter = new OneEuroFilterForQuaternions(SAMPLING_RATE);
+        this._orientationFilter.beta = ORIENTATION_BETA;
+        this._orientationFilter.minCutoff = ORIENTATION_MINCUTOFF;
     }
 
     /**
@@ -85,17 +88,17 @@ export class PoseFilter
      */
     reset(): void
     {
-        this._rotationSample.forEach(q => q._copyFrom(NO_ROTATION));
-        this._translationSample.forEach(t => t._copyFrom(NO_TRANSLATION));
-        this._isEmpty = true;
+        this._positionFilter.reset();
+        this._orientationFilter.reset();
     }
 
     /**
      * Feed the filter with a sample
      * @param sample 3x4 [ R | t ] matrix
+     * @param timestamp in seconds
      * @returns true on success
      */
-    feed(sample: SpeedyMatrix): boolean
+    feed(sample: SpeedyMatrix, timestamp: number = performance.now() * 0.001): boolean
     {
         const data = sample.read();
 
@@ -107,90 +110,31 @@ export class PoseFilter
         if(Number.isNaN(data[0] * data[9])) // rotation, translation
             return false;
 
-        // store sample
-        const q = this._rotationSample[ROTATION_SAMPLES - 1];
-        for(let i = ROTATION_SAMPLES - 1; i > 0; i--)
-            this._rotationSample[i] = this._rotationSample[i-1];
-        this._rotationSample[0] = q._fromRotationMatrix(sample.block(0, 2, 0, 2));
+        // read the sample
+        this._position._set(data[9], data[10], data[11]);
+        this._orientation._fromRotationMatrix(sample.block(0, 2, 0, 2));
 
-        const t = this._translationSample[TRANSLATION_SAMPLES - 1];
-        for(let i = TRANSLATION_SAMPLES - 1; i > 0; i--)
-            this._translationSample[i] = this._translationSample[i-1];
-        this._translationSample[0] = t._set(data[9], data[10], data[11]);
-
-        // empty buffers?
-        if(this._isEmpty) {
-            this._rotationSample.forEach((q, i) => i > 0 && q._copyFrom(this._rotationSample[0]));
-            this._translationSample.forEach((t, i) => i > 0 && t._copyFrom(this._translationSample[0]));
-            this._isEmpty = false;
-        }
+        // feed the internal filters
+        this._positionFilter.filter(this._position, timestamp);
+        this._orientationFilter.filter(this._orientation, timestamp);
 
         // done!
         return true;
     }
 
     /**
-     * Run the filter
+     * Get a filtered pose
      * @returns a 3x4 [ R | t ] matrix
      */
     output(): SpeedyMatrix
     {
-        // how many samples should we use, at most?
-        const div = (Settings.powerPreference == 'low-power') ? 1.5 : 1; // low-power ~ half the fps
-        const T = Math.ceil(TRANSLATION_SAMPLES / div);
-        const R = Math.ceil(ROTATION_SAMPLES / div);
-
-        // clear the output of the filter
-        const t = this._smoothTranslation._copyFrom(NO_TRANSLATION);
-        const q = this._smoothRotation._copyFrom(ZERO_QUATERNION);
-
-        // average translations
-        for(let i = 0, d = 2 / (T * T + T); i < T; i++) {
-            const ti = this._translationSample[i];
-            const w = (T - i) * d;
-
-            // weighted avg: sum from i=0 to T-1 { (T-i) * t[i] } * (2/(T^2+T))
-            t._set(
-                t.x + ti.x * w,
-                t.y + ti.y * w,
-                t.z + ti.z * w
-            );
-        }
-
-        // average *nearby* rotations
-        // based on https://web.archive.org/web/20130514122622/http://wiki.unity3d.com/index.php/Averaging_Quaternions_and_Vectors
-        // reminder: a unit quaternion q may be expressed as
-        // cos t + u sin t, where 2t is a rotation angle and u is a rotation axis
-        for(let i = 0; i < R; i++) {
-            const qi = this._rotationSample[i];
-            const w = 1 / R; //(R - (i - i%2)) / R;
-
-            // since unit quaternions qi and -qi encode the same rotation
-            // (see quaternion.ts), let's enforce dot(qi, 1) = qi.w >= 0
-            if(qi.w < 0) {
-                // XXX since Quaternion._fromRotationMatrix() computes w >= 0,
-                // this will never happen. Leave this here for extra safety
-                // in case anything changes?
-                qi._set(
-                    -qi.x,
-                    -qi.y,
-                    -qi.z,
-                    -qi.w
-                );
-            }
-
-            q._set(
-                q.x + qi.x * w,
-                q.y + qi.y * w,
-                q.z + qi.z * w,
-                q.w + qi.w * w
-            );
-        }
-        //q._normalize();
+        // read the filtered position and orientation
+        const p = this._position._copyFrom(this._positionFilter.value);
+        const q = this._orientation._copyFrom(this._orientationFilter.value);
 
         // convert to matrix form and return
         const entries = q._toRotationMatrix().read();
-        entries.push(t.x, t.y, t.z);
+        entries.push(p.x, p.y, p.z);
         return Speedy.Matrix(3, 4, entries);
     }
 }
