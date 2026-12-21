@@ -8,7 +8,8 @@ body {
     background-image: url(../assets/loading.svg), radial-gradient(circle at center, var(--violet-bright) 0%, var(--violet) 45%, var(--violet-deep) 100%);
     background-position: center;
     background-repeat: no-repeat;
-    height: 100vh;
+    height: 100vh; /* fallback */
+    height: 100dvh;
     margin: 0;
     padding: 0;
 }
