@@ -31,8 +31,16 @@ import { Settings } from '../core/settings';
 import { PoseFilter } from './pose-filter';
 import { NumericalError } from '../utils/errors';
 
-/** A guess of the horizontal field-of-view of a typical camera, in degrees */
-const HFOV_GUESS = 60; // https://developer.apple.com/library/archive/documentation/DeviceInformation/Reference/iOSDeviceCompatibility/Cameras/Cameras.html
+/**
+ * A guess of the horizontal field-of-view of a typical main camera, in degrees
+ *
+ * Video stabilization crops the frame and reduces the FOV; the actual HFOV of main
+ * cameras of typical phones may be around 73.7deg (24mm full-frame equivalent)
+ *
+ * Legacy iOS cameras: https://developer.apple.com/library/archive/documentation/DeviceInformation/Reference/iOSDeviceCompatibility/Cameras/Cameras.html
+ * FOV table: https://www.photonstophotos.net/GeneralTopics/Lenses/Field_of_View_Values_for_Common_Focal_Lengths.htm
+ */
+const HFOV_GUESS = 60;
 
 /** The default scale of the image plane. The scale affects the focal length */
 const DEFAULT_SCALE = 2; // the length of the [-1,+1] interval
