@@ -1,11 +1,11 @@
 /*!
- * encantar.js Free Edition version 0.5.0
+ * encantar.js Hobby Edition version 0.5.1
  * GPU-accelerated Augmented Reality library for the web
  * Copyright 2022-2026 Alexandre Martins <alemartf at gmail.com>
  * https://github.com/alemart/encantar-js
  *
  * @license GPL-3.0-or-later
- * Date: 2026-06-11T17:53:41.878Z
+ * Date: 2026-12-22T20:16:43.420Z
 */
 var AR = (() => {
   var __create = Object.create;
@@ -2327,7 +2327,7 @@ uniform highp vec2 texSize;
                     /* harmony export */
                     Uk: () => (
                       /* binding */
-                      AccessDeniedError2
+                      AccessDeniedError3
                     ),
                     /* harmony export */
                     aQ: () => (
@@ -2357,7 +2357,7 @@ uniform highp vec2 texSize;
                     /* harmony export */
                     qw: () => (
                       /* binding */
-                      IllegalArgumentError5
+                      IllegalArgumentError4
                     ),
                     /* harmony export */
                     wB: () => (
@@ -2454,7 +2454,7 @@ uniform highp vec2 texSize;
                       super(`Can't call abstract method. ${message}`, cause);
                     }
                   }
-                  class IllegalArgumentError5 extends SpeedyError {
+                  class IllegalArgumentError4 extends SpeedyError {
                     /**
                      * Class constructor
                      * @param {string} [message] additional text
@@ -2534,7 +2534,7 @@ uniform highp vec2 texSize;
                       super(`Assertion failed. ${message}`, cause);
                     }
                   }
-                  class AccessDeniedError2 extends SpeedyError {
+                  class AccessDeniedError3 extends SpeedyError {
                     /**
                      * Class constructor
                      * @param {string} [message] additional text
@@ -4256,7 +4256,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
               __webpack_require__.d(__webpack_exports__, {
                 "default": () => (
                   /* binding */
-                  Speedy30
+                  Speedy31
                 )
               });
               var speedy_gl = __webpack_require__(1001);
@@ -5037,8 +5037,8 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
                   gl.useProgram(this._program);
                   for (const name of shaderdecl.uniforms) {
                     const type = shaderdecl.uniformType(name);
-                    const location2 = gl.getUniformLocation(this._program, name);
-                    this._uniform.set(name, new UniformVariable(type, location2));
+                    const location = gl.getUniformLocation(this._program, name);
+                    this._uniform.set(name, new UniformVariable(type, location));
                   }
                   for (let j = 0; j < this._argnames.length; j++) {
                     const argname = this._argnames[j];
@@ -5218,7 +5218,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
 ` + formattedSource + "\n");
                 }
               }
-              function ProgramGeometry(gl, location2) {
+              function ProgramGeometry(gl, location) {
                 this.vao = gl.createVertexArray();
                 this.vbo = Object.freeze({
                   position: gl.createBuffer(),
@@ -5242,9 +5242,9 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
                   1,
                   1
                 ]), gl.STATIC_DRAW);
-                gl.enableVertexAttribArray(location2.position);
+                gl.enableVertexAttribArray(location.position);
                 gl.vertexAttribPointer(
-                  location2.position,
+                  location.position,
                   // attribute location
                   2,
                   // 2 components per vertex (x,y)
@@ -5272,9 +5272,9 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
                   1,
                   1
                 ]), gl.STATIC_DRAW);
-                gl.enableVertexAttribArray(location2.texCoord);
+                gl.enableVertexAttribArray(location.texCoord);
                 gl.vertexAttribPointer(
-                  location2.texCoord,
+                  location.texCoord,
                   // attribute location
                   2,
                   // 2 components per vertex (x,y)
@@ -5297,10 +5297,10 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
                 gl.deleteBuffer(this.vbo.texCoord);
                 return null;
               };
-              function UniformVariable(type, location2) {
+              function UniformVariable(type, location) {
                 this.type = String(type);
                 if (!Object.prototype.hasOwnProperty.call(UNIFORM_SETTERS, this.type)) throw new utils_errors.EM(`Unsupported uniform type: ${this.type}`);
-                this.location = location2;
+                this.location = location;
                 this.setter = UNIFORM_SETTERS[this.type];
                 const n = Number(this.setter.match(/^uniform(Matrix)?(\d)/)[2]) | 0;
                 this.dim = this.type.startsWith("mat") ? 2 : this.type.indexOf("vec") >= 0 ? 1 : 0;
@@ -12835,7 +12835,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
               ;
               const matrixFactory = new SpeedyMatrixFactory();
               const vector2Factory = new SpeedyPipelineVector2Factory();
-              class Speedy30 {
+              class Speedy31 {
                 /**
                  * The version of the library
                  * @returns {string}
@@ -12972,8 +12972,8 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
                   return FPSCounter.instance.fps;
                 }
               }
-              Object.freeze(Speedy30);
-              utils.A.log(`Speedy Vision version ${Speedy30.version}. GPU-accelerated Computer Vision for JavaScript by Alexandre Martins. https://github.com/alemart/speedy-vision`);
+              Object.freeze(Speedy31);
+              utils.A.log(`Speedy Vision version ${Speedy31.version}. GPU-accelerated Computer Vision for JavaScript by Alexandre Martins. https://github.com/alemart/speedy-vision`);
               if (!globals.LITTLE_ENDIAN) utils.A.warning("Running on a big-endian machine");
             })();
             __webpack_exports__ = __webpack_exports__["default"];
@@ -13124,7 +13124,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
     "src/lib/utils/metadata.ts"() {
       "use strict";
       AR_FLAGS = true ? Number(0) : 0;
-      AR_VERSION = true ? String("0.5.0") : "0.0.0-unknown";
+      AR_VERSION = true ? String("0.5.1") : "0.0.0-unknown";
       AR_WEBSITE = true ? String("https://github.com/alemart/encantar-js") : "https://github.com/alemart/encantar-js";
     }
   });
@@ -13442,11 +13442,33 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
   });
 
   // src/lib/ui/gizmos.ts
-  var Gizmos, ImageTrackerGizmos;
+  var import_speedy_vision3, AXES_COLOR, AXES_THICKNESS, AXES_POINTS, AXES_ORDER, Gizmos, ImageTrackerGizmos;
   var init_gizmos = __esm({
     "src/lib/ui/gizmos.ts"() {
       "use strict";
+      import_speedy_vision3 = __toESM(require_speedy_vision(), 1);
       init_settings();
+      AXES_COLOR = ["#f00", "#0f0", "#00f"];
+      AXES_THICKNESS = 4;
+      AXES_POINTS = import_speedy_vision3.default.Matrix(4, 4, [
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1
+      ]);
+      AXES_ORDER = [0, 1, 2];
       Gizmos = class {
         /**
          * Constructor
@@ -13492,20 +13514,20 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
          * @param output tracker output
          */
         render(viewport, output) {
+          const viewportSize = viewport._realSize;
           const canvas = viewport._backgroundCanvas;
           const ctx = canvas.getContext("2d", { alpha: false });
           if (!ctx)
             return;
-          const viewportSize = viewport._realSize;
           const keypointsNIS = output.keypointsNIS;
-          const polylineNDC = output.polylineNDC;
-          const camera = output.camera;
           if (keypointsNIS !== void 0)
             this._splitAndRenderKeypointsNIS(ctx, keypointsNIS, viewportSize);
+          const polylineNDC = output.polylineNDC;
           if (polylineNDC !== void 0)
             this._renderPolylineNDC(ctx, polylineNDC, viewportSize);
-          if (camera !== void 0)
-            this._renderAxes(ctx, camera, viewportSize);
+          const result = output.exports;
+          if (result !== void 0)
+            this._renderAxes(ctx, result, viewportSize);
         }
         /**
          * Split keypoints in matched/unmatched categories and
@@ -13595,34 +13617,43 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
         /**
          * Render the axes of a 3D coordinate system
          * @param ctx canvas 2D context
-         * @param camera camera model
+         * @param result result of the Image Tracker
          * @param viewportSize viewport size
-         * @param lineWidth
          */
-        _renderAxes(ctx, camera, viewportSize, lineWidth = 4) {
-          const RED = "#f00", GREEN = "#0f0", BLUE = "#00f";
-          const color = [RED, GREEN, BLUE];
-          const length = 1;
-          const w = viewportSize.width;
-          const h = viewportSize.height;
-          const iw = 1 / (camera.imageSize.width / 2);
-          const ih = -1 / (camera.imageSize.height / 2);
-          const p2 = camera.matrix.read();
-          const l = length;
-          const o = [p2[9], p2[10], p2[11]];
-          const x = [l * p2[0] + p2[9], l * p2[1] + p2[10], l * p2[2] + p2[11]];
-          const y = [l * p2[3] + p2[9], l * p2[4] + p2[10], l * p2[5] + p2[11]];
-          const z = [l * p2[6] + p2[9], l * p2[7] + p2[10], l * p2[8] + p2[11]];
-          const axis = [x, y, z];
-          const ox = o[0] / o[2], oy = o[1] / o[2];
-          for (let i = 0; i < 3; i++) {
-            const q2 = axis[i];
-            const x2 = q2[0] / q2[2], y2 = q2[1] / q2[2];
+        _renderAxes(ctx, result, viewportSize) {
+          if (result.trackables.length == 0)
+            return;
+          const points = AXES_POINTS;
+          const modelMatrix = result.trackables[0].pose.transform.matrix;
+          const viewMatrix = result.viewer.pose.viewMatrix;
+          const projectionMatrix = result.viewer.view.projectionMatrix;
+          const modelViewProjection = projectionMatrix.times(viewMatrix.times(modelMatrix));
+          const projectedPoints = import_speedy_vision3.default.Matrix(modelViewProjection.times(points));
+          const w = viewportSize.width / 2, h = viewportSize.height / 2, p2 = projectedPoints.read();
+          for (let col4 = 0; col4 < 16; col4 += 4) {
+            for (let row = 0; row < 3; row++)
+              p2[row + col4] /= p2[3 + col4];
+            p2[0 + col4] *= w;
+            p2[0 + col4] += w;
+            p2[1 + col4] *= -h;
+            p2[1 + col4] += h;
+          }
+          const order = AXES_ORDER.sort((a, b2) => {
+            const za = p2[2 + (1 + a) * 4], zb = p2[2 + (1 + b2) * 4];
+            return +(za < zb) - +(za > zb);
+          });
+          const ox = p2[0], oy = p2[1];
+          for (let j = 0; j < 3; j++) {
+            const i = order[j];
+            const vx = p2[0 + (i + 1) * 4], vy = p2[1 + (i + 1) * 4];
             ctx.beginPath();
-            ctx.moveTo((ox * iw * 0.5 + 0.5) * w, (oy * ih * 0.5 + 0.5) * h);
-            ctx.lineTo((x2 * iw * 0.5 + 0.5) * w, (y2 * ih * 0.5 + 0.5) * h);
-            ctx.strokeStyle = color[i];
-            ctx.lineWidth = lineWidth;
+            ctx.moveTo(ox, oy);
+            ctx.lineTo(vx, vy);
+            ctx.strokeStyle = AXES_COLOR[i];
+            ctx.lineWidth = AXES_THICKNESS;
+            ctx.stroke();
+            ctx.strokeStyle = "rgba(255, 255, 255, 0.33)";
+            ctx.lineWidth = AXES_THICKNESS / 2;
             ctx.stroke();
           }
         }
@@ -13775,11 +13806,11 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
   });
 
   // src/lib/core/session.ts
-  var import_speedy_vision3, SessionEvent, DEFAULT_OPTIONS, EmptyTrackerResult, _Session, Session;
+  var import_speedy_vision4, SessionEvent, DEFAULT_OPTIONS, EmptyTrackerResult, _Session, Session;
   var init_session = __esm({
     "src/lib/core/session.ts"() {
       "use strict";
-      import_speedy_vision3 = __toESM(require_speedy_vision(), 1);
+      import_speedy_vision4 = __toESM(require_speedy_vision(), 1);
       init_utils();
       init_ar_events();
       init_errors();
@@ -13859,7 +13890,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
             } else
               Utils.warning(`Unrecognized user agent: ${navigator.userAgent}`);
           }
-          return import_speedy_vision3.default.isSupported();
+          return import_speedy_vision4.default.isSupported();
         }
         /** 
          * Instantiate a session
@@ -13876,29 +13907,18 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
             gizmos = DEFAULT_OPTIONS.gizmos
           } = options;
           Utils.log(`Starting a new ${mode} session...`);
-          return import_speedy_vision3.default.Promise.resolve().then(() => {
+          return import_speedy_vision4.default.Promise.resolve().then(() => {
             if (!_Session.isSupported())
               throw new NotSupportedError("You need a browser/device compatible with WebGL2 and WebAssembly in order to experience Augmented Reality with encantar.js");
             if (mode !== "inline" && _Session.count > 0)
               throw new IllegalOperationError(`Can't start multiple sessions, except in inline mode`);
-            const isStableBuild = /^\d+\.\d+(\.\d+)*$/.test(Utils.engineVersion);
-            if (!isStableBuild) {
-              if (!["localhost", "127.0.0.1", "[::1]", "", "encantar.dev", "alemart.github.io"].includes(location.hostname)) {
-                if (!(location.hostname.startsWith("192.168.") || location.hostname.startsWith("10.") || /^172\.(1[6-9]|2[0-9]|3[01])\./.test(location.hostname))) {
-                  const message = "This is a development build (unstable). Do not use it in production. Get a stable release at encantar.dev";
-                  Utils.warning(message);
-                  if (!confirm(message + "\n\nAre you sure you want to continue?"))
-                    throw new AccessDeniedError("Aborted");
-                }
-              }
-            }
-            return import_speedy_vision3.default.Matrix.ready();
+            return import_speedy_vision4.default.Matrix.ready();
           }).then(() => {
             for (let i = sources.length - 1; i >= 0; i--) {
               if (sources.indexOf(sources[i]) < i)
                 throw new IllegalArgumentError(`Found repeated sources of data`);
             }
-            return import_speedy_vision3.default.Promise.all(
+            return import_speedy_vision4.default.Promise.all(
               sources.map((source) => source._init())
             );
           }).then(() => {
@@ -13912,7 +13932,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
               if (trackers.indexOf(trackers[i]) < i)
                 throw new IllegalArgumentError(`Found repeated trackers`);
             }
-            return import_speedy_vision3.default.Promise.all(
+            return import_speedy_vision4.default.Promise.all(
               trackers.map((tracker) => session._attachTracker(tracker))
             ).then(() => session);
           }).then((session) => {
@@ -13935,13 +13955,13 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
          */
         end() {
           if (!this._active)
-            return import_speedy_vision3.default.Promise.resolve();
+            return import_speedy_vision4.default.Promise.resolve();
           Utils.log("Shutting down the session...");
           this._active = false;
-          return Utils.wait(100).then(() => import_speedy_vision3.default.Promise.all(
+          return Utils.wait(100).then(() => import_speedy_vision4.default.Promise.all(
             // release trackers
             this._trackers.map((tracker) => tracker._release())
-          )).then(() => import_speedy_vision3.default.Promise.all(
+          )).then(() => import_speedy_vision4.default.Promise.all(
             // release input sources
             this._sources.map((source) => source._release())
           )).then(() => {
@@ -14057,9 +14077,9 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
          */
         _attachTracker(tracker) {
           if (this._trackers.indexOf(tracker) >= 0)
-            return import_speedy_vision3.default.Promise.reject(new IllegalArgumentError(`Duplicate tracker attached to the session`));
+            return import_speedy_vision4.default.Promise.reject(new IllegalArgumentError(`Duplicate tracker attached to the session`));
           else if (!this._active)
-            return import_speedy_vision3.default.Promise.reject(new IllegalOperationError(`Inactive session`));
+            return import_speedy_vision4.default.Promise.reject(new IllegalOperationError(`Inactive session`));
           this._trackers.push(tracker);
           return tracker._init(this);
         }
@@ -14069,6 +14089,8 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
         _renderBackground() {
           const canvas = this._viewport._backgroundCanvas;
           const ctx = canvas.getContext("2d", { alpha: false });
+          if (canvas.hidden)
+            return;
           if (!ctx)
             return;
           ctx.imageSmoothingEnabled = false;
@@ -14129,7 +14151,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
          */
         _update() {
           if (this._active) {
-            return import_speedy_vision3.default.Promise.all(
+            return import_speedy_vision4.default.Promise.all(
               // update trackers
               this._trackers.map((tracker) => tracker._update().turbocharge())
             ).then(() => {
@@ -14151,7 +14173,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
             });
           } else {
             this._updateStats.reset();
-            return import_speedy_vision3.default.Promise.resolve();
+            return import_speedy_vision4.default.Promise.resolve();
           }
         }
         /**
@@ -14208,11 +14230,11 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
   });
 
   // src/lib/core/settings.ts
-  var import_speedy_vision4, Settings;
+  var import_speedy_vision5, Settings;
   var init_settings2 = __esm({
     "src/lib/core/settings.ts"() {
       "use strict";
-      import_speedy_vision4 = __toESM(require_speedy_vision(), 1);
+      import_speedy_vision5 = __toESM(require_speedy_vision(), 1);
       init_session();
       init_errors();
       init_utils();
@@ -14234,9 +14256,9 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
           else if (!("low-power" == value || "default" == value || "high-performance" == value))
             throw new IllegalArgumentError(`Invalid powerPreference: "${value}"`);
           if (value == "high-performance")
-            import_speedy_vision4.default.Settings.gpuPollingMode = "asap";
+            import_speedy_vision5.default.Settings.gpuPollingMode = "asap";
           else
-            import_speedy_vision4.default.Settings.gpuPollingMode = "raf";
+            import_speedy_vision5.default.Settings.gpuPollingMode = "raf";
           this._powerPreference = value;
           Utils.log(`Changed the powerPreference to "${this._powerPreference}"`);
         }
@@ -14305,11 +14327,11 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
   });
 
   // src/lib/trackers/image-tracker/reference-image-database.ts
-  var import_speedy_vision5, DEFAULT_CAPACITY, ReferenceImageDatabase;
+  var import_speedy_vision6, DEFAULT_CAPACITY, ReferenceImageDatabase;
   var init_reference_image_database = __esm({
     "src/lib/trackers/image-tracker/reference-image-database.ts"() {
       "use strict";
-      import_speedy_vision5 = __toESM(require_speedy_vision(), 1);
+      import_speedy_vision6 = __toESM(require_speedy_vision(), 1);
       init_reference_image();
       init_utils();
       init_errors();
@@ -14410,8 +14432,8 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
           else
             Utils.log(`Loading reference image...`);
           if (!referenceImage.image)
-            return import_speedy_vision5.default.Promise.reject(new IllegalArgumentError("The reference image was not provided!"));
-          return import_speedy_vision5.default.load(referenceImage.image).then((media) => {
+            return import_speedy_vision6.default.Promise.reject(new IllegalArgumentError("The reference image was not provided!"));
+          return import_speedy_vision6.default.load(referenceImage.image).then((media) => {
             return new ReferenceImageWithMedia(referenceImage, media);
           });
         }
@@ -14424,18 +14446,18 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
           const n = referenceImages.length;
           Utils.log(`Loading ${n} reference image${n != 1 ? "s" : ""}...`);
           const promises = referenceImages.map((referenceImage) => this._preloadOne(referenceImage));
-          return import_speedy_vision5.default.Promise.all(promises);
+          return import_speedy_vision6.default.Promise.all(promises);
         }
       };
     }
   });
 
   // src/lib/trackers/image-tracker/states/state.ts
-  var import_speedy_vision6, ImageTrackerState;
+  var import_speedy_vision7, ImageTrackerState;
   var init_state = __esm({
     "src/lib/trackers/image-tracker/states/state.ts"() {
       "use strict";
-      import_speedy_vision6 = __toESM(require_speedy_vision(), 1);
+      import_speedy_vision7 = __toESM(require_speedy_vision(), 1);
       init_errors();
       ImageTrackerState = class {
         /**
@@ -14516,7 +14538,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
          * @returns promise
          */
         _beforeUpdate() {
-          return import_speedy_vision6.default.Promise.resolve();
+          return import_speedy_vision7.default.Promise.resolve();
         }
         /**
          * GPU processing
@@ -14530,11 +14552,11 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
   });
 
   // src/lib/trackers/image-tracker/states/initial.ts
-  var import_speedy_vision7, ImageTrackerInitialState;
+  var import_speedy_vision8, ImageTrackerInitialState;
   var init_initial = __esm({
     "src/lib/trackers/image-tracker/states/initial.ts"() {
       "use strict";
-      import_speedy_vision7 = __toESM(require_speedy_vision(), 1);
+      import_speedy_vision8 = __toESM(require_speedy_vision(), 1);
       init_state();
       init_settings();
       init_utils();
@@ -14556,7 +14578,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
           const mediaSize = media.size;
           if (mediaSize.area() < this.screenSize.area())
             Utils.warning("The resolution of the tracker is larger than the resolution of the video. This is inefficient.");
-          return import_speedy_vision7.default.Promise.resolve();
+          return import_speedy_vision8.default.Promise.resolve();
         }
         /**
          * Post processing that takes place just after the GPU processing
@@ -14564,7 +14586,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
          * @returns state output
          */
         _afterUpdate(result) {
-          return import_speedy_vision7.default.Promise.resolve({
+          return import_speedy_vision8.default.Promise.resolve({
             nextState: "training",
             trackerOutput: {}
           });
@@ -14581,37 +14603,37 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
          * @returns pipeline
          */
         _createPipeline() {
-          const pipeline = import_speedy_vision7.default.Pipeline();
-          const source = import_speedy_vision7.default.Image.Source("source");
-          const screen2 = import_speedy_vision7.default.Transform.Resize("screen");
-          const greyscale = import_speedy_vision7.default.Filter.Greyscale();
-          const imageRectifier = import_speedy_vision7.default.Transform.PerspectiveWarp();
-          const nightvision = import_speedy_vision7.default.Filter.Nightvision();
-          const nightvisionMux = import_speedy_vision7.default.Image.Multiplexer();
-          const detector = import_speedy_vision7.default.Keypoint.Detector.Harris();
-          const descriptor = import_speedy_vision7.default.Keypoint.Descriptor.ORB();
-          const blur = import_speedy_vision7.default.Filter.GaussianBlur();
-          const clipper = import_speedy_vision7.default.Keypoint.Clipper();
-          const borderClipper = import_speedy_vision7.default.Keypoint.BorderClipper();
-          const denoiser = import_speedy_vision7.default.Filter.GaussianBlur();
-          const subpixel = import_speedy_vision7.default.Keypoint.SubpixelRefiner();
-          const matcher = import_speedy_vision7.default.Keypoint.Matcher.BFKNN();
-          const keypointRectifier = import_speedy_vision7.default.Keypoint.Transformer();
-          const keypointPortalSink = import_speedy_vision7.default.Keypoint.Portal.Sink();
-          const keypointPortalSource = import_speedy_vision7.default.Keypoint.Portal.Source();
-          const muxOfReferenceKeypoints = import_speedy_vision7.default.Keypoint.Multiplexer();
-          const bufferOfReferenceKeypoints = import_speedy_vision7.default.Keypoint.Buffer();
-          const muxOfBufferOfReferenceKeypoints = import_speedy_vision7.default.Keypoint.Multiplexer();
-          const keypointSink = import_speedy_vision7.default.Keypoint.SinkOfMatchedKeypoints();
+          const pipeline = import_speedy_vision8.default.Pipeline();
+          const source = import_speedy_vision8.default.Image.Source("source");
+          const screen2 = import_speedy_vision8.default.Transform.Resize("screen");
+          const greyscale = import_speedy_vision8.default.Filter.Greyscale();
+          const imageRectifier = import_speedy_vision8.default.Transform.PerspectiveWarp();
+          const nightvision = import_speedy_vision8.default.Filter.Nightvision();
+          const nightvisionMux = import_speedy_vision8.default.Image.Multiplexer();
+          const detector = import_speedy_vision8.default.Keypoint.Detector.Harris();
+          const descriptor = import_speedy_vision8.default.Keypoint.Descriptor.ORB();
+          const blur = import_speedy_vision8.default.Filter.GaussianBlur();
+          const clipper = import_speedy_vision8.default.Keypoint.Clipper();
+          const borderClipper = import_speedy_vision8.default.Keypoint.BorderClipper();
+          const denoiser = import_speedy_vision8.default.Filter.GaussianBlur();
+          const subpixel = import_speedy_vision8.default.Keypoint.SubpixelRefiner();
+          const matcher = import_speedy_vision8.default.Keypoint.Matcher.BFKNN();
+          const keypointRectifier = import_speedy_vision8.default.Keypoint.Transformer();
+          const keypointPortalSink = import_speedy_vision8.default.Keypoint.Portal.Sink();
+          const keypointPortalSource = import_speedy_vision8.default.Keypoint.Portal.Source();
+          const muxOfReferenceKeypoints = import_speedy_vision8.default.Keypoint.Multiplexer();
+          const bufferOfReferenceKeypoints = import_speedy_vision8.default.Keypoint.Buffer();
+          const muxOfBufferOfReferenceKeypoints = import_speedy_vision8.default.Keypoint.Multiplexer();
+          const keypointSink = import_speedy_vision8.default.Keypoint.SinkOfMatchedKeypoints();
           source.media = null;
-          screen2.size = import_speedy_vision7.default.Size(0, 0);
-          imageRectifier.transform = import_speedy_vision7.default.Matrix.Eye(3);
+          screen2.size = import_speedy_vision8.default.Size(0, 0);
+          imageRectifier.transform = import_speedy_vision8.default.Matrix.Eye(3);
           nightvision.quality = NIGHTVISION_QUALITY;
           subpixel.method = SUBPIXEL_METHOD;
-          borderClipper.imageSize = import_speedy_vision7.default.Size(100, 100);
-          borderClipper.borderSize = import_speedy_vision7.default.Vector2(0, 0);
+          borderClipper.imageSize = import_speedy_vision8.default.Size(100, 100);
+          borderClipper.borderSize = import_speedy_vision8.default.Vector2(0, 0);
           matcher.k = 1;
-          keypointRectifier.transform = import_speedy_vision7.default.Matrix.Eye(3);
+          keypointRectifier.transform = import_speedy_vision8.default.Matrix.Eye(3);
           keypointPortalSource.source = keypointPortalSink;
           muxOfReferenceKeypoints.port = 0;
           muxOfBufferOfReferenceKeypoints.port = 0;
@@ -14806,7 +14828,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
       pose[i] = R[i];
     for (let i = 0; i < 3; i++)
       pose[9 + i] = t[i];
-    return import_speedy_vision8.default.Matrix(3, 4, pose);
+    return import_speedy_vision9.default.Matrix(3, 4, pose);
   }
   function solvePlanarPnPRansac(referencePoints, observedPoints, cameraIntrinsics, options = {}) {
     const settings = Object.assign({}, DEFAULT_RANSAC_OPTIONS, options);
@@ -14824,7 +14846,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
     const dest = observedPoints.read();
     const permutation = Utils.range(n);
     const p2 = new Array(2 * 4), q2 = new Array(2 * 4);
-    let mp = import_speedy_vision8.default.Matrix.Zeros(2, 4), mq = import_speedy_vision8.default.Matrix.Zeros(2, 4);
+    let mp = import_speedy_vision9.default.Matrix.Zeros(2, 4), mq = import_speedy_vision9.default.Matrix.Zeros(2, 4);
     let bestError = Number.POSITIVE_INFINITY;
     let bestPose = INVALID_POSE;
     for (let i = 0; i < numberOfHypotheses; i++) {
@@ -14847,7 +14869,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
         break;
     }
     if (outputMask != null)
-      outputMask.setToSync(import_speedy_vision8.default.Matrix(1, n, mask));
+      outputMask.setToSync(import_speedy_vision9.default.Matrix(1, n, mask));
     return bestPose;
   }
   function find6DoFHomography(referencePoints, observedPoints, cameraIntrinsics, options = {}) {
@@ -14857,24 +14879,24 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
     const reprojectionError = settings.reprojectionError;
     const mask = settings.mask;
     if (n < 4)
-      return import_speedy_vision8.default.Promise.reject(new IllegalArgumentError("find6DofHomography() requires at least 4 points"));
+      return import_speedy_vision9.default.Promise.reject(new IllegalArgumentError("find6DofHomography() requires at least 4 points"));
     else if (referencePoints.columns != observedPoints.columns || referencePoints.rows != 2 || observedPoints.rows != 2)
-      return import_speedy_vision8.default.Promise.reject(new IllegalArgumentError("Bad input"));
+      return import_speedy_vision9.default.Promise.reject(new IllegalArgumentError("Bad input"));
     else if (cameraIntrinsics.columns != 3 || cameraIntrinsics.rows != 3)
-      return import_speedy_vision8.default.Promise.reject(new IllegalArgumentError("Bad intrinsics"));
+      return import_speedy_vision9.default.Promise.reject(new IllegalArgumentError("Bad intrinsics"));
     const pose2 = solvePlanarPnPRansac(referencePoints, observedPoints, cameraIntrinsics, options);
     const K = mat3(cameraIntrinsics.read());
     const E = mat3x4(pose2.read());
     const hom = buildHomography(K, E);
     const entries = Array.from(hom);
-    const homography = import_speedy_vision8.default.Matrix(3, 3, entries);
+    const homography = import_speedy_vision9.default.Matrix(3, 3, entries);
     if (refinementQuality == 0 || Number.isNaN(entries[0]))
-      return import_speedy_vision8.default.Promise.resolve(homography);
+      return import_speedy_vision9.default.Promise.resolve(homography);
     const src = referencePoints, dest = observedPoints;
-    const intermediate = import_speedy_vision8.default.Matrix.Zeros(2, n);
-    return import_speedy_vision8.default.Matrix.applyPerspectiveTransform(intermediate, src, homography).then(
-      (intermediate2) => import_speedy_vision8.default.Matrix.findHomography(
-        import_speedy_vision8.default.Matrix.Zeros(3),
+    const intermediate = import_speedy_vision9.default.Matrix.Zeros(2, n);
+    return import_speedy_vision9.default.Matrix.applyPerspectiveTransform(intermediate, src, homography).then(
+      (intermediate2) => import_speedy_vision9.default.Matrix.findHomography(
+        import_speedy_vision9.default.Matrix.Zeros(3),
         intermediate2,
         dest,
         {
@@ -15156,11 +15178,11 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
     R2[8] = 1 - (x2 + y2);
     return R2;
   }
-  var import_speedy_vision8, DEFAULT_SENSOR_WIDTH_IN_METERS, DEFAULT_TARGET_WIDTH_IN_METERS, USE_NORMAL_VECTOR, EPSILON, MAX_POINTS, INVALID_POSE, Kinv, p, q, u, v, uc, vc, sjs0, uhat, vhat, vstar, A, invA, b, eigenvec, R, quaternion, Ruhat, centroid, t, pose, wi, wj, wk, _b, _A, _invA, _x, ri, rj, nvec, H, invH, M, rt, A4, DEFAULT_RANSAC_OPTIONS, DEFAULT_FIND6DOFHOMOGRAPHY_OPTIONS;
+  var import_speedy_vision9, DEFAULT_SENSOR_WIDTH_IN_METERS, DEFAULT_TARGET_WIDTH_IN_METERS, USE_NORMAL_VECTOR, EPSILON, MAX_POINTS, INVALID_POSE, Kinv, p, q, u, v, uc, vc, sjs0, uhat, vhat, vstar, A, invA, b, eigenvec, R, quaternion, Ruhat, centroid, t, pose, wi, wj, wk, _b, _A, _invA, _x, ri, rj, nvec, H, invH, M, rt, A4, DEFAULT_RANSAC_OPTIONS, DEFAULT_FIND6DOFHOMOGRAPHY_OPTIONS;
   var init_pnp = __esm({
     "src/lib/geometry/pnp.ts"() {
       "use strict";
-      import_speedy_vision8 = __toESM(require_speedy_vision(), 1);
+      import_speedy_vision9 = __toESM(require_speedy_vision(), 1);
       init_utils();
       init_errors();
       DEFAULT_SENSOR_WIDTH_IN_METERS = 5 * 1e-3;
@@ -15168,7 +15190,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
       USE_NORMAL_VECTOR = false;
       EPSILON = 1e-8;
       MAX_POINTS = 1024;
-      INVALID_POSE = import_speedy_vision8.default.Matrix(3, 4, new Array(12).fill(Number.NaN));
+      INVALID_POSE = import_speedy_vision9.default.Matrix(3, 4, new Array(12).fill(Number.NaN));
       Kinv = mat3(0);
       p = Array.from({ length: MAX_POINTS }, () => vec3(0));
       q = Array.from({ length: MAX_POINTS }, () => vec3(0));
@@ -15223,11 +15245,11 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
   });
 
   // src/lib/trackers/image-tracker/image-tracker-utils.ts
-  var import_speedy_vision9, ImageTrackerUtils;
+  var import_speedy_vision10, ImageTrackerUtils;
   var init_image_tracker_utils = __esm({
     "src/lib/trackers/image-tracker/image-tracker-utils.ts"() {
       "use strict";
-      import_speedy_vision9 = __toESM(require_speedy_vision(), 1);
+      import_speedy_vision10 = __toESM(require_speedy_vision(), 1);
       init_utils();
       init_errors();
       init_settings();
@@ -15241,7 +15263,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
         static rasterToNIS(size) {
           const sx = NIS_SIZE / size.width;
           const sy = NIS_SIZE / size.height;
-          return import_speedy_vision9.default.Matrix(3, 3, [
+          return import_speedy_vision10.default.Matrix(3, 3, [
             sx,
             0,
             0,
@@ -15260,7 +15282,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
          */
         static rasterToNDC(size) {
           const w = size.width, h = size.height;
-          return import_speedy_vision9.default.Matrix(3, 3, [
+          return import_speedy_vision10.default.Matrix(3, 3, [
             2 / w,
             0,
             0,
@@ -15279,7 +15301,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
          */
         static NDCToRaster(size) {
           const w = size.width, h = size.height;
-          return import_speedy_vision9.default.Matrix(3, 3, [
+          return import_speedy_vision10.default.Matrix(3, 3, [
             w / 2,
             0,
             0,
@@ -15298,7 +15320,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
          * @returns a 3x3 matrix
          */
         static scaleNDC(sx, sy = sx) {
-          return import_speedy_vision9.default.Matrix(3, 3, [
+          return import_speedy_vision10.default.Matrix(3, 3, [
             sx,
             0,
             0,
@@ -15367,7 +15389,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
             data[k] = dest.x * scale2 - 1;
             data[k + 1] = 1 - dest.y * scale2;
           }
-          return import_speedy_vision9.default.Matrix(2, 2 * n, data);
+          return import_speedy_vision10.default.Matrix(2, 2 * n, data);
         }
         /**
          * Interpolation filter for homographies
@@ -15409,7 +15431,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
           const max = Math.max(d[0], d[1], d[2], d[3]);
           const min = Math.min(d[0], d[1], d[2], d[3]);
           if (max < 1e-5)
-            return import_speedy_vision9.default.Promise.resolve(import_speedy_vision9.default.Matrix(dest));
+            return import_speedy_vision10.default.Promise.resolve(import_speedy_vision10.default.Matrix(dest));
           for (let i = 0, j = 0; i < 4; i++, j += 2) {
             const x = p2[j], y = p2[j + 1];
             const hax = ha[0] * x + ha[3] * y + ha[6];
@@ -15449,10 +15471,10 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
             q2[j] += tx * tau;
             q2[j + 1] += ty * tau;
           }
-          return import_speedy_vision9.default.Matrix.perspective(
-            import_speedy_vision9.default.Matrix.Zeros(3),
-            import_speedy_vision9.default.Matrix(2, 4, p2),
-            import_speedy_vision9.default.Matrix(2, 4, q2)
+          return import_speedy_vision10.default.Matrix.perspective(
+            import_speedy_vision10.default.Matrix.Zeros(3),
+            import_speedy_vision10.default.Matrix(2, 4, p2),
+            import_speedy_vision10.default.Matrix(2, 4, q2)
           );
         }
         /**
@@ -15466,13 +15488,13 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
         static find6DoFHomographyNDC(cameraIntrinsics, points, options) {
           const n = points.columns / 2;
           if (n < 4) {
-            return import_speedy_vision9.default.Promise.reject(
+            return import_speedy_vision10.default.Promise.reject(
               new IllegalArgumentError(`Too few data points to compute a perspective warp`)
             );
           }
           const src = points.block(0, 1, 0, n - 1);
           const dest = points.block(0, 1, n, 2 * n - 1);
-          const mask = options.mask || import_speedy_vision9.default.Matrix.Zeros(1, n);
+          const mask = options.mask || import_speedy_vision10.default.Matrix.Zeros(1, n);
           return find6DoFHomography(
             src,
             dest,
@@ -15500,15 +15522,15 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
         static findPerspectiveWarpNDC(points, options) {
           const n = points.columns / 2;
           if (n < 4) {
-            return import_speedy_vision9.default.Promise.reject(
+            return import_speedy_vision10.default.Promise.reject(
               new IllegalArgumentError(`Too few data points to compute a perspective warp`)
             );
           }
           const src = points.block(0, 1, 0, n - 1);
           const dest = points.block(0, 1, n, 2 * n - 1);
-          const mask = options.mask || import_speedy_vision9.default.Matrix.Zeros(1, n);
-          return import_speedy_vision9.default.Matrix.findHomography(
-            import_speedy_vision9.default.Matrix.Zeros(3),
+          const mask = options.mask || import_speedy_vision10.default.Matrix.Zeros(1, n);
+          return import_speedy_vision10.default.Matrix.findHomography(
+            import_speedy_vision10.default.Matrix.Zeros(3),
             src,
             dest,
             Object.assign({ mask }, options)
@@ -15535,15 +15557,15 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
         static findAffineWarpNDC(points, options) {
           const n = points.columns / 2;
           if (n < 3) {
-            return import_speedy_vision9.default.Promise.reject(
+            return import_speedy_vision10.default.Promise.reject(
               new IllegalArgumentError(`Too few data points to compute an affine warp`)
             );
           }
-          const model = import_speedy_vision9.default.Matrix.Eye(3);
+          const model = import_speedy_vision10.default.Matrix.Eye(3);
           const src = points.block(0, 1, 0, n - 1);
           const dest = points.block(0, 1, n, 2 * n - 1);
-          const mask = options.mask || import_speedy_vision9.default.Matrix.Zeros(1, n);
-          return import_speedy_vision9.default.Matrix.findAffineTransform(
+          const mask = options.mask || import_speedy_vision10.default.Matrix.Zeros(1, n);
+          return import_speedy_vision10.default.Matrix.findAffineTransform(
             model.block(0, 1, 0, 2),
             // 2x3 submatrix
             src,
@@ -15575,7 +15597,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
             const x = h[0] * u2 + h[3] * v2 + h[6];
             const y = h[1] * u2 + h[4] * v2 + h[7];
             const w = h[2] * u2 + h[5] * v2 + h[8];
-            polyline[i] = import_speedy_vision9.default.Point2(x / w, y / w);
+            polyline[i] = import_speedy_vision10.default.Point2(x / w, y / w);
           }
           return polyline;
         }
@@ -15660,11 +15682,11 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
   });
 
   // src/lib/trackers/image-tracker/states/training.ts
-  var import_speedy_vision10, ImageTrackerTrainingState;
+  var import_speedy_vision11, ImageTrackerTrainingState;
   var init_training = __esm({
     "src/lib/trackers/image-tracker/states/training.ts"() {
       "use strict";
-      import_speedy_vision10 = __toESM(require_speedy_vision(), 1);
+      import_speedy_vision11 = __toESM(require_speedy_vision(), 1);
       init_image_tracker_utils();
       init_state();
       init_utils();
@@ -15727,7 +15749,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
           screen2.size.height = Math.round(screen2.size.height * scale2);
           keypointScaler.transform = ImageTrackerUtils.rasterToNIS(screen2.size);
           Utils.log(`Image Tracker: training using reference image "${referenceImage.name}" at ${screen2.size.width}x${screen2.size.height}...`);
-          return import_speedy_vision10.default.Promise.resolve();
+          return import_speedy_vision11.default.Promise.resolve();
         }
         /**
          * Post processing that takes place just after the GPU processing
@@ -15750,12 +15772,12 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
           }
           ++this._currentImageIndex;
           if (this._currentImageIndex < this._trainingMap.referenceImages.length) {
-            return import_speedy_vision10.default.Promise.resolve({
+            return import_speedy_vision11.default.Promise.resolve({
               nextState: "training",
               trackerOutput
             });
           }
-          return import_speedy_vision10.default.Promise.resolve({
+          return import_speedy_vision11.default.Promise.resolve({
             nextState: "scanning",
             trackerOutput,
             nextStateSettings: {
@@ -15768,26 +15790,26 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
          * @returns pipeline
          */
         _createPipeline() {
-          const pipeline = import_speedy_vision10.default.Pipeline();
-          const source = import_speedy_vision10.default.Image.Source("source");
-          const screen2 = import_speedy_vision10.default.Transform.Resize("screen");
-          const greyscale = import_speedy_vision10.default.Filter.Greyscale();
-          const blur = import_speedy_vision10.default.Filter.GaussianBlur();
-          const nightvision = import_speedy_vision10.default.Filter.Nightvision();
-          const nightvisionMux = import_speedy_vision10.default.Image.Multiplexer("nightvisionMux");
-          const pyramid = import_speedy_vision10.default.Image.Pyramid();
-          const detector = import_speedy_vision10.default.Keypoint.Detector.FAST("fast");
-          const descriptor = import_speedy_vision10.default.Keypoint.Descriptor.ORB();
-          const subpixel = import_speedy_vision10.default.Keypoint.SubpixelRefiner();
-          const blurredPyramid = import_speedy_vision10.default.Image.Pyramid();
-          const denoiser = import_speedy_vision10.default.Filter.GaussianBlur();
-          const clipper = import_speedy_vision10.default.Keypoint.Clipper();
-          const keypointScaler = import_speedy_vision10.default.Keypoint.Transformer("keypointScaler");
-          const keypointSink = import_speedy_vision10.default.Keypoint.Sink("keypoints");
+          const pipeline = import_speedy_vision11.default.Pipeline();
+          const source = import_speedy_vision11.default.Image.Source("source");
+          const screen2 = import_speedy_vision11.default.Transform.Resize("screen");
+          const greyscale = import_speedy_vision11.default.Filter.Greyscale();
+          const blur = import_speedy_vision11.default.Filter.GaussianBlur();
+          const nightvision = import_speedy_vision11.default.Filter.Nightvision();
+          const nightvisionMux = import_speedy_vision11.default.Image.Multiplexer("nightvisionMux");
+          const pyramid = import_speedy_vision11.default.Image.Pyramid();
+          const detector = import_speedy_vision11.default.Keypoint.Detector.FAST("fast");
+          const descriptor = import_speedy_vision11.default.Keypoint.Descriptor.ORB();
+          const subpixel = import_speedy_vision11.default.Keypoint.SubpixelRefiner();
+          const blurredPyramid = import_speedy_vision11.default.Image.Pyramid();
+          const denoiser = import_speedy_vision11.default.Filter.GaussianBlur();
+          const clipper = import_speedy_vision11.default.Keypoint.Clipper();
+          const keypointScaler = import_speedy_vision11.default.Keypoint.Transformer("keypointScaler");
+          const keypointSink = import_speedy_vision11.default.Keypoint.Sink("keypoints");
           source.media = null;
-          screen2.size = import_speedy_vision10.default.Size(0, 0);
-          blur.kernelSize = import_speedy_vision10.default.Size(ORB_GAUSSIAN_KSIZE, ORB_GAUSSIAN_KSIZE);
-          blur.sigma = import_speedy_vision10.default.Vector2(ORB_GAUSSIAN_SIGMA, ORB_GAUSSIAN_SIGMA);
+          screen2.size = import_speedy_vision11.default.Size(0, 0);
+          blur.kernelSize = import_speedy_vision11.default.Size(ORB_GAUSSIAN_KSIZE, ORB_GAUSSIAN_KSIZE);
+          blur.sigma = import_speedy_vision11.default.Vector2(ORB_GAUSSIAN_SIGMA, ORB_GAUSSIAN_SIGMA);
           nightvision.gain = NIGHTVISION_GAIN;
           nightvision.offset = NIGHTVISION_OFFSET;
           nightvision.decay = NIGHTVISION_DECAY;
@@ -15798,10 +15820,10 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
           detector.threshold = SCAN_FAST_THRESHOLD;
           detector.capacity = 8192;
           subpixel.method = SUBPIXEL_METHOD;
-          denoiser.kernelSize = import_speedy_vision10.default.Size(SUBPIXEL_GAUSSIAN_KSIZE, SUBPIXEL_GAUSSIAN_KSIZE);
-          denoiser.sigma = import_speedy_vision10.default.Vector2(SUBPIXEL_GAUSSIAN_SIGMA, SUBPIXEL_GAUSSIAN_SIGMA);
+          denoiser.kernelSize = import_speedy_vision11.default.Size(SUBPIXEL_GAUSSIAN_KSIZE, SUBPIXEL_GAUSSIAN_KSIZE);
+          denoiser.sigma = import_speedy_vision11.default.Vector2(SUBPIXEL_GAUSSIAN_SIGMA, SUBPIXEL_GAUSSIAN_SIGMA);
           clipper.size = TRAIN_MAX_KEYPOINTS;
-          keypointScaler.transform = import_speedy_vision10.default.Matrix.Eye(3);
+          keypointScaler.transform = import_speedy_vision11.default.Matrix.Eye(3);
           keypointSink.turbo = false;
           source.output().connectTo(screen2.input());
           screen2.output().connectTo(greyscale.input());
@@ -15880,11 +15902,11 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
   });
 
   // src/lib/trackers/image-tracker/states/scanning.ts
-  var import_speedy_vision11, PORT_CAMERA, PORT_MEMORY, ImageTrackerScanningState;
+  var import_speedy_vision12, PORT_CAMERA, PORT_MEMORY, ImageTrackerScanningState;
   var init_scanning = __esm({
     "src/lib/trackers/image-tracker/states/scanning.ts"() {
       "use strict";
-      import_speedy_vision11 = __toESM(require_speedy_vision(), 1);
+      import_speedy_vision12 = __toESM(require_speedy_vision(), 1);
       init_image_tracker_utils();
       init_state();
       init_utils();
@@ -15901,7 +15923,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
           super("scanning", imageTracker);
           this._counter = 0;
           this._bestScore = 0;
-          this._bestHomography = import_speedy_vision11.default.Matrix.Eye(3);
+          this._bestHomography = import_speedy_vision12.default.Matrix.Eye(3);
         }
         /**
          * Called as soon as this becomes the active state, just before update() runs for the first time
@@ -15925,7 +15947,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
           const keypointScaler = this._pipeline.node("keypointScaler");
           const screenSize = this.screenSize;
           keypointScaler.transform = ImageTrackerUtils.rasterToNIS(screenSize);
-          return import_speedy_vision11.default.Promise.resolve();
+          return import_speedy_vision12.default.Promise.resolve();
         }
         /**
          * Post processing that takes place just after the GPU processing
@@ -15946,7 +15968,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
           if (matchedKeypoints.length < SCAN_MIN_MATCHES) {
             this._counter = 0;
             this._bestScore = 0;
-            return import_speedy_vision11.default.Promise.resolve({
+            return import_speedy_vision12.default.Promise.resolve({
               nextState: "scanning",
               trackerOutput
             });
@@ -16054,30 +16076,30 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
          * @returns pipeline
          */
         _createPipeline() {
-          const pipeline = import_speedy_vision11.default.Pipeline();
-          const source = import_speedy_vision11.default.Image.Source("source");
-          const screen2 = import_speedy_vision11.default.Transform.Resize("screen");
-          const greyscale = import_speedy_vision11.default.Filter.Greyscale();
-          const blur = import_speedy_vision11.default.Filter.GaussianBlur();
-          const nightvision = import_speedy_vision11.default.Filter.Nightvision();
-          const nightvisionMux = import_speedy_vision11.default.Image.Multiplexer("nightvisionMux");
-          const pyramid = import_speedy_vision11.default.Image.Pyramid();
-          const detector = import_speedy_vision11.default.Keypoint.Detector.FAST();
-          const descriptor = import_speedy_vision11.default.Keypoint.Descriptor.ORB();
-          const clipper = import_speedy_vision11.default.Keypoint.Clipper();
-          const lshTables = import_speedy_vision11.default.Keypoint.Matcher.StaticLSHTables("lshTables");
-          const knn = import_speedy_vision11.default.Keypoint.Matcher.LSHKNN();
-          const keypointScaler = import_speedy_vision11.default.Keypoint.Transformer("keypointScaler");
-          const keypointSink = import_speedy_vision11.default.Keypoint.SinkOfMatchedKeypoints("keypoints");
-          const imagePortalSink = import_speedy_vision11.default.Image.Portal.Sink("imagePortalSink");
-          const imagePortalSource = import_speedy_vision11.default.Image.Portal.Source("imagePortalSource");
-          const imagePortalMux = import_speedy_vision11.default.Image.Multiplexer("imagePortalMux");
-          const imagePortalBuffer = import_speedy_vision11.default.Image.Buffer();
-          const imagePortalCopy = import_speedy_vision11.default.Transform.Resize();
+          const pipeline = import_speedy_vision12.default.Pipeline();
+          const source = import_speedy_vision12.default.Image.Source("source");
+          const screen2 = import_speedy_vision12.default.Transform.Resize("screen");
+          const greyscale = import_speedy_vision12.default.Filter.Greyscale();
+          const blur = import_speedy_vision12.default.Filter.GaussianBlur();
+          const nightvision = import_speedy_vision12.default.Filter.Nightvision();
+          const nightvisionMux = import_speedy_vision12.default.Image.Multiplexer("nightvisionMux");
+          const pyramid = import_speedy_vision12.default.Image.Pyramid();
+          const detector = import_speedy_vision12.default.Keypoint.Detector.FAST();
+          const descriptor = import_speedy_vision12.default.Keypoint.Descriptor.ORB();
+          const clipper = import_speedy_vision12.default.Keypoint.Clipper();
+          const lshTables = import_speedy_vision12.default.Keypoint.Matcher.StaticLSHTables("lshTables");
+          const knn = import_speedy_vision12.default.Keypoint.Matcher.LSHKNN();
+          const keypointScaler = import_speedy_vision12.default.Keypoint.Transformer("keypointScaler");
+          const keypointSink = import_speedy_vision12.default.Keypoint.SinkOfMatchedKeypoints("keypoints");
+          const imagePortalSink = import_speedy_vision12.default.Image.Portal.Sink("imagePortalSink");
+          const imagePortalSource = import_speedy_vision12.default.Image.Portal.Source("imagePortalSource");
+          const imagePortalMux = import_speedy_vision12.default.Image.Multiplexer("imagePortalMux");
+          const imagePortalBuffer = import_speedy_vision12.default.Image.Buffer();
+          const imagePortalCopy = import_speedy_vision12.default.Transform.Resize();
           source.media = null;
-          screen2.size = import_speedy_vision11.default.Size(0, 0);
-          blur.kernelSize = import_speedy_vision11.default.Size(ORB_GAUSSIAN_KSIZE, ORB_GAUSSIAN_KSIZE);
-          blur.sigma = import_speedy_vision11.default.Vector2(ORB_GAUSSIAN_SIGMA, ORB_GAUSSIAN_SIGMA);
+          screen2.size = import_speedy_vision12.default.Size(0, 0);
+          blur.kernelSize = import_speedy_vision12.default.Size(ORB_GAUSSIAN_KSIZE, ORB_GAUSSIAN_KSIZE);
+          blur.sigma = import_speedy_vision12.default.Vector2(ORB_GAUSSIAN_SIGMA, ORB_GAUSSIAN_SIGMA);
           nightvision.gain = NIGHTVISION_GAIN;
           nightvision.offset = NIGHTVISION_OFFSET;
           nightvision.decay = NIGHTVISION_DECAY;
@@ -16095,9 +16117,9 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
           knn.quality = "default";
           imagePortalSource.source = imagePortalSink;
           imagePortalMux.port = PORT_CAMERA;
-          imagePortalCopy.size = import_speedy_vision11.default.Size(0, 0);
-          imagePortalCopy.scale = import_speedy_vision11.default.Vector2(1, 1);
-          keypointScaler.transform = import_speedy_vision11.default.Matrix.Eye(3);
+          imagePortalCopy.size = import_speedy_vision12.default.Size(0, 0);
+          imagePortalCopy.scale = import_speedy_vision12.default.Vector2(1, 1);
+          keypointScaler.transform = import_speedy_vision12.default.Matrix.Eye(3);
           keypointSink.turbo = true;
           source.output().connectTo(screen2.input());
           screen2.output().connectTo(greyscale.input());
@@ -16149,11 +16171,11 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
   });
 
   // src/lib/trackers/image-tracker/states/pre-tracking-a.ts
-  var import_speedy_vision12, ImageTrackerPreTrackingAState;
+  var import_speedy_vision13, ImageTrackerPreTrackingAState;
   var init_pre_tracking_a = __esm({
     "src/lib/trackers/image-tracker/states/pre-tracking-a.ts"() {
       "use strict";
-      import_speedy_vision12 = __toESM(require_speedy_vision(), 1);
+      import_speedy_vision13 = __toESM(require_speedy_vision(), 1);
       init_image_tracker_utils();
       init_state();
       init_utils();
@@ -16165,7 +16187,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
          */
         constructor(imageTracker) {
           super("pre-tracking-a", imageTracker);
-          this._homography = import_speedy_vision12.default.Matrix.Eye(3);
+          this._homography = import_speedy_vision13.default.Matrix.Eye(3);
           this._referenceImage = null;
           this._snapshot = null;
         }
@@ -16193,7 +16215,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
           const borderClipper = this._pipeline.node("borderClipper");
           source.media = this._referenceImage.media;
           borderClipper.imageSize = screenSize;
-          borderClipper.borderSize = import_speedy_vision12.default.Vector2(
+          borderClipper.borderSize = import_speedy_vision13.default.Vector2(
             screenSize.width * TRACK_CLIPPING_BORDER,
             screenSize.height * TRACK_CLIPPING_BORDER
           );
@@ -16224,12 +16246,12 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
           };
           if (keypoints.length < PRE_TRACK_MIN_MATCHES) {
             Utils.warning(`Can't pre-track "${referenceImage.name}" in ${this.name}!`);
-            return import_speedy_vision12.default.Promise.resolve({
+            return import_speedy_vision13.default.Promise.resolve({
               nextState: "scanning",
               trackerOutput
             });
           }
-          return import_speedy_vision12.default.Promise.resolve({
+          return import_speedy_vision13.default.Promise.resolve({
             nextState: "pre-tracking-b",
             trackerOutput,
             nextStateSettings: {
@@ -16245,42 +16267,42 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
          * @returns pipeline
          */
         _createPipeline() {
-          const pipeline = import_speedy_vision12.default.Pipeline();
-          const source = import_speedy_vision12.default.Image.Source("source");
-          const screen2 = import_speedy_vision12.default.Transform.Resize("screen");
-          const greyscale = import_speedy_vision12.default.Filter.Greyscale();
-          const imageRectifier = import_speedy_vision12.default.Transform.PerspectiveWarp("imageRectifier");
-          const nightvision = import_speedy_vision12.default.Filter.Nightvision();
-          const nightvisionMux = import_speedy_vision12.default.Image.Multiplexer();
-          const detector = import_speedy_vision12.default.Keypoint.Detector.Harris();
-          const descriptor = import_speedy_vision12.default.Keypoint.Descriptor.ORB();
-          const blur = import_speedy_vision12.default.Filter.GaussianBlur();
-          const clipper = import_speedy_vision12.default.Keypoint.Clipper();
-          const borderClipper = import_speedy_vision12.default.Keypoint.BorderClipper("borderClipper");
-          const denoiser = import_speedy_vision12.default.Filter.GaussianBlur();
-          const subpixel = import_speedy_vision12.default.Keypoint.SubpixelRefiner();
-          const keypointScaler = import_speedy_vision12.default.Keypoint.Transformer("keypointScaler");
-          const keypointPortalSink = import_speedy_vision12.default.Keypoint.Portal.Sink("keypointPortalSink");
-          const keypointSink = import_speedy_vision12.default.Keypoint.Sink("keypoints");
+          const pipeline = import_speedy_vision13.default.Pipeline();
+          const source = import_speedy_vision13.default.Image.Source("source");
+          const screen2 = import_speedy_vision13.default.Transform.Resize("screen");
+          const greyscale = import_speedy_vision13.default.Filter.Greyscale();
+          const imageRectifier = import_speedy_vision13.default.Transform.PerspectiveWarp("imageRectifier");
+          const nightvision = import_speedy_vision13.default.Filter.Nightvision();
+          const nightvisionMux = import_speedy_vision13.default.Image.Multiplexer();
+          const detector = import_speedy_vision13.default.Keypoint.Detector.Harris();
+          const descriptor = import_speedy_vision13.default.Keypoint.Descriptor.ORB();
+          const blur = import_speedy_vision13.default.Filter.GaussianBlur();
+          const clipper = import_speedy_vision13.default.Keypoint.Clipper();
+          const borderClipper = import_speedy_vision13.default.Keypoint.BorderClipper("borderClipper");
+          const denoiser = import_speedy_vision13.default.Filter.GaussianBlur();
+          const subpixel = import_speedy_vision13.default.Keypoint.SubpixelRefiner();
+          const keypointScaler = import_speedy_vision13.default.Keypoint.Transformer("keypointScaler");
+          const keypointPortalSink = import_speedy_vision13.default.Keypoint.Portal.Sink("keypointPortalSink");
+          const keypointSink = import_speedy_vision13.default.Keypoint.Sink("keypoints");
           source.media = null;
-          imageRectifier.transform = import_speedy_vision12.default.Matrix.Eye(3);
-          screen2.size = import_speedy_vision12.default.Size(0, 0);
+          imageRectifier.transform = import_speedy_vision13.default.Matrix.Eye(3);
+          screen2.size = import_speedy_vision13.default.Size(0, 0);
           nightvision.gain = NIGHTVISION_GAIN;
           nightvision.offset = NIGHTVISION_OFFSET;
           nightvision.decay = NIGHTVISION_DECAY;
           nightvision.quality = NIGHTVISION_QUALITY;
           nightvisionMux.port = TRACK_WITH_NIGHTVISION ? 1 : 0;
-          blur.kernelSize = import_speedy_vision12.default.Size(ORB_GAUSSIAN_KSIZE, ORB_GAUSSIAN_KSIZE);
-          blur.sigma = import_speedy_vision12.default.Vector2(ORB_GAUSSIAN_SIGMA, ORB_GAUSSIAN_SIGMA);
-          denoiser.kernelSize = import_speedy_vision12.default.Size(SUBPIXEL_GAUSSIAN_KSIZE, SUBPIXEL_GAUSSIAN_KSIZE);
-          denoiser.sigma = import_speedy_vision12.default.Vector2(SUBPIXEL_GAUSSIAN_SIGMA, SUBPIXEL_GAUSSIAN_SIGMA);
+          blur.kernelSize = import_speedy_vision13.default.Size(ORB_GAUSSIAN_KSIZE, ORB_GAUSSIAN_KSIZE);
+          blur.sigma = import_speedy_vision13.default.Vector2(ORB_GAUSSIAN_SIGMA, ORB_GAUSSIAN_SIGMA);
+          denoiser.kernelSize = import_speedy_vision13.default.Size(SUBPIXEL_GAUSSIAN_KSIZE, SUBPIXEL_GAUSSIAN_KSIZE);
+          denoiser.sigma = import_speedy_vision13.default.Vector2(SUBPIXEL_GAUSSIAN_SIGMA, SUBPIXEL_GAUSSIAN_SIGMA);
           detector.quality = TRACK_HARRIS_QUALITY;
           detector.capacity = TRACK_DETECTOR_CAPACITY;
           subpixel.method = SUBPIXEL_METHOD;
           clipper.size = TRACK_MAX_KEYPOINTS;
           borderClipper.imageSize = screen2.size;
-          borderClipper.borderSize = import_speedy_vision12.default.Vector2(0, 0);
-          keypointScaler.transform = import_speedy_vision12.default.Matrix.Eye(3);
+          borderClipper.borderSize = import_speedy_vision13.default.Vector2(0, 0);
+          keypointScaler.transform = import_speedy_vision13.default.Matrix.Eye(3);
           keypointSink.turbo = false;
           source.output().connectTo(screen2.input());
           screen2.output().connectTo(greyscale.input());
@@ -16326,11 +16348,11 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
   });
 
   // src/lib/trackers/image-tracker/states/pre-tracking-b.ts
-  var import_speedy_vision13, PORT_PORTAL, PORT_CAMERA2, ImageTrackerPreTrackingBState;
+  var import_speedy_vision14, PORT_PORTAL, PORT_CAMERA2, ImageTrackerPreTrackingBState;
   var init_pre_tracking_b = __esm({
     "src/lib/trackers/image-tracker/states/pre-tracking-b.ts"() {
       "use strict";
-      import_speedy_vision13 = __toESM(require_speedy_vision(), 1);
+      import_speedy_vision14 = __toESM(require_speedy_vision(), 1);
       init_image_tracker_utils();
       init_state();
       init_utils();
@@ -16345,7 +16367,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
          */
         constructor(imageTracker) {
           super("pre-tracking-b", imageTracker);
-          this._homography = import_speedy_vision13.default.Matrix.Eye(3);
+          this._homography = import_speedy_vision14.default.Matrix.Eye(3);
           this._referenceImage = null;
           this._snapshot = null;
           this._referenceKeypointPortalSink = null;
@@ -16384,7 +16406,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
           imagePortalSource.source = this._snapshot;
           referenceKeypointPortalSource.source = this._referenceKeypointPortalSink;
           borderClipper.imageSize = screenSize;
-          borderClipper.borderSize = import_speedy_vision13.default.Vector2(
+          borderClipper.borderSize = import_speedy_vision14.default.Vector2(
             screenSize.width * TRACK_CLIPPING_BORDER,
             screenSize.height * TRACK_CLIPPING_BORDER
           );
@@ -16417,7 +16439,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
             // debug only
             image
           };
-          return import_speedy_vision13.default.Promise.resolve().then(() => {
+          return import_speedy_vision14.default.Promise.resolve().then(() => {
             const pairs = this._findMatchingPairs(referenceKeypoints, keypoints);
             if (pairs.length < PRE_TRACK_MIN_MATCHES)
               throw new TrackingError("Not enough data points");
@@ -16428,7 +16450,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
             sourceBuffer.frozen = true;
             return ImageTrackerUtils.interpolateHomographies(
               this._homography,
-              import_speedy_vision13.default.Matrix(warp.times(this._homography)),
+              import_speedy_vision14.default.Matrix(warp.times(this._homography)),
               PRE_TRACK_FILTER_ALPHA,
               PRE_TRACK_FILTER_BETA
             );
@@ -16505,53 +16527,53 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
          * @returns pipeline
          */
         _createPipeline() {
-          const pipeline = import_speedy_vision13.default.Pipeline();
-          const source = import_speedy_vision13.default.Image.Source("source");
-          const imagePortalSource = import_speedy_vision13.default.Image.Portal.Source("imagePortalSource");
-          const sourceMux = import_speedy_vision13.default.Image.Multiplexer("sourceMux");
-          const sourceBuffer = import_speedy_vision13.default.Image.Buffer("sourceBuffer");
-          const referenceKeypointPortalSource = import_speedy_vision13.default.Keypoint.Portal.Source("referenceKeypointPortalSource");
-          const screen2 = import_speedy_vision13.default.Transform.Resize("screen");
-          const greyscale = import_speedy_vision13.default.Filter.Greyscale();
-          const imageRectifier = import_speedy_vision13.default.Transform.PerspectiveWarp("imageRectifier");
-          const nightvision = import_speedy_vision13.default.Filter.Nightvision();
-          const nightvisionMux = import_speedy_vision13.default.Image.Multiplexer();
-          const detector = import_speedy_vision13.default.Keypoint.Detector.Harris();
-          const descriptor = import_speedy_vision13.default.Keypoint.Descriptor.ORB();
-          const blur = import_speedy_vision13.default.Filter.GaussianBlur();
-          const clipper = import_speedy_vision13.default.Keypoint.Clipper();
-          const borderClipper = import_speedy_vision13.default.Keypoint.BorderClipper("borderClipper");
-          const denoiser = import_speedy_vision13.default.Filter.GaussianBlur();
-          const subpixel = import_speedy_vision13.default.Keypoint.SubpixelRefiner();
-          const matcher = import_speedy_vision13.default.Keypoint.Matcher.BFKNN();
-          const keypointScaler = import_speedy_vision13.default.Keypoint.Transformer("keypointScaler");
-          const keypointSink = import_speedy_vision13.default.Keypoint.SinkOfMatchedKeypoints("keypoints");
-          const keypointPortalSink = import_speedy_vision13.default.Keypoint.Portal.Sink("keypointPortalSink");
-          const referenceKeypointSink = import_speedy_vision13.default.Keypoint.Sink("referenceKeypoints");
+          const pipeline = import_speedy_vision14.default.Pipeline();
+          const source = import_speedy_vision14.default.Image.Source("source");
+          const imagePortalSource = import_speedy_vision14.default.Image.Portal.Source("imagePortalSource");
+          const sourceMux = import_speedy_vision14.default.Image.Multiplexer("sourceMux");
+          const sourceBuffer = import_speedy_vision14.default.Image.Buffer("sourceBuffer");
+          const referenceKeypointPortalSource = import_speedy_vision14.default.Keypoint.Portal.Source("referenceKeypointPortalSource");
+          const screen2 = import_speedy_vision14.default.Transform.Resize("screen");
+          const greyscale = import_speedy_vision14.default.Filter.Greyscale();
+          const imageRectifier = import_speedy_vision14.default.Transform.PerspectiveWarp("imageRectifier");
+          const nightvision = import_speedy_vision14.default.Filter.Nightvision();
+          const nightvisionMux = import_speedy_vision14.default.Image.Multiplexer();
+          const detector = import_speedy_vision14.default.Keypoint.Detector.Harris();
+          const descriptor = import_speedy_vision14.default.Keypoint.Descriptor.ORB();
+          const blur = import_speedy_vision14.default.Filter.GaussianBlur();
+          const clipper = import_speedy_vision14.default.Keypoint.Clipper();
+          const borderClipper = import_speedy_vision14.default.Keypoint.BorderClipper("borderClipper");
+          const denoiser = import_speedy_vision14.default.Filter.GaussianBlur();
+          const subpixel = import_speedy_vision14.default.Keypoint.SubpixelRefiner();
+          const matcher = import_speedy_vision14.default.Keypoint.Matcher.BFKNN();
+          const keypointScaler = import_speedy_vision14.default.Keypoint.Transformer("keypointScaler");
+          const keypointSink = import_speedy_vision14.default.Keypoint.SinkOfMatchedKeypoints("keypoints");
+          const keypointPortalSink = import_speedy_vision14.default.Keypoint.Portal.Sink("keypointPortalSink");
+          const referenceKeypointSink = import_speedy_vision14.default.Keypoint.Sink("referenceKeypoints");
           source.media = null;
           imagePortalSource.source = null;
           sourceMux.port = PORT_PORTAL;
           sourceBuffer.frozen = false;
           referenceKeypointPortalSource.source = null;
-          imageRectifier.transform = import_speedy_vision13.default.Matrix.Eye(3);
-          screen2.size = import_speedy_vision13.default.Size(0, 0);
+          imageRectifier.transform = import_speedy_vision14.default.Matrix.Eye(3);
+          screen2.size = import_speedy_vision14.default.Size(0, 0);
           nightvision.gain = NIGHTVISION_GAIN;
           nightvision.offset = NIGHTVISION_OFFSET;
           nightvision.decay = NIGHTVISION_DECAY;
           nightvision.quality = NIGHTVISION_QUALITY;
           nightvisionMux.port = TRACK_WITH_NIGHTVISION ? 1 : 0;
-          blur.kernelSize = import_speedy_vision13.default.Size(ORB_GAUSSIAN_KSIZE, ORB_GAUSSIAN_KSIZE);
-          blur.sigma = import_speedy_vision13.default.Vector2(ORB_GAUSSIAN_SIGMA, ORB_GAUSSIAN_SIGMA);
-          denoiser.kernelSize = import_speedy_vision13.default.Size(SUBPIXEL_GAUSSIAN_KSIZE, SUBPIXEL_GAUSSIAN_KSIZE);
-          denoiser.sigma = import_speedy_vision13.default.Vector2(SUBPIXEL_GAUSSIAN_SIGMA, SUBPIXEL_GAUSSIAN_SIGMA);
+          blur.kernelSize = import_speedy_vision14.default.Size(ORB_GAUSSIAN_KSIZE, ORB_GAUSSIAN_KSIZE);
+          blur.sigma = import_speedy_vision14.default.Vector2(ORB_GAUSSIAN_SIGMA, ORB_GAUSSIAN_SIGMA);
+          denoiser.kernelSize = import_speedy_vision14.default.Size(SUBPIXEL_GAUSSIAN_KSIZE, SUBPIXEL_GAUSSIAN_KSIZE);
+          denoiser.sigma = import_speedy_vision14.default.Vector2(SUBPIXEL_GAUSSIAN_SIGMA, SUBPIXEL_GAUSSIAN_SIGMA);
           detector.quality = TRACK_HARRIS_QUALITY;
           detector.capacity = TRACK_DETECTOR_CAPACITY;
           subpixel.method = SUBPIXEL_METHOD;
           clipper.size = TRACK_MAX_KEYPOINTS;
           borderClipper.imageSize = screen2.size;
-          borderClipper.borderSize = import_speedy_vision13.default.Vector2(0, 0);
+          borderClipper.borderSize = import_speedy_vision14.default.Vector2(0, 0);
           matcher.k = 2;
-          keypointScaler.transform = import_speedy_vision13.default.Matrix.Eye(3);
+          keypointScaler.transform = import_speedy_vision14.default.Matrix.Eye(3);
           keypointSink.turbo = false;
           imagePortalSource.output().connectTo(sourceMux.input("in0"));
           source.output().connectTo(sourceBuffer.input());
@@ -16636,13 +16658,14 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
   });
 
   // src/lib/geometry/quaternion.ts
-  var import_speedy_vision14, EPSILON2, Quaternion;
+  var import_speedy_vision15, EPSILON2, NAN, Quaternion;
   var init_quaternion = __esm({
     "src/lib/geometry/quaternion.ts"() {
       "use strict";
-      import_speedy_vision14 = __toESM(require_speedy_vision(), 1);
+      import_speedy_vision15 = __toESM(require_speedy_vision(), 1);
       init_errors();
       EPSILON2 = 1e-6;
+      NAN = Number.NaN;
       Quaternion = class _Quaternion {
         /**
          * Constructor
@@ -16737,6 +16760,14 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
           return `Quaternion(${x},${y},${z},${w})`;
         }
         /**
+         * Clone this quaternion
+         * @returns a clone of this quaternion
+         * @internal
+         */
+        _clone() {
+          return new _Quaternion(this._x, this._y, this._z, this._w);
+        }
+        /**
          * Normalize this quaternion
          * @returns this quaternion, normalized
          * @internal
@@ -16744,7 +16775,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
         _normalize() {
           const length = this.length();
           if (length < EPSILON2)
-            return this;
+            return this._set(0, 0, 0, 1);
           this._x /= length;
           this._y /= length;
           this._z /= length;
@@ -16763,11 +16794,24 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
           return this;
         }
         /**
+         * Scale this quaternion by a scalar
+         * @param s scalar
+         * @returns this quaternion, scaled
+         * @internal
+         */
+        _scale(s) {
+          this._x *= s;
+          this._y *= s;
+          this._z *= s;
+          this._w *= s;
+          return this;
+        }
+        /**
          * Set the coordinates of this quaternion
-         * @param x x-coordinate
-         * @param y y-coordinate
-         * @param z z-coordinate
-         * @param w w-coordinate
+         * @param x x coordinate (imaginary)
+         * @param y y coordinate (imaginary)
+         * @param z z coordinate (imaginary)
+         * @param w w coordinate (real)
          * @returns this quaternion
          * @internal
          */
@@ -16779,7 +16823,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
           return this;
         }
         /**
-         * Copy q to this
+         * Copy q to this quaternion
          * @param q a quaternion
          * @returns this quaternion
          * @internal
@@ -16792,6 +16836,19 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
           return this;
         }
         /**
+         * Copy this quaternion to q
+         * @param q a quaternion
+         * @returns this quaternion
+         * @internal
+         */
+        _copyTo(q2) {
+          q2._x = this._x;
+          q2._y = this._y;
+          q2._z = this._z;
+          q2._w = this._w;
+          return this;
+        }
+        /**
          * Convert a quaternion to a 3x3 rotation matrix
          * @returns a 3x3 rotation matrix
          * @internal
@@ -16799,7 +16856,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
         _toRotationMatrix() {
           const length = this.length();
           if (length < EPSILON2)
-            return import_speedy_vision14.default.Matrix.Eye(3);
+            return import_speedy_vision15.default.Matrix.Eye(3);
           const x = this._x / length;
           const y = this._y / length;
           const z = this._z / length;
@@ -16807,7 +16864,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
           const x2 = 2 * x * x, y2 = 2 * y * y, z2 = 2 * z * z;
           const xy = 2 * x * y, xz = 2 * x * z, yz = 2 * y * z;
           const wx = 2 * w * x, wy = 2 * w * y, wz = 2 * w * z;
-          return import_speedy_vision14.default.Matrix(3, 3, [
+          return import_speedy_vision15.default.Matrix(3, 3, [
             1 - (y2 + z2),
             xy + wz,
             xz - wy,
@@ -16846,12 +16903,157 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
           return this;
         }
         /**
-         * Clone this quaternion
-         * @returns a clone of this quaternion
+         * Dot product
+         * @param q a quaternion
+         * @returns the dot product between this and q
          * @internal
          */
-        _clone() {
-          return new _Quaternion(this._x, this._y, this._z, this._w);
+        _dot(q2) {
+          return this._x * q2._x + this._y * q2._y + this._z * q2._z + this._w * q2._w;
+        }
+        /**
+         * Spherical linear interpolation
+         * @param q unit quaternion
+         * @param t in [0,1]; 0 maps to this, and 1 maps to q
+         * @returns this quaternion, modified after interpolation
+         * @internal
+         */
+        _slerp(q2, t2) {
+          let x = this._x, y = this._y, z = this._z, w = this._w;
+          let dot2 = this._dot(q2);
+          dot2 = Math.max(-1, Math.min(dot2, 1));
+          t2 = Math.max(0, Math.min(t2, 1));
+          if (dot2 < 0) {
+            x = -x;
+            y = -y;
+            z = -z;
+            w = -w;
+            dot2 = -dot2;
+          }
+          let a = 1 - t2, b2 = t2;
+          if (dot2 < 0.9994) {
+            const omega = Math.acos(dot2);
+            const c = Math.sin(omega);
+            a = Math.sin((1 - t2) * omega) / c;
+            b2 = Math.sin(t2 * omega) / c;
+          }
+          this._x = a * x + b2 * q2._x;
+          this._y = a * y + b2 * q2._y;
+          this._z = a * z + b2 * q2._z;
+          this._w = a * w + b2 * q2._w;
+          return this._normalize();
+        }
+        /**
+         * Invert this quaternion
+         * @returns this quaternion, inverted
+         * @internal
+         */
+        _invert() {
+          const len2 = this._dot(this);
+          if (len2 < EPSILON2)
+            return this._set(NAN, NAN, NAN, NAN);
+          this._x = -this._x / len2;
+          this._y = -this._y / len2;
+          this._z = -this._z / len2;
+          this._w = +this._w / len2;
+          return this;
+        }
+        /**
+         * Right multiplication, i.e., this * q
+         * @param q
+         * @returns this quaternion, multiplied
+         * @internal
+         */
+        _rightMultiply(q2) {
+          const px = this._x, py = this._y, pz = this._z, pw = this._w;
+          const qx = q2._x, qy = q2._y, qz = q2._z, qw = q2._w;
+          this._x = px * qw + pw * qx + py * qz - pz * qy;
+          this._y = py * qw + pw * qy + pz * qx - px * qz;
+          this._z = pz * qw + pw * qz + px * qy - py * qx;
+          this._w = pw * qw - (px * qx + py * qy + pz * qz);
+          return this;
+        }
+        /**
+         * Left multiplication, i.e., p * this
+         * @param p
+         * @returns this quaternion, multiplied
+         * @internal
+         */
+        _leftMultiply(p2) {
+          const px = p2._x, py = p2._y, pz = p2._z, pw = p2._w;
+          const qx = this._x, qy = this._y, qz = this._z, qw = this._w;
+          this._x = px * qw + pw * qx + py * qz - pz * qy;
+          this._y = py * qw + pw * qy + pz * qx - px * qz;
+          this._z = pz * qw + pw * qz + px * qy - py * qx;
+          this._w = pw * qw - (px * qx + py * qy + pz * qz);
+          return this;
+        }
+        /**
+         * Raise this quaternion to the m-th power
+         * @param m
+         * @returns this quaternion
+         * @internal
+         */
+        _pow(m) {
+          const x = this._x, y = this._y, z = this._z, w = this._w;
+          const vlen2 = x * x + y * y + z * z;
+          const len2 = vlen2 + w * w;
+          const len = Math.sqrt(len2);
+          const vlen = Math.sqrt(vlen2);
+          if (Math.abs(len - 1) > 1e-4) {
+            if (len < EPSILON2) {
+              if (m > 0)
+                return this._set(0, 0, 0, 0);
+              else if (m == 0)
+                return this._set(0, 0, 0, 1);
+              else
+                return this._set(NAN, NAN, NAN, NAN);
+            }
+            const scale2 = Math.pow(len, m);
+            return this._scale(1 / len)._pow(m)._scale(scale2);
+          }
+          if (vlen < EPSILON2) {
+            if (w > 0)
+              return this._set(0, 0, 0, 1);
+            const t3 = Math.PI;
+            return this._set(Math.sin(m * t3), 0, 0, Math.cos(m * t3));
+          }
+          const t2 = Math.atan2(vlen, w);
+          const cos = Math.cos(m * t2), sin = Math.sin(m * t2);
+          const ux = x / vlen, uy = y / vlen, uz = z / vlen;
+          return this._set(
+            ux * sin,
+            uy * sin,
+            uz * sin,
+            cos
+          );
+        }
+        /**
+         * Compute the logarithm of this quaternion
+         * @returns this quaternion, modified
+         * @internal
+         */
+        _log() {
+          const x = this._x, y = this._y, z = this._z, w = this._w;
+          const vlen2 = x * x + y * y + z * z;
+          const len2 = vlen2 + w * w;
+          const len = Math.sqrt(len2);
+          const vlen = Math.sqrt(vlen2);
+          if (Math.abs(len - 1) > 1e-4) {
+            if (len < EPSILON2)
+              return this._set(NAN, NAN, NAN, NAN);
+            this._scale(1 / len)._log();
+            this._w = Math.log(len);
+            return this;
+          }
+          if (vlen < EPSILON2) {
+            if (w > 0)
+              return this._set(0, 0, 0, 0);
+            return this._set(NAN, NAN, NAN, NAN);
+          }
+          const t2 = Math.atan2(vlen, w);
+          const ux = x / vlen, uy = y / vlen, uz = z / vlen;
+          return this._set(t2 * ux, t2 * uy, t2 * uz, 0);
         }
       };
     }
@@ -17029,6 +17231,18 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
           return this;
         }
         /**
+         * Copy this vector to v
+         * @param v a vector
+         * @returns this vector
+         * @internal
+         */
+        _copyTo(v2) {
+          v2._x = this._x;
+          v2._y = this._y;
+          v2._z = this._z;
+          return this;
+        }
+        /**
          * Normalize this vector
          * @returns this vector, normalized
          * @internal
@@ -17079,6 +17293,23 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
           return this;
         }
         /**
+         * Linear interpolation
+         * @param v other vector
+         * @param t in [0,1]; 0 maps to this, and 1 maps to v
+         * @returns this vector, modified after interpolation
+         * @internal
+         */
+        _lerp(v2, t2) {
+          const ux = this._x, uy = this._y, uz = this._z;
+          const vx = v2._x, vy = v2._y, vz = v2._z;
+          const b2 = Math.max(0, Math.min(t2, 1));
+          const a = 1 - b2;
+          this._x = a * ux + b2 * vx;
+          this._y = a * uy + b2 * vy;
+          this._z = a * uz + b2 * vz;
+          return this;
+        }
+        /**
          * Compute the rotation q p q* in place, where q is a unit quaternion,
          * q* is its conjugate and multiplicative inverse, and p is this vector
          * @param q unit quaternion
@@ -17108,121 +17339,395 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
     }
   });
 
-  // src/lib/geometry/pose-filter.ts
-  var import_speedy_vision15, TRANSLATION_SAMPLES, ROTATION_SAMPLES, NO_TRANSLATION, NO_ROTATION, ZERO_QUATERNION, PoseFilter;
-  var init_pose_filter = __esm({
-    "src/lib/geometry/pose-filter.ts"() {
+  // src/lib/geometry/one-euro-filter.ts
+  var DEFAULT_ALPHA, DEFAULT_BETA, DEFAULT_MINCUTOFF, DEFAULT_DCUTOFF, MIN_FREQUENCY, MIN_DELTATIME, TWO_PI, FilterableVector3, FilterableUnitQuaternion, FilterableDerivativeOfUnitQuaternion, LowPassFilter, LowPassFilterForVector3s, LowPassFilterForQuaternions, LowPassFilterForDerivativesOfQuaternions, OneEuroFilter, OneEuroFilterForVector3s, OneEuroFilterForQuaternions;
+  var init_one_euro_filter = __esm({
+    "src/lib/geometry/one-euro-filter.ts"() {
       "use strict";
-      import_speedy_vision15 = __toESM(require_speedy_vision(), 1);
-      init_settings2();
       init_quaternion();
       init_vector3();
       init_errors();
-      TRANSLATION_SAMPLES = 5;
-      ROTATION_SAMPLES = 12;
-      NO_TRANSLATION = Vector3.Zero();
-      NO_ROTATION = Quaternion.Identity();
-      ZERO_QUATERNION = new Quaternion(0, 0, 0, 0);
-      PoseFilter = class {
+      DEFAULT_ALPHA = 1;
+      DEFAULT_BETA = 0;
+      DEFAULT_MINCUTOFF = 1;
+      DEFAULT_DCUTOFF = 1;
+      MIN_FREQUENCY = 1e-6;
+      MIN_DELTATIME = 1e-5;
+      TWO_PI = 2 * Math.PI;
+      FilterableVector3 = class {
+        constructor() {
+          this._value = new Vector3(0, 0, 0);
+        }
+        get value() {
+          return this._value;
+        }
+        magnitude() {
+          return this._value.length();
+        }
+        reset() {
+          this._value._set(0, 0, 0);
+          return this;
+        }
+        copyFrom(src) {
+          this._value._copyFrom(src);
+          return this;
+        }
+        interpolate(src, dest, t2) {
+          this._value._copyFrom(src)._lerp(dest, t2);
+          return this;
+        }
+        differentiate(curr, prev, dt) {
+          this._value._copyFrom(curr)._subtract(prev)._scale(1 / dt);
+          return this;
+        }
+      };
+      FilterableUnitQuaternion = class {
+        constructor() {
+          this._value = new Quaternion(0, 0, 0, 1);
+        }
+        get value() {
+          return this._value;
+        }
+        magnitude() {
+          return 1;
+        }
+        reset() {
+          this._value._set(0, 0, 0, 1);
+          return this;
+        }
+        copyFrom(src) {
+          this._value._copyFrom(src)._normalize();
+          return this;
+        }
+        interpolate(src, dest, t2) {
+          this._value._copyFrom(src)._slerp(dest, t2);
+          return this;
+        }
+        differentiate(curr, prev, dt) {
+          throw new NotSupportedError();
+          return this;
+        }
+      };
+      FilterableDerivativeOfUnitQuaternion = class {
+        constructor() {
+          this._value = new Quaternion(0, 0, 0, 0);
+        }
+        get value() {
+          return this._value;
+        }
+        magnitude() {
+          return Math.abs(this._value.w);
+        }
+        reset() {
+          this._value._set(0, 0, 0, 0);
+          return this;
+        }
+        copyFrom(src) {
+          this._value._set(0, 0, 0, src.w);
+          return this;
+        }
+        interpolate(src, dest, t2) {
+          this._value._set(0, 0, 0, src.w * (1 - t2) + dest.w * t2);
+          return this;
+        }
+        differentiate(curr, prev, dt) {
+          this._value._copyFrom(prev)._scale(curr._dot(prev) >= 0 ? 1 : -1)._conjugate()._leftMultiply(curr)._normalize()._set(0, 0, 0, 2 * this.value._log().length() / dt);
+          return this;
+        }
+      };
+      LowPassFilter = class {
         /**
          * Constructor
+         * @param filterable a filterable
          */
-        constructor() {
-          this._smoothRotation = Quaternion.Identity();
-          this._smoothTranslation = Vector3.Zero();
-          this._rotationSample = Array.from({ length: ROTATION_SAMPLES }, () => Quaternion.Identity());
-          this._translationSample = Array.from({ length: TRANSLATION_SAMPLES }, () => Vector3.Zero());
-          this._isEmpty = true;
+        constructor(filterable) {
+          this._alpha = DEFAULT_ALPHA;
+          this._isInitialized = false;
+          this._prev = filterable;
         }
         /**
          * Reset the filter
          */
         reset() {
-          this._rotationSample.forEach((q2) => q2._copyFrom(NO_ROTATION));
-          this._translationSample.forEach((t2) => t2._copyFrom(NO_TRANSLATION));
-          this._isEmpty = true;
+          this._isInitialized = false;
+          this._prev.reset();
+        }
+        /**
+         * Apply the filter
+         * @param sample noisy sample
+         * @returns filtered sample
+         */
+        filter(sample) {
+          if (!this._isInitialized) {
+            this._isInitialized = true;
+            return this._prev.copyFrom(sample).value;
+          }
+          return this._prev.interpolate(
+            this._prev.value,
+            sample,
+            this._alpha
+          ).value;
+        }
+        /**
+         * The last filtered sample
+         */
+        get value() {
+          return this._prev.value;
+        }
+        /**
+         * The wrapper around the value
+         * @internal
+         */
+        get _filterable() {
+          return this._prev;
+        }
+        /**
+         * Smoothing factor in [0,1]
+         * 0 maps to the previous filtered output
+         * 1 maps to the new sample
+         */
+        get alpha() {
+          return this._alpha;
+        }
+        set alpha(value) {
+          this._alpha = Math.max(0, Math.min(+value, 1));
+        }
+      };
+      LowPassFilterForVector3s = class extends LowPassFilter {
+        constructor() {
+          super(new FilterableVector3());
+        }
+      };
+      LowPassFilterForQuaternions = class extends LowPassFilter {
+        constructor() {
+          super(new FilterableUnitQuaternion());
+        }
+      };
+      LowPassFilterForDerivativesOfQuaternions = class extends LowPassFilter {
+        constructor() {
+          super(new FilterableDerivativeOfUnitQuaternion());
+        }
+      };
+      OneEuroFilter = class {
+        /**
+         * Constructor
+         * @param filter a filter for the signal
+         * @param derivativeFilter a filter for the derivative of the signal
+         * @param samplingFrequency an estimate of the sampling frequency in Hz
+         * @param beta beta coefficient, used to reduce lag
+         * @param minCutoff minimum cutoff frequency in Hz, used to reduce jitter
+         * @param dCutoff cutoff frequency of the derivative, in Hz
+         */
+        constructor(filter, derivativeFilter, samplingFrequency, beta = DEFAULT_BETA, minCutoff = DEFAULT_MINCUTOFF, dCutoff = DEFAULT_DCUTOFF) {
+          this._isInitialized = false;
+          this._beta = Math.max(0, +beta);
+          this._minCutoff = Math.max(MIN_FREQUENCY, +minCutoff);
+          this._dCutoff = Math.max(MIN_FREQUENCY, +dCutoff);
+          this._samplingFrequencyEstimate = Math.max(MIN_FREQUENCY, +samplingFrequency);
+          this._deltaTime = 1 / this._samplingFrequencyEstimate;
+          this._maxDeltaTime = void 0;
+          this._lastTime = void 0;
+          this._filter = filter;
+          this._derivativeFilter = derivativeFilter;
+          this._derivative = new this._derivativeFilter._filterable.constructor();
+        }
+        /**
+         * Reset the filter
+         */
+        reset() {
+          this._isInitialized = false;
+          this._lastTime = void 0;
+          this._deltaTime = 1 / this._samplingFrequencyEstimate;
+          this._derivative.reset();
+          this._derivativeFilter.reset();
+          this._filter.reset();
+        }
+        /**
+         * Apply the filter
+         * @param sample noisy sample
+         * @param timestamp in seconds
+         * @returns filtered sample
+         */
+        filter(sample, timestamp) {
+          if (timestamp !== void 0 && this._lastTime !== void 0) {
+            if (timestamp > this._lastTime)
+              this._deltaTime = timestamp - this._lastTime;
+          }
+          this._lastTime = timestamp;
+          if (this._maxDeltaTime !== void 0 && this._deltaTime > this._maxDeltaTime)
+            this._deltaTime = this._maxDeltaTime;
+          if (!this._isInitialized) {
+            this._isInitialized = true;
+            this._derivative.reset();
+          } else
+            this._derivative.differentiate(sample, this._filter.value, this._deltaTime);
+          this._derivativeFilter.alpha = this._findAlpha(this._dCutoff);
+          this._derivativeFilter.filter(this._derivative.value);
+          const speed = this._derivativeFilter._filterable.magnitude();
+          const cutoff = this._minCutoff + this._beta * speed;
+          this._filter.alpha = this._findAlpha(cutoff);
+          return this._filter.filter(sample);
+        }
+        /**
+         * The last filtered sample
+         */
+        get value() {
+          return this._filter.value;
+        }
+        /**
+         * Beta coefficient (slope of the cutoff frequency): used to reduce lag
+         */
+        get beta() {
+          return this._beta;
+        }
+        set beta(value) {
+          this._beta = Math.max(0, +value);
+        }
+        /**
+         * Minimum cutoff frequency (Hz): used to reduce jitter
+         */
+        get minCutoff() {
+          return this._minCutoff;
+        }
+        set minCutoff(value) {
+          this._minCutoff = Math.max(MIN_FREQUENCY, +value);
+        }
+        /**
+         * Cutoff frequency (Hz) for the derivative of the signal
+         */
+        get dCutoff() {
+          return this._dCutoff;
+        }
+        set dCutoff(value) {
+          this._dCutoff = Math.max(MIN_FREQUENCY, +value);
+        }
+        /**
+         * Sampling frequency (Hz). We use an estimate if timestamps are unavailable
+         */
+        get samplingFrequency() {
+          return 1 / this._deltaTime;
+        }
+        /*set samplingFrequency(value)
+        {
+            this._samplingFrequencyEstimate = Math.max(MIN_FREQUENCY, +value);
+            this._deltaTime = 1.0 / this._samplingFrequencyEstimate;
+        }*/
+        /**
+         * Sampling frequency limit (Hz). Use it if timestamps are noisy
+         */
+        get samplingFrequencyLimit() {
+          if (this._maxDeltaTime === void 0)
+            return void 0;
+          return 1 / this._maxDeltaTime;
+        }
+        set samplingFrequencyLimit(value) {
+          if (value === void 0)
+            this._maxDeltaTime = void 0;
+          else
+            this._maxDeltaTime = Math.max(1 / Math.max(MIN_FREQUENCY, +value), MIN_DELTATIME);
+        }
+        /**
+         * Find a suitable alpha for the current sampling frequency
+         * @param cutoffFrequency in Hz
+         * @returns alpha for the exponential filter
+         */
+        _findAlpha(cutoffFrequency) {
+          const x = TWO_PI * cutoffFrequency * this._deltaTime;
+          return x / (x + 1);
+        }
+      };
+      OneEuroFilterForVector3s = class extends OneEuroFilter {
+        constructor(samplingFrequency, beta, minCutoff, dCutoff) {
+          super(new LowPassFilterForVector3s(), new LowPassFilterForVector3s(), samplingFrequency, beta, minCutoff, dCutoff);
+        }
+      };
+      OneEuroFilterForQuaternions = class extends OneEuroFilter {
+        constructor(samplingFrequency, beta, minCutoff, dCutoff) {
+          super(new LowPassFilterForQuaternions(), new LowPassFilterForDerivativesOfQuaternions(), samplingFrequency, beta, minCutoff, dCutoff);
+        }
+      };
+    }
+  });
+
+  // src/lib/geometry/pose-filter.ts
+  var import_speedy_vision16, SAMPLING_RATE, POSITION_MINCUTOFF, POSITION_BETA, ORIENTATION_MINCUTOFF, ORIENTATION_BETA, PoseFilter;
+  var init_pose_filter = __esm({
+    "src/lib/geometry/pose-filter.ts"() {
+      "use strict";
+      import_speedy_vision16 = __toESM(require_speedy_vision(), 1);
+      init_quaternion();
+      init_vector3();
+      init_one_euro_filter();
+      init_errors();
+      SAMPLING_RATE = 60;
+      POSITION_MINCUTOFF = 1;
+      POSITION_BETA = 1.2;
+      ORIENTATION_MINCUTOFF = 0.05;
+      ORIENTATION_BETA = 180 / Math.PI * 0.0125;
+      PoseFilter = class {
+        /**
+         * Constructor
+         */
+        constructor() {
+          this._position = new Vector3();
+          this._orientation = new Quaternion();
+          this._positionFilter = new OneEuroFilterForVector3s(SAMPLING_RATE);
+          this._positionFilter.beta = POSITION_BETA;
+          this._positionFilter.minCutoff = POSITION_MINCUTOFF;
+          this._orientationFilter = new OneEuroFilterForQuaternions(SAMPLING_RATE);
+          this._orientationFilter.beta = ORIENTATION_BETA;
+          this._orientationFilter.minCutoff = ORIENTATION_MINCUTOFF;
+        }
+        /**
+         * Reset the filter
+         */
+        reset() {
+          this._positionFilter.reset();
+          this._orientationFilter.reset();
         }
         /**
          * Feed the filter with a sample
          * @param sample 3x4 [ R | t ] matrix
+         * @param timestamp in seconds
          * @returns true on success
          */
-        feed(sample) {
+        feed(sample, timestamp = performance.now() * 1e-3) {
           const data = sample.read();
           if (sample.rows != 3 || sample.columns != 4)
             throw new IllegalArgumentError();
           if (Number.isNaN(data[0] * data[9]))
             return false;
-          const q2 = this._rotationSample[ROTATION_SAMPLES - 1];
-          for (let i = ROTATION_SAMPLES - 1; i > 0; i--)
-            this._rotationSample[i] = this._rotationSample[i - 1];
-          this._rotationSample[0] = q2._fromRotationMatrix(sample.block(0, 2, 0, 2));
-          const t2 = this._translationSample[TRANSLATION_SAMPLES - 1];
-          for (let i = TRANSLATION_SAMPLES - 1; i > 0; i--)
-            this._translationSample[i] = this._translationSample[i - 1];
-          this._translationSample[0] = t2._set(data[9], data[10], data[11]);
-          if (this._isEmpty) {
-            this._rotationSample.forEach((q3, i) => i > 0 && q3._copyFrom(this._rotationSample[0]));
-            this._translationSample.forEach((t3, i) => i > 0 && t3._copyFrom(this._translationSample[0]));
-            this._isEmpty = false;
-          }
+          this._position._set(data[9], data[10], data[11]);
+          this._orientation._fromRotationMatrix(sample.block(0, 2, 0, 2));
+          this._positionFilter.filter(this._position, timestamp);
+          this._orientationFilter.filter(this._orientation, timestamp);
           return true;
         }
         /**
-         * Run the filter
+         * Get a filtered pose
          * @returns a 3x4 [ R | t ] matrix
          */
         output() {
-          const div = Settings.powerPreference == "low-power" ? 1.5 : 1;
-          const T = Math.ceil(TRANSLATION_SAMPLES / div);
-          const R2 = Math.ceil(ROTATION_SAMPLES / div);
-          const t2 = this._smoothTranslation._copyFrom(NO_TRANSLATION);
-          const q2 = this._smoothRotation._copyFrom(ZERO_QUATERNION);
-          for (let i = 0, d = 2 / (T * T + T); i < T; i++) {
-            const ti = this._translationSample[i];
-            const w = (T - i) * d;
-            t2._set(
-              t2.x + ti.x * w,
-              t2.y + ti.y * w,
-              t2.z + ti.z * w
-            );
-          }
-          for (let i = 0; i < R2; i++) {
-            const qi = this._rotationSample[i];
-            const w = 1 / R2;
-            if (qi.w < 0) {
-              qi._set(
-                -qi.x,
-                -qi.y,
-                -qi.z,
-                -qi.w
-              );
-            }
-            q2._set(
-              q2.x + qi.x * w,
-              q2.y + qi.y * w,
-              q2.z + qi.z * w,
-              q2.w + qi.w * w
-            );
-          }
+          const p2 = this._position._copyFrom(this._positionFilter.value);
+          const q2 = this._orientation._copyFrom(this._orientationFilter.value);
           const entries = q2._toRotationMatrix().read();
-          entries.push(t2.x, t2.y, t2.z);
-          return import_speedy_vision15.default.Matrix(3, 4, entries);
+          entries.push(p2.x, p2.y, p2.z);
+          return import_speedy_vision16.default.Matrix(3, 4, entries);
         }
       };
     }
   });
 
   // src/lib/geometry/camera-model.ts
-  var import_speedy_vision16, HFOV_GUESS, DEFAULT_SCALE, DEG2RAD, EPSILON4, FX, FY, U0, V0, POSE_REFINEMENT_ITERATIONS, TRANSLATION_REFINEMENT_ITERATIONS, TRANSLATION_REFINEMENT_TOLERANCE, TRANSLATION_REFINEMENT_GRIDSIZE, CameraModel;
+  var import_speedy_vision17, HFOV_GUESS, DEFAULT_SCALE, DEG2RAD, EPSILON4, FX, FY, U0, V0, POSE_REFINEMENT_ITERATIONS, TRANSLATION_REFINEMENT_ITERATIONS, TRANSLATION_REFINEMENT_TOLERANCE, TRANSLATION_REFINEMENT_GRIDSIZE, CameraModel;
   var init_camera_model = __esm({
     "src/lib/geometry/camera-model.ts"() {
       "use strict";
-      import_speedy_vision16 = __toESM(require_speedy_vision(), 1);
+      import_speedy_vision17 = __toESM(require_speedy_vision(), 1);
       init_utils();
       init_pose_filter();
       init_errors();
-      HFOV_GUESS = 60;
+      HFOV_GUESS = 70;
       DEFAULT_SCALE = 2;
       DEG2RAD = 0.017453292519943295;
       EPSILON4 = 1e-6;
@@ -17239,12 +17744,12 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
          * Constructor
          */
         constructor() {
-          this._imageSize = import_speedy_vision16.default.Size(0, 0);
-          this._matrix = import_speedy_vision16.default.Matrix.Eye(3, 4);
+          this._imageSize = import_speedy_vision17.default.Size(0, 0);
+          this._matrix = import_speedy_vision17.default.Matrix.Eye(3, 4);
           this._intrinsics = [1, 0, 0, 0, 1, 0, 0, 0, 1];
           this._extrinsics = [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0];
           this._filter = new PoseFilter();
-          this._flipZ = import_speedy_vision16.default.Matrix(4, 4, [
+          this._flipZ = import_speedy_vision17.default.Matrix(4, 4, [
             1,
             0,
             0,
@@ -17299,15 +17804,15 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
           const h11 = h[0], h12 = h[3], h13 = h[6], h21 = h[1], h22 = h[4], h23 = h[7], h31 = h[2], h32 = h[5], h33 = h[8];
           const det = h13 * (h21 * h32 - h22 * h31) - h23 * (h11 * h32 - h12 * h31) + h33 * (h11 * h22 - h12 * h21);
           if (Math.abs(det) < EPSILON4 || Number.isNaN(det))
-            return import_speedy_vision16.default.Promise.reject(new NumericalError(`Can't update the camera model using an invalid homography matrix`));
+            return import_speedy_vision17.default.Promise.reject(new NumericalError(`Can't update the camera model using an invalid homography matrix`));
           const pose2 = this._estimatePose(homography);
           if (this._filter.feed(pose2))
             this._extrinsics = this._filter.output().read();
           const Z = this._flipZ;
-          const K = import_speedy_vision16.default.Matrix(3, 3, this._intrinsics);
-          const E = import_speedy_vision16.default.Matrix(3, 4, this._extrinsics);
+          const K = import_speedy_vision17.default.Matrix(3, 3, this._intrinsics);
+          const E = import_speedy_vision17.default.Matrix(3, 4, this._extrinsics);
           this._matrix.setToSync(K.times(E).times(Z));
-          return import_speedy_vision16.default.Promise.resolve(this._matrix);
+          return import_speedy_vision17.default.Promise.resolve(this._matrix);
         }
         /**
          * Reset the camera model
@@ -17361,7 +17866,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
          * @returns a 3x3 camera intrinsics matrix
          */
         intrinsicsMatrix() {
-          return import_speedy_vision16.default.Matrix(3, 3, this._intrinsics);
+          return import_speedy_vision17.default.Matrix(3, 3, this._intrinsics);
         }
         /**
          * Compute the view matrix. This 4x4 matrix moves 3D points from
@@ -17371,7 +17876,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
          */
         computeViewMatrix() {
           const E = this._extrinsics;
-          return import_speedy_vision16.default.Matrix(4, 4, [
+          return import_speedy_vision17.default.Matrix(4, 4, [
             E[0],
             E[1],
             -E[2],
@@ -17407,7 +17912,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
           const right = near * (halfWidth / fx);
           const top = near * (halfHeight / fy);
           const bottom = -top, left = -right;
-          return import_speedy_vision16.default.Matrix(4, 4, [
+          return import_speedy_vision17.default.Matrix(4, 4, [
             2 * near / (right - left),
             0,
             0,
@@ -17456,7 +17961,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
         _convertToImageSpace(homographyNDC) {
           const w = this._imageSize.width / 2;
           const h = this._imageSize.height / 2;
-          const fromNDC = import_speedy_vision16.default.Matrix(3, 3, [
+          const fromNDC = import_speedy_vision17.default.Matrix(3, 3, [
             w,
             0,
             0,
@@ -17467,7 +17972,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
             0,
             1
           ]);
-          return import_speedy_vision16.default.Matrix(fromNDC.times(homographyNDC));
+          return import_speedy_vision17.default.Matrix(fromNDC.times(homographyNDC));
         }
         /**
          * Compute a normalized homography H^ = K^(-1) * H for an
@@ -17486,7 +17991,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
           const h11 = h[0] / fx - u0fx * h[2], h12 = h[3] / fx - u0fx * h[5], h13 = h[6] / fx - u0fx * h[8];
           const h21 = h[1] / fy - v0fy * h[2], h22 = h[4] / fy - v0fy * h[5], h23 = h[7] / fy - v0fy * h[8];
           const h31 = h[2], h32 = h[5], h33 = h[8];
-          return import_speedy_vision16.default.Matrix(3, 3, [
+          return import_speedy_vision17.default.Matrix(3, 3, [
             h11,
             h21,
             h31,
@@ -17516,7 +18021,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
           const sign = h33 >= 0 ? 1 : -1;
           let scale2 = sign / hnorm;
           if (Number.isNaN(scale2))
-            return import_speedy_vision16.default.Matrix(3, 3, new Array(9).fill(Number.NaN));
+            return import_speedy_vision17.default.Matrix(3, 3, new Array(9).fill(Number.NaN));
           let r = new Array(6);
           r[0] = scale2 * h11;
           r[1] = scale2 * h21;
@@ -17532,7 +18037,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
           t2[0] = scale2 * h13;
           t2[1] = scale2 * h23;
           t2[2] = scale2 * h33;
-          return import_speedy_vision16.default.Matrix(3, 3, r.concat(t2));
+          return import_speedy_vision17.default.Matrix(3, 3, r.concat(t2));
         }
         /**
          * Make two non-zero and non-parallel input vectors, r1 and r2, orthonormal
@@ -17693,19 +18198,40 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
          */
         _estimatePose(homography) {
           const normalizedHomography = this._normalizeHomography(homography);
-          const partialPose = import_speedy_vision16.default.Matrix.Eye(3);
-          const residual = import_speedy_vision16.default.Matrix(normalizedHomography);
+          const partialPose = import_speedy_vision17.default.Matrix.Eye(3);
+          const residual = import_speedy_vision17.default.Matrix(normalizedHomography);
           for (let k = 0; k < POSE_REFINEMENT_ITERATIONS; k++) {
             const rt2 = this._estimatePartialPose(residual);
             partialPose.setToSync(rt2.times(partialPose));
             residual.setToSync(residual.times(rt2.inverse()));
+            if (this._isIdentityMatrix(rt2)) {
+              break;
+            }
           }
           const mat2 = partialPose.read();
           const r0 = mat2.slice(0, 6);
           const t0 = mat2.slice(6, 9);
           const t2 = this._refineTranslation(normalizedHomography, r0, t0);
           const r = this._computeFullRotation(r0);
-          return import_speedy_vision16.default.Matrix(3, 4, r.concat(t2));
+          return import_speedy_vision17.default.Matrix(3, 4, r.concat(t2));
+        }
+        /**
+         * Check if the input is the identity matrix
+         * @param matrix
+         * @returns whether or not matrix == I
+         */
+        _isIdentityMatrix(matrix, tolerance = EPSILON4) {
+          const r = matrix.rows;
+          if (r != matrix.columns)
+            return false;
+          const m = matrix.read(), r1 = r + 1;
+          for (let i = r * r - 1; i >= 0; i--) {
+            const observed = m[i];
+            const expected = +(i % r1 == 0);
+            if (Math.abs(observed - expected) > tolerance)
+              return false;
+          }
+          return true;
         }
       };
     }
@@ -17719,10 +18245,22 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
       Pose = class {
         /**
          * Constructor
-         * @param transform usually a rigid transform in a 3D space (e.g., world space, viewer space or other)
+         * @param transform a rigid transform in a 3D space (e.g., world space, viewer space or other)
          */
         constructor(transform) {
           this._transform = transform;
+        }
+        /**
+         * The position represented by the pose
+         */
+        get position() {
+          return this._transform.position;
+        }
+        /**
+         * The orientation represented by the pose
+         */
+        get orientation() {
+          return this._transform.orientation;
         }
         /**
          * A transform describing the position and the orientation
@@ -17736,11 +18274,11 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
   });
 
   // src/lib/geometry/transform.ts
-  var import_speedy_vision17, EPSILON5, Transform;
+  var import_speedy_vision18, EPSILON5, Transform;
   var init_transform = __esm({
     "src/lib/geometry/transform.ts"() {
       "use strict";
-      import_speedy_vision17 = __toESM(require_speedy_vision(), 1);
+      import_speedy_vision18 = __toESM(require_speedy_vision(), 1);
       init_errors();
       init_vector3();
       init_quaternion();
@@ -17889,7 +18427,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
           const r33 = rs33 * zz;
           this._position._set(tx, ty, tz);
           this._scale._set(sx, sy, sz);
-          this._orientation._fromRotationMatrix(import_speedy_vision17.default.Matrix(3, 3, [
+          this._orientation._fromRotationMatrix(import_speedy_vision18.default.Matrix(3, 3, [
             r11,
             r21,
             r31,
@@ -17918,18 +18456,18 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
          * @returns the inverse matrix
          */
         _inverseMatrix() {
-          return import_speedy_vision17.default.Matrix(this._matrix.inverse());
+          return import_speedy_vision18.default.Matrix(this._matrix.inverse());
         }
       };
     }
   });
 
   // src/lib/geometry/viewer-pose.ts
-  var import_speedy_vision18, ViewerPose;
+  var import_speedy_vision19, ViewerPose;
   var init_viewer_pose = __esm({
     "src/lib/geometry/viewer-pose.ts"() {
       "use strict";
-      import_speedy_vision18 = __toESM(require_speedy_vision(), 1);
+      import_speedy_vision19 = __toESM(require_speedy_vision(), 1);
       init_pose();
       init_transform();
       ViewerPose = class extends Pose {
@@ -17939,7 +18477,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
          */
         constructor(camera) {
           const viewMatrix = camera.computeViewMatrix();
-          const modelMatrix = import_speedy_vision18.default.Matrix(viewMatrix.inverse());
+          const modelMatrix = import_speedy_vision19.default.Matrix(viewMatrix.inverse());
           const transform = new Transform(modelMatrix);
           super(transform);
           this._viewMatrix = viewMatrix;
@@ -17957,11 +18495,11 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
   });
 
   // src/lib/geometry/view.ts
-  var import_speedy_vision19, DEFAULT_NEAR, DEFAULT_FAR, PerspectiveView;
+  var import_speedy_vision20, DEFAULT_NEAR, DEFAULT_FAR, PerspectiveView;
   var init_view = __esm({
     "src/lib/geometry/view.ts"() {
       "use strict";
-      import_speedy_vision19 = __toESM(require_speedy_vision(), 1);
+      import_speedy_vision20 = __toESM(require_speedy_vision(), 1);
       init_errors();
       DEFAULT_NEAR = 0.1;
       DEFAULT_FAR = 1e4 * DEFAULT_NEAR;
@@ -17995,7 +18533,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
          */
         get _projectionMatrixInverse() {
           if (this._inverseProjection === null)
-            this._inverseProjection = import_speedy_vision19.default.Matrix(this._projectionMatrix.inverse());
+            this._inverseProjection = import_speedy_vision20.default.Matrix(this._projectionMatrix.inverse());
           return this._inverseProjection;
         }
         /**
@@ -18064,11 +18602,11 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
   });
 
   // src/lib/geometry/viewer.ts
-  var import_speedy_vision20, Viewer;
+  var import_speedy_vision21, Viewer;
   var init_viewer = __esm({
     "src/lib/geometry/viewer.ts"() {
       "use strict";
-      import_speedy_vision20 = __toESM(require_speedy_vision(), 1);
+      import_speedy_vision21 = __toESM(require_speedy_vision(), 1);
       init_pose();
       init_viewer_pose();
       init_view();
@@ -18113,7 +18651,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
         convertToViewerSpace(pose2) {
           const modelMatrix = pose2.transform.matrix;
           const viewMatrix = this._pose.viewMatrix;
-          const modelViewMatrix = import_speedy_vision20.default.Matrix(viewMatrix.times(modelMatrix));
+          const modelViewMatrix = import_speedy_vision21.default.Matrix(viewMatrix.times(modelMatrix));
           const transform = new Transform(modelViewMatrix);
           return new Pose(transform);
         }
@@ -18125,7 +18663,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
         raycast(position) {
           const projectionMatrixInverse = this.view._projectionMatrixInverse;
           const viewMatrixInverse = this._pose.transform.matrix;
-          const pointInClipSpace = import_speedy_vision20.default.Matrix(4, 1, [
+          const pointInClipSpace = import_speedy_vision21.default.Matrix(4, 1, [
             // Normalized Device Coordinates (NDC)
             position.x,
             position.y,
@@ -18136,7 +18674,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
           ]);
           const pointInViewSpace = projectionMatrixInverse.times(pointInClipSpace);
           const pointInWorldSpace = viewMatrixInverse.times(pointInViewSpace);
-          const p2 = import_speedy_vision20.default.Matrix(pointInWorldSpace).read();
+          const p2 = import_speedy_vision21.default.Matrix(pointInWorldSpace).read();
           const origin = this._pose.transform.position;
           const direction = new Vector3(p2[0] / p2[3], p2[1] / p2[3], p2[2] / p2[3])._subtract(origin)._normalize();
           return new Ray(origin, direction);
@@ -18155,11 +18693,11 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
   });
 
   // src/lib/trackers/image-tracker/states/tracking.ts
-  var import_speedy_vision21, USE_TURBO, NO_MOTION, ImageTrackerTrackingState;
+  var import_speedy_vision22, USE_TURBO, NO_MOTION, XY_TO_XZ, ImageTrackerTrackingState;
   var init_tracking = __esm({
     "src/lib/trackers/image-tracker/states/tracking.ts"() {
       "use strict";
-      import_speedy_vision21 = __toESM(require_speedy_vision(), 1);
+      import_speedy_vision22 = __toESM(require_speedy_vision(), 1);
       init_image_tracker();
       init_image_tracker_utils();
       init_image_tracker_event();
@@ -18173,7 +18711,8 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
       init_settings();
       init_settings2();
       USE_TURBO = true;
-      NO_MOTION = import_speedy_vision21.default.Matrix.Eye(3);
+      NO_MOTION = import_speedy_vision22.default.Matrix.Eye(3);
+      XY_TO_XZ = import_speedy_vision22.default.Matrix(4, 4, [1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1]);
       ImageTrackerTrackingState = class extends ImageTrackerState {
         /**
          * Constructor
@@ -18182,11 +18721,11 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
         constructor(imageTracker) {
           super("tracking", imageTracker);
           this._referenceImage = null;
-          this._warpHomography = import_speedy_vision21.default.Matrix.Eye(3);
-          this._poseHomography = import_speedy_vision21.default.Matrix.Eye(3);
-          this._prevHomography = import_speedy_vision21.default.Matrix.Eye(3);
+          this._warpHomography = import_speedy_vision22.default.Matrix.Eye(3);
+          this._poseHomography = import_speedy_vision22.default.Matrix.Eye(3);
+          this._prevHomography = import_speedy_vision22.default.Matrix.Eye(3);
           this._templateKeypoints = [];
-          this._initialScreenSize = import_speedy_vision21.default.Size(1, 1);
+          this._initialScreenSize = import_speedy_vision22.default.Size(1, 1);
           this._lastOutput = {};
           this._lastPipelineOutput = { keypoints: [] };
           this._skipCounter = 0;
@@ -18213,7 +18752,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
           this._poseHomography.setToSync(homography);
           this._prevHomography.setToSync(homography);
           this._templateKeypoints = templateKeypoints;
-          this._initialScreenSize = import_speedy_vision21.default.Size(initialScreenSize.width, initialScreenSize.height);
+          this._initialScreenSize = import_speedy_vision22.default.Size(initialScreenSize.width, initialScreenSize.height);
           this._lastOutput = {};
           this._lastPipelineOutput = { keypoints: [] };
           this._skipCounter = 0;
@@ -18247,7 +18786,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
           const keypointScaler = this._pipeline.node("keypointScaler");
           const screenSize = this.screenSize;
           borderClipper.imageSize = screenSize;
-          borderClipper.borderSize = import_speedy_vision21.default.Vector2(
+          borderClipper.borderSize = import_speedy_vision22.default.Vector2(
             screenSize.width * TRACK_CLIPPING_BORDER,
             screenSize.height * TRACK_CLIPPING_BORDER
           );
@@ -18273,7 +18812,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
             const previousKeypoints = this._lastPipelineOutput.keypoints;
             const currentKeypoints = previousKeypoints;
             this._lastPipelineOutput.keypoints = currentKeypoints;
-            return import_speedy_vision21.default.Promise.resolve(this._lastPipelineOutput);
+            return import_speedy_vision22.default.Promise.resolve(this._lastPipelineOutput);
           }
           return super._gpuUpdate().then((result) => {
             this._lastPipelineOutput = result;
@@ -18290,7 +18829,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
           const image = result.image;
           const referenceImage = this._referenceImage;
           const screenSize = this.screenSize;
-          return import_speedy_vision21.default.Promise.resolve().then(() => {
+          return import_speedy_vision22.default.Promise.resolve().then(() => {
             if (!screenSize.equals(this._initialScreenSize))
               throw new TrackingError("Detected a change in screen size");
             const allPairs = this._findMatchingPairs(this._templateKeypoints, keypoints);
@@ -18307,7 +18846,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
             );
             return ImageTrackerUtils.interpolateHomographies(
               NO_MOTION,
-              import_speedy_vision21.default.Matrix(warpMotion),
+              import_speedy_vision22.default.Matrix(warpMotion),
               TRACK_FILTER_ALPHA * multiplier,
               TRACK_FILTER_BETA
             );
@@ -18326,10 +18865,12 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
             if (Number.isNaN(this._poseHomography.at(0, 0)))
               throw new NumericalError("Bad homography");
             const scale2 = ImageTrackerUtils.bestFitScaleNDC(1 / referenceImage.aspectRatio);
-            const homography = import_speedy_vision21.default.Matrix(this._poseHomography.times(scale2));
+            const homography = import_speedy_vision22.default.Matrix(this._poseHomography.times(scale2));
             return this._camera.update(homography);
           }).then(() => {
             const modelMatrix = this._camera.computeViewMatrix();
+            if (this._imageTracker.imagePlane == "xz")
+              modelMatrix.setToSync(modelMatrix.times(XY_TO_XZ));
             const transform = new Transform(modelMatrix);
             const pose2 = new Pose(transform);
             const viewer = new Viewer(this._fixedCamera);
@@ -18348,8 +18889,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
               keypoints,
               //keypointsNIS: image !== undefined ? keypoints : undefined, // debug only
               image,
-              polylineNDC: ImageTrackerUtils.findPolylineNDC(this._poseHomography),
-              camera: this._camera
+              polylineNDC: ImageTrackerUtils.findPolylineNDC(this._poseHomography)
             };
             this._lastOutput = trackerOutput;
             this._lostCounter = 0;
@@ -18519,43 +19059,43 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
          * @returns pipeline
          */
         _createPipeline() {
-          const pipeline = import_speedy_vision21.default.Pipeline();
-          const source = import_speedy_vision21.default.Image.Source("source");
-          const screen2 = import_speedy_vision21.default.Transform.Resize("screen");
-          const greyscale = import_speedy_vision21.default.Filter.Greyscale();
-          const imageRectifier = import_speedy_vision21.default.Transform.PerspectiveWarp("imageRectifier");
-          const nightvision = import_speedy_vision21.default.Filter.Nightvision();
-          const nightvisionMux = import_speedy_vision21.default.Image.Multiplexer();
-          const blur = import_speedy_vision21.default.Filter.GaussianBlur();
-          const detector = import_speedy_vision21.default.Keypoint.Detector.Harris();
-          const descriptor = import_speedy_vision21.default.Keypoint.Descriptor.ORB();
-          const matcher = import_speedy_vision21.default.Keypoint.Matcher.BFKNN();
-          const subpixel = import_speedy_vision21.default.Keypoint.SubpixelRefiner();
-          const denoiser = import_speedy_vision21.default.Filter.GaussianBlur();
-          const borderClipper = import_speedy_vision21.default.Keypoint.BorderClipper("borderClipper");
-          const clipper = import_speedy_vision21.default.Keypoint.Clipper();
-          const keypointScaler = import_speedy_vision21.default.Keypoint.Transformer("keypointScaler");
-          const keypointPortalSource = import_speedy_vision21.default.Keypoint.Portal.Source("keypointPortalSource");
-          const keypointSink = import_speedy_vision21.default.Keypoint.SinkOfMatchedKeypoints("keypoints");
+          const pipeline = import_speedy_vision22.default.Pipeline();
+          const source = import_speedy_vision22.default.Image.Source("source");
+          const screen2 = import_speedy_vision22.default.Transform.Resize("screen");
+          const greyscale = import_speedy_vision22.default.Filter.Greyscale();
+          const imageRectifier = import_speedy_vision22.default.Transform.PerspectiveWarp("imageRectifier");
+          const nightvision = import_speedy_vision22.default.Filter.Nightvision();
+          const nightvisionMux = import_speedy_vision22.default.Image.Multiplexer();
+          const blur = import_speedy_vision22.default.Filter.GaussianBlur();
+          const detector = import_speedy_vision22.default.Keypoint.Detector.Harris();
+          const descriptor = import_speedy_vision22.default.Keypoint.Descriptor.ORB();
+          const matcher = import_speedy_vision22.default.Keypoint.Matcher.BFKNN();
+          const subpixel = import_speedy_vision22.default.Keypoint.SubpixelRefiner();
+          const denoiser = import_speedy_vision22.default.Filter.GaussianBlur();
+          const borderClipper = import_speedy_vision22.default.Keypoint.BorderClipper("borderClipper");
+          const clipper = import_speedy_vision22.default.Keypoint.Clipper();
+          const keypointScaler = import_speedy_vision22.default.Keypoint.Transformer("keypointScaler");
+          const keypointPortalSource = import_speedy_vision22.default.Keypoint.Portal.Source("keypointPortalSource");
+          const keypointSink = import_speedy_vision22.default.Keypoint.SinkOfMatchedKeypoints("keypoints");
           source.media = null;
-          screen2.size = import_speedy_vision21.default.Size(0, 0);
-          imageRectifier.transform = import_speedy_vision21.default.Matrix.Eye(3);
+          screen2.size = import_speedy_vision22.default.Size(0, 0);
+          imageRectifier.transform = import_speedy_vision22.default.Matrix.Eye(3);
           nightvision.gain = NIGHTVISION_GAIN;
           nightvision.offset = NIGHTVISION_OFFSET;
           nightvision.decay = NIGHTVISION_DECAY;
           nightvision.quality = NIGHTVISION_QUALITY;
           nightvisionMux.port = TRACK_WITH_NIGHTVISION ? 1 : 0;
-          blur.kernelSize = import_speedy_vision21.default.Size(ORB_GAUSSIAN_KSIZE, ORB_GAUSSIAN_KSIZE);
-          blur.sigma = import_speedy_vision21.default.Vector2(ORB_GAUSSIAN_SIGMA, ORB_GAUSSIAN_SIGMA);
-          denoiser.kernelSize = import_speedy_vision21.default.Size(SUBPIXEL_GAUSSIAN_KSIZE, SUBPIXEL_GAUSSIAN_KSIZE);
-          denoiser.sigma = import_speedy_vision21.default.Vector2(SUBPIXEL_GAUSSIAN_SIGMA, SUBPIXEL_GAUSSIAN_SIGMA);
+          blur.kernelSize = import_speedy_vision22.default.Size(ORB_GAUSSIAN_KSIZE, ORB_GAUSSIAN_KSIZE);
+          blur.sigma = import_speedy_vision22.default.Vector2(ORB_GAUSSIAN_SIGMA, ORB_GAUSSIAN_SIGMA);
+          denoiser.kernelSize = import_speedy_vision22.default.Size(SUBPIXEL_GAUSSIAN_KSIZE, SUBPIXEL_GAUSSIAN_KSIZE);
+          denoiser.sigma = import_speedy_vision22.default.Vector2(SUBPIXEL_GAUSSIAN_SIGMA, SUBPIXEL_GAUSSIAN_SIGMA);
           detector.quality = TRACK_HARRIS_QUALITY;
           detector.capacity = TRACK_DETECTOR_CAPACITY;
           subpixel.method = SUBPIXEL_METHOD;
           clipper.size = TRACK_MAX_KEYPOINTS;
           borderClipper.imageSize = screen2.size;
-          borderClipper.borderSize = import_speedy_vision21.default.Vector2(0, 0);
-          keypointScaler.transform = import_speedy_vision21.default.Matrix.Eye(3);
+          borderClipper.borderSize = import_speedy_vision22.default.Vector2(0, 0);
+          keypointScaler.transform = import_speedy_vision22.default.Matrix.Eye(3);
           matcher.k = 2;
           keypointPortalSource.source = null;
           keypointSink.turbo = USE_TURBO;
@@ -18606,11 +19146,11 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
   });
 
   // src/lib/trackers/image-tracker/image-tracker.ts
-  var import_speedy_vision22, ImageTrackerResult, DEFAULT_OPTIONS2, TRACKER_TYPE, ImageTracker2;
+  var import_speedy_vision23, ImageTrackerResult, DEFAULT_OPTIONS2, TRACKER_TYPE, ImageTracker2;
   var init_image_tracker = __esm({
     "src/lib/trackers/image-tracker/image-tracker.ts"() {
       "use strict";
-      import_speedy_vision22 = __toESM(require_speedy_vision(), 1);
+      import_speedy_vision23 = __toESM(require_speedy_vision(), 1);
       init_tracker();
       init_errors();
       init_reference_image_database();
@@ -18637,7 +19177,8 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
         }
       };
       DEFAULT_OPTIONS2 = {
-        resolution: "sm"
+        resolution: "sm",
+        imagePlane: "xy"
       };
       TRACKER_TYPE = "image-tracker";
       ImageTracker2 = class extends AREventTarget {
@@ -18662,6 +19203,9 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
           this._database = new ReferenceImageDatabase();
           options = Object.assign({}, DEFAULT_OPTIONS2, options);
           this._resolution = options.resolution;
+          this._imagePlane = options.imagePlane;
+          if (this._imagePlane != "xy" && this._imagePlane != "xz")
+            throw new IllegalArgumentError("Invalid imagePlane: " + this._imagePlane);
         }
         /**
          * The type of the tracker
@@ -18700,6 +19244,15 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
          * @readonly
          */
         set resolution(resolution) {
+        }
+        /**
+         * The name of the 3D plane associated to any tracked image in world space.
+         * By default, tracked images are associated to the XY plane. Depending on
+         * your workflow, you may find it helpful to associate them with the XZ
+         * plane instead. You may set a different plane at instantiation time.
+         */
+        get imagePlane() {
+          return this._imagePlane;
         }
         /**
          * Size of the AR screen space, in pixels
@@ -18742,7 +19295,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
             throw new IllegalOperationError("The image tracker requires a suitable source of data");
           for (const state of Object.values(this._state))
             state.init();
-          return import_speedy_vision22.default.Promise.resolve();
+          return import_speedy_vision23.default.Promise.resolve();
         }
         /**
          * Release this tracker
@@ -18753,7 +19306,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
           for (const state of Object.values(this._state))
             state.release();
           this._session = null;
-          return import_speedy_vision22.default.Promise.resolve();
+          return import_speedy_vision23.default.Promise.resolve();
         }
         /**
          * Update the tracker
@@ -18762,7 +19315,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
          */
         _update() {
           if (this._session == null)
-            return import_speedy_vision22.default.Promise.reject(new IllegalOperationError(`Uninitialized tracker`));
+            return import_speedy_vision23.default.Promise.reject(new IllegalOperationError(`Uninitialized tracker`));
           const media = this._source._internalMedia;
           const screenSize = this._computeScreenSize();
           const activeState = this._state[this._activeStateName];
@@ -18968,6 +19521,17 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
           return this;
         }
         /**
+         * Copy this vector to v
+         * @param v a vector
+         * @returns this vector
+         * @internal
+         */
+        _copyTo(v2) {
+          v2._x = this._x;
+          v2._y = this._y;
+          return this;
+        }
+        /**
          * Normalize this vector
          * @returns this vector, normalized
          * @internal
@@ -19014,6 +19578,22 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
           return this;
         }
         /**
+         * Linear interpolation
+         * @param v other vector
+         * @param t in [0,1]; 0 maps to this, and 1 maps to v
+         * @returns this vector, modified after interpolation
+         * @internal
+         */
+        _lerp(v2, t2) {
+          const ux = this._x, uy = this._y;
+          const vx = v2._x, vy = v2._y;
+          const b2 = Math.max(0, Math.min(t2, 1));
+          const a = 1 - b2;
+          this._x = a * ux + b2 * vx;
+          this._y = a * uy + b2 * vy;
+          return this;
+        }
+        /**
          * Clone this vector
          * @returns a clone of this vector
          * @internal
@@ -19026,11 +19606,11 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
   });
 
   // src/lib/trackers/pointer-tracker/pointer-tracker.ts
-  var import_speedy_vision23, PointerTrackerResult, EVENTTYPE2PHASE, DEFAULT_OPTIONS3, TRACKER_TYPE2, PointerTracker;
+  var import_speedy_vision24, PointerTrackerResult, EVENTTYPE2PHASE, DEFAULT_OPTIONS3, TRACKER_TYPE2, PointerTracker;
   var init_pointer_tracker = __esm({
     "src/lib/trackers/pointer-tracker/pointer-tracker.ts"() {
       "use strict";
-      import_speedy_vision23 = __toESM(require_speedy_vision(), 1);
+      import_speedy_vision24 = __toESM(require_speedy_vision(), 1);
       init_tracker();
       init_vector2();
       init_utils();
@@ -19118,10 +19698,10 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
             }
           }
           if (this._source === null)
-            return import_speedy_vision23.default.Promise.reject(new IllegalOperationError("A PointerTracker expects a PointerSource"));
+            return import_speedy_vision24.default.Promise.reject(new IllegalOperationError("A PointerTracker expects a PointerSource"));
           this._source._setViewport(this._viewport);
           document.addEventListener("visibilitychange", this._resetInTheNextUpdate);
-          return import_speedy_vision23.default.Promise.resolve();
+          return import_speedy_vision24.default.Promise.resolve();
         }
         /**
          * Release the tracker
@@ -19135,7 +19715,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
           this._newPointers.clear();
           this._idMap.clear();
           document.removeEventListener("visibilitychange", this._resetInTheNextUpdate);
-          return import_speedy_vision23.default.Promise.resolve();
+          return import_speedy_vision24.default.Promise.resolve();
         }
         /**
          * Update the tracker (update cycle)
@@ -19162,9 +19742,9 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
           let event;
           while ((event = this._source._consume()) !== null) {
             if (event.target !== canvas)
-              return import_speedy_vision23.default.Promise.reject(new IllegalOperationError("Invalid PointerEvent target " + event.target));
+              return import_speedy_vision24.default.Promise.reject(new IllegalOperationError("Invalid PointerEvent target " + event.target));
             else if (!EVENTTYPE2PHASE.hasOwnProperty(event.type))
-              return import_speedy_vision23.default.Promise.reject(new IllegalOperationError("Invalid PointerEvent type " + event.type));
+              return import_speedy_vision24.default.Promise.reject(new IllegalOperationError("Invalid PointerEvent type " + event.type));
             const id = this._normalizeId(event.pointerId, event.pointerType);
             const previous = this._activePointers.get(id);
             const current = this._newPointers.get(id);
@@ -19248,7 +19828,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
           if (this._activePointers.size == 0 && this._idMap.size > 0)
             this._idMap.clear();
           this._previousOutput = this._generateOutput();
-          return import_speedy_vision23.default.Promise.resolve();
+          return import_speedy_vision24.default.Promise.resolve();
         }
         /**
          * Output of the previous frame
@@ -19415,11 +19995,11 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
   });
 
   // src/lib/sources/video-source.ts
-  var import_speedy_vision24, ALERT_MESSAGE, displayedAlertMessage, VideoSource;
+  var import_speedy_vision25, ALERT_MESSAGE, displayedAlertMessage, VideoSource;
   var init_video_source = __esm({
     "src/lib/sources/video-source.ts"() {
       "use strict";
-      import_speedy_vision24 = __toESM(require_speedy_vision(), 1);
+      import_speedy_vision25 = __toESM(require_speedy_vision(), 1);
       init_utils();
       init_errors();
       ALERT_MESSAGE = "Tap on the screen to start";
@@ -19475,7 +20055,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
           Utils.log(`Initializing video source...`);
           return this._prepareVideo(this._video).then((video) => {
             Utils.log("The video is prepared");
-            return import_speedy_vision24.default.load(video).then((media) => {
+            return import_speedy_vision25.default.load(video).then((media) => {
               Utils.log(`Source of data is a ${media.width}x${media.height} video`);
               this._media = media;
             });
@@ -19490,7 +20070,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
           if (this._media)
             this._media.release();
           this._media = null;
-          return import_speedy_vision24.default.Promise.resolve();
+          return import_speedy_vision25.default.Promise.resolve();
         }
         /**
          * Handle browser-specific quirks for <video> elements
@@ -19519,7 +20099,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
          */
         _handleAutoPlay(video) {
           if (!video.autoplay)
-            return import_speedy_vision24.default.Promise.resolve(video);
+            return import_speedy_vision25.default.Promise.resolve(video);
           if (!video.muted) {
             Utils.warning("Videos marked with autoplay should be muted", video);
             video.muted = true;
@@ -19528,7 +20108,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
             const promise = video2.play();
             if (promise === void 0)
               return video2;
-            return new import_speedy_vision24.default.Promise((resolve, reject) => {
+            return new import_speedy_vision25.default.Promise((resolve, reject) => {
               promise.then(() => resolve(video2), (error) => {
                 Utils.error(`Can't autoplay video!`, error, video2);
                 if (error.name == "NotAllowedError") {
@@ -19559,8 +20139,8 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
         _waitUntilPlayable(video) {
           const TIMEOUT = 15e3, INTERVAL = 500;
           if (video.readyState >= 3)
-            return import_speedy_vision24.default.Promise.resolve(video);
-          return new import_speedy_vision24.default.Promise((resolve, reject) => {
+            return import_speedy_vision25.default.Promise.resolve(video);
+          return new import_speedy_vision25.default.Promise((resolve, reject) => {
             let ms = 0, t2 = setInterval(() => {
               if (video.readyState >= 3) {
                 clearInterval(t2);
@@ -19577,11 +20157,11 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
   });
 
   // src/lib/sources/canvas-source.ts
-  var import_speedy_vision25, CanvasSource;
+  var import_speedy_vision26, CanvasSource;
   var init_canvas_source = __esm({
     "src/lib/sources/canvas-source.ts"() {
       "use strict";
-      import_speedy_vision25 = __toESM(require_speedy_vision(), 1);
+      import_speedy_vision26 = __toESM(require_speedy_vision(), 1);
       init_utils();
       init_errors();
       CanvasSource = class {
@@ -19632,7 +20212,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
          * @internal
          */
         _init() {
-          return import_speedy_vision25.default.load(this._canvas).then((media) => {
+          return import_speedy_vision26.default.load(this._canvas).then((media) => {
             Utils.log(`Source of data is a ${media.width}x${media.height} canvas`);
             this._media = media;
           });
@@ -19646,18 +20226,18 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
           if (this._media)
             this._media.release();
           this._media = null;
-          return import_speedy_vision25.default.Promise.resolve();
+          return import_speedy_vision26.default.Promise.resolve();
         }
       };
     }
   });
 
   // src/lib/sources/camera-source.ts
-  var import_speedy_vision26, DEFAULT_CAMERA_OPTIONS, CameraSource;
+  var import_speedy_vision27, DEFAULT_CAMERA_OPTIONS, CameraSource;
   var init_camera_source = __esm({
     "src/lib/sources/camera-source.ts"() {
       "use strict";
-      import_speedy_vision26 = __toESM(require_speedy_vision(), 1);
+      import_speedy_vision27 = __toESM(require_speedy_vision(), 1);
       init_utils();
       init_errors();
       init_video_source();
@@ -19715,7 +20295,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
             audio: false,
             video: Object.assign({}, ourConstraints, userConstraints)
           };
-          return new import_speedy_vision26.default.Promise((resolve, reject) => {
+          return new import_speedy_vision27.default.Promise((resolve, reject) => {
             navigator.mediaDevices.getUserMedia(constraints).then((stream) => {
               const video = this.video;
               video.onloadedmetadata = () => {
@@ -19777,11 +20357,11 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
   });
 
   // src/lib/sources/pointer-source.ts
-  var import_speedy_vision27, PointerSource;
+  var import_speedy_vision28, PointerSource;
   var init_pointer_source = __esm({
     "src/lib/sources/pointer-source.ts"() {
       "use strict";
-      import_speedy_vision27 = __toESM(require_speedy_vision(), 1);
+      import_speedy_vision28 = __toESM(require_speedy_vision(), 1);
       init_utils();
       PointerSource = class {
         /**
@@ -19822,7 +20402,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
          */
         _init() {
           Utils.log("Initializing PointerSource...");
-          return import_speedy_vision27.default.Promise.resolve();
+          return import_speedy_vision28.default.Promise.resolve();
         }
         /**
          * Release this source of data
@@ -19831,7 +20411,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
          */
         _release() {
           this._setViewport(null);
-          return import_speedy_vision27.default.Promise.resolve();
+          return import_speedy_vision28.default.Promise.resolve();
         }
         /**
          * Link a viewport to this source of data
@@ -19839,23 +20419,12 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
          * @internal
          */
         _setViewport(viewport) {
-          if (this._viewport !== null) {
-            this._viewport.hud.container.style.removeProperty("pointer-events");
-            this._viewport._subContainer.style.removeProperty("pointer-events");
-            this._viewport.container.style.removeProperty("pointer-events");
-            this._viewport.canvas.style.removeProperty("pointer-events");
+          if (this._viewport !== null)
             this._removeEventListeners(this._viewport.canvas);
-          }
           if ((this._viewport = viewport) !== null) {
             this._addEventListeners(this._viewport.canvas);
-            this._viewport.canvas.style.pointerEvents = "auto";
-            this._viewport.container.style.pointerEvents = "none";
-            this._viewport._subContainer.style.pointerEvents = "none";
-            this._viewport.hud.container.style.pointerEvents = "none";
-            for (const element of this._viewport.hud.container.children) {
-              if (element.style.getPropertyValue("pointer-events") == "")
-                element.style.pointerEvents = "auto";
-            }
+            if (this._viewport.canvas.style.pointerEvents !== "auto")
+              Utils.warning(`Unsuitable pointer-events for viewport.canvas: "${this._viewport.canvas.style.pointerEvents}"`);
           }
         }
         /**
@@ -20231,13 +20800,13 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
   });
 
   // src/lib/ui/watermark.ts
-  var WATERMARK_CONTENT, WATERMARK_COLOR, WATERMARK_HIGHLIGHTED_COLOR, ABOUT_BACKGROUND_COLOR, ABOUT_PRIMARY_COLOR, ABOUT_SECONDARY_COLOR, ABOUT_PRIMARY_HIGHLIGHTED_COLOR, ABOUT_SECONDARY_HIGHLIGHTED_COLOR, ABOUT_TEXT_COLOR, ABOUT_TEXT_SIZE, ABOUT_FONT_FAMILY, ABOUT_WEBSITE, ABOUT_ICON, ABOUT_TITLE, ABOUT_SUBTITLE, ABOUT_COPYRIGHT, ABOUT_LEGAL, ABOUT_SUPPLEMENT, ABOUT_PRIMARY_ACTION, ABOUT_SECONDARY_ACTION, AboutBox, Watermark;
+  var WATERMARK_CONTENT, WATERMARK_COLOR, WATERMARK_HIGHLIGHTED_COLOR, ABOUT_BACKGROUND_COLOR, ABOUT_PRIMARY_COLOR, ABOUT_SECONDARY_COLOR, ABOUT_PRIMARY_HIGHLIGHTED_COLOR, ABOUT_SECONDARY_HIGHLIGHTED_COLOR, ABOUT_TEXT_COLOR, ABOUT_TEXT_SIZE, ABOUT_FONT_FAMILY, ABOUT_LINK_STYLE, ABOUT_WEBSITE, ABOUT_TITLE, ABOUT_SUBTITLE, ABOUT_COPYRIGHT, ABOUT_LEGAL, ABOUT_SUPPLEMENT, ABOUT_ACTION, AboutBox, Watermark;
   var init_watermark = __esm({
     "src/lib/ui/watermark.ts"() {
       "use strict";
       init_metadata();
-      WATERMARK_CONTENT = '<svg width="96" height="48" xmlns="http://www.w3.org/2000/svg"><text x="8" y="31" fill="currentColor" font-family="sans-serif" font-weight="bold" font-size="10px" text-decoration="none">Made with</text><text x="8" y="43" fill="currentColor" font-family="sans-serif" font-weight="bold" font-size="14px" text-decoration="underline">encantar.js</text></svg>';
-      WATERMARK_COLOR = `rgba(255, 255, 255, 0.5)`;
+      WATERMARK_CONTENT = '<svg width="96" height="48" xmlns="http://www.w3.org/2000/svg"><text x="8" y="12" fill="currentColor" font-family="sans-serif" font-weight="bold" font-size="10px" text-decoration="underline">Made with</text><text x="8" y="25" fill="currentColor" font-family="sans-serif" font-weight="bold" font-size="14px" text-decoration="underline">encantar.js</text></svg>';
+      WATERMARK_COLOR = `rgba(255, 255, 255, 0.8)`;
       WATERMARK_HIGHLIGHTED_COLOR = `rgba(255, 215, 0, 0.8)`;
       ABOUT_BACKGROUND_COLOR = "whitesmoke";
       ABOUT_PRIMARY_COLOR = "royalblue";
@@ -20247,15 +20816,14 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
       ABOUT_TEXT_COLOR = "#333";
       ABOUT_TEXT_SIZE = "16px";
       ABOUT_FONT_FAMILY = "sans-serif";
-      ABOUT_WEBSITE = "https://github.com/alemart/encantar-js";
-      ABOUT_ICON = "&#x1F9D9;&#x200D;&#x2642;";
-      ABOUT_TITLE = ABOUT_ICON + "<br>encantar.js";
-      ABOUT_SUBTITLE = "GPU-accelerated Augmented Reality library for the web";
-      ABOUT_COPYRIGHT = "Copyright (C) 2022-2026 Alexandre Martins".replace("(C)", "&copy;");
-      ABOUT_LEGAL = `This work is made with <a href="${ABOUT_WEBSITE}" rel="external" style="color:${ABOUT_PRIMARY_COLOR};text-decoration:underline">encantar.js</a>, a free and open-source library for creating Augmented Reality experiences for the web. You can redistribute it under the terms of the <a href="https://www.gnu.org/licenses" rel="license" style="color:${ABOUT_PRIMARY_COLOR};text-decoration:underline">GNU General Public License version 3</a>. This library is provided "AS IS", WITHOUT ANY WARRANTY.`;
-      ABOUT_SUPPLEMENT = "With encantar.js, a modern web browser is all you need to experience Augmented Reality (AR). Discover how you too can create magical AR content that works everywhere, with no need to download apps!";
-      ABOUT_PRIMARY_ACTION = "Show me";
-      ABOUT_SECONDARY_ACTION = "Not now";
+      ABOUT_LINK_STYLE = `color:${ABOUT_PRIMARY_COLOR};text-decoration:underline`;
+      ABOUT_WEBSITE = "https://alemart.github.io/encantar-js";
+      ABOUT_TITLE = `<a href="${ABOUT_WEBSITE}" rel="external" style="${ABOUT_LINK_STYLE}">encantar.js</a>`;
+      ABOUT_SUBTITLE = "Open Source WebAR library";
+      ABOUT_COPYRIGHT = "Copyright (C) 2022-2026 Alexandre Martins";
+      ABOUT_LEGAL = `This AR work is made with <a href="${ABOUT_WEBSITE}" rel="external" style="${ABOUT_LINK_STYLE}">encantar.js Hobby Edition</a>, a GPU-accelerated Augmented Reality library for the web licensed under the <a href="https://www.gnu.org/licenses" rel="license" style="${ABOUT_LINK_STYLE}">GNU General Public License version 3</a> (GPL). encantar.js is created by <a href="https://github.com/alemart" rel="external" style="${ABOUT_LINK_STYLE}">Alexandre Martins</a> using computer vision.`;
+      ABOUT_SUPPLEMENT = `With a <a href="${ABOUT_WEBSITE}" rel="external" style="${ABOUT_LINK_STYLE}">Professional License</a>, you may remove this notice and use the library in proprietary software, unbound by the terms of the GPL.`;
+      ABOUT_ACTION = "OK";
       AboutBox = class {
         /**
          * Constructor
@@ -20318,12 +20886,12 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
           const copyright = document.createElement("h3");
           const firstParagraph = document.createElement("p");
           const secondParagraph = document.createElement("p");
-          const buttonWrapper = document.createElement("div");
-          const quitButton = document.createElement("button");
-          const infoButton = document.createElement("button");
+          const button = document.createElement("button");
+          const closeButton = document.createElement("button");
+          dialog.style.position = "relative";
           dialog.style.width = "67%";
           dialog.style.minWidth = "300px";
-          dialog.style.maxWidth = "800px";
+          dialog.style.maxWidth = "700px";
           dialog.style.borderRadius = "8px";
           dialog.style.border = "none";
           dialog.style.backgroundColor = ABOUT_BACKGROUND_COLOR;
@@ -20337,72 +20905,73 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
           dialog.style.pointerEvents = "auto";
           dialog.style.letterSpacing = "0.25px";
           dialog.addEventListener("click", (e) => dialog === e.target && dialog.close());
-          wrapper.style.padding = "24px";
+          wrapper.style.padding = "20px";
           dialog.appendChild(wrapper);
-          title.style.fontSize = "2.25em";
+          title.style.fontSize = "2.0em";
           title.style.color = ABOUT_PRIMARY_COLOR;
-          title.style.margin = "4px 0";
+          title.style.margin = "2px 0 0 0";
           title.innerHTML = ABOUT_TITLE;
           wrapper.appendChild(title);
-          subtitle.style.fontSize = "1.35em";
+          subtitle.style.fontSize = "1.15em";
           subtitle.style.color = ABOUT_PRIMARY_COLOR;
-          subtitle.style.margin = "4px 0";
+          subtitle.style.margin = "2px 0 0 0";
           subtitle.innerHTML = ABOUT_SUBTITLE;
           wrapper.appendChild(subtitle);
-          copyright.style.fontSize = "1.1em";
+          copyright.style.fontSize = "1.15em";
           copyright.style.color = ABOUT_PRIMARY_COLOR;
-          copyright.style.margin = "4px 0";
-          copyright.innerHTML = ABOUT_COPYRIGHT;
+          copyright.style.margin = "2px 0 0 0";
+          copyright.innerHTML = ABOUT_COPYRIGHT.replace("(C)", "&copy;");
           wrapper.appendChild(copyright);
-          textWrapper.style.padding = "8px 0";
+          textWrapper.style.fontSize = "1.0em";
+          textWrapper.style.padding = "4px 0";
           textWrapper.style.textAlign = "justify";
           wrapper.appendChild(textWrapper);
           firstParagraph.innerHTML = ABOUT_LEGAL;
           textWrapper.appendChild(firstParagraph);
-          secondParagraph.innerText = ABOUT_SUPPLEMENT;
+          secondParagraph.innerHTML = ABOUT_SUPPLEMENT;
           textWrapper.appendChild(secondParagraph);
-          buttonWrapper.style.display = "flex";
-          buttonWrapper.style.justifyContent = "center";
-          wrapper.appendChild(buttonWrapper);
-          const highlight = (el, bg, fg, border) => (() => {
-            el.style.backgroundColor = bg;
+          const highlight = (el, fg, bg = "", border = "") => (() => {
             el.style.color = fg;
-            el.style.border = "2px solid " + border;
+            if (bg) el.style.backgroundColor = bg;
+            if (border) el.style.border = "2px solid " + border;
           });
-          infoButton.style.cursor = "pointer";
-          infoButton.style.fontSize = ABOUT_TEXT_SIZE;
-          infoButton.style.fontWeight = "bold";
-          infoButton.style.fontFamily = ABOUT_FONT_FAMILY;
-          infoButton.style.color = ABOUT_SECONDARY_COLOR;
-          infoButton.style.backgroundColor = ABOUT_PRIMARY_COLOR;
-          infoButton.style.border = "2px solid " + ABOUT_PRIMARY_COLOR;
-          infoButton.style.padding = "12px 24px";
-          infoButton.style.outline = "none";
-          infoButton.style["-webkit-tap-highlight-color"] = "transparent";
-          infoButton.innerText = ABOUT_PRIMARY_ACTION;
-          infoButton.setAttribute("autofocus", "");
-          infoButton.addEventListener("click", () => (location.href = ABOUT_WEBSITE, dialog.close()));
-          infoButton.addEventListener("pointerdown", highlight(infoButton, ABOUT_PRIMARY_HIGHLIGHTED_COLOR, ABOUT_SECONDARY_HIGHLIGHTED_COLOR, ABOUT_PRIMARY_HIGHLIGHTED_COLOR));
-          infoButton.addEventListener("pointerup", highlight(infoButton, ABOUT_PRIMARY_COLOR, ABOUT_SECONDARY_COLOR, ABOUT_PRIMARY_COLOR));
-          infoButton.addEventListener("pointerleave", highlight(infoButton, ABOUT_PRIMARY_COLOR, ABOUT_SECONDARY_COLOR, ABOUT_PRIMARY_COLOR));
-          buttonWrapper.appendChild(infoButton);
-          quitButton.style.cursor = "pointer";
-          quitButton.style.fontSize = ABOUT_TEXT_SIZE;
-          quitButton.style.fontWeight = "bold";
-          quitButton.style.fontFamily = ABOUT_FONT_FAMILY;
-          quitButton.style.color = ABOUT_PRIMARY_COLOR;
-          quitButton.style.backgroundColor = ABOUT_SECONDARY_COLOR;
-          quitButton.style.border = "2px solid " + ABOUT_PRIMARY_COLOR;
-          quitButton.style.padding = "12px 24px";
-          quitButton.style.marginLeft = "12px";
-          quitButton.style.outline = "none";
-          quitButton.style["-webkit-tap-highlight-color"] = "transparent";
-          quitButton.innerText = ABOUT_SECONDARY_ACTION;
-          quitButton.addEventListener("click", () => dialog.close());
-          quitButton.addEventListener("pointerdown", highlight(quitButton, ABOUT_PRIMARY_HIGHLIGHTED_COLOR, ABOUT_SECONDARY_HIGHLIGHTED_COLOR, ABOUT_PRIMARY_HIGHLIGHTED_COLOR));
-          quitButton.addEventListener("pointerup", highlight(quitButton, ABOUT_SECONDARY_COLOR, ABOUT_PRIMARY_COLOR, ABOUT_PRIMARY_COLOR));
-          quitButton.addEventListener("pointerleave", highlight(quitButton, ABOUT_SECONDARY_COLOR, ABOUT_PRIMARY_COLOR, ABOUT_PRIMARY_COLOR));
-          buttonWrapper.appendChild(quitButton);
+          button.style.cursor = "pointer";
+          button.style.textAlign = "center";
+          button.style.fontSize = "1.0em";
+          button.style.fontWeight = "bold";
+          button.style.fontFamily = ABOUT_FONT_FAMILY;
+          button.style.color = ABOUT_SECONDARY_COLOR;
+          button.style.backgroundColor = ABOUT_PRIMARY_COLOR;
+          button.style.border = "2px solid " + ABOUT_PRIMARY_COLOR;
+          button.style.padding = "12px 24px";
+          button.style.outline = "none";
+          button.style["-webkit-tap-highlight-color"] = "transparent";
+          button.innerText = ABOUT_ACTION;
+          button.setAttribute("autofocus", "");
+          button.addEventListener("click", () => dialog.close());
+          button.addEventListener("pointerdown", highlight(button, ABOUT_SECONDARY_HIGHLIGHTED_COLOR, ABOUT_PRIMARY_HIGHLIGHTED_COLOR, ABOUT_PRIMARY_HIGHLIGHTED_COLOR));
+          button.addEventListener("pointerup", highlight(button, ABOUT_SECONDARY_COLOR, ABOUT_PRIMARY_COLOR, ABOUT_PRIMARY_COLOR));
+          button.addEventListener("pointerleave", highlight(button, ABOUT_SECONDARY_COLOR, ABOUT_PRIMARY_COLOR, ABOUT_PRIMARY_COLOR));
+          wrapper.appendChild(button);
+          closeButton.style.position = "absolute";
+          closeButton.style.top = "0";
+          closeButton.style.right = "0";
+          closeButton.style.cursor = "pointer";
+          closeButton.style.fontSize = "1.6em";
+          closeButton.style.fontWeight = "bold";
+          closeButton.style.fontFamily = ABOUT_FONT_FAMILY;
+          closeButton.style.color = ABOUT_PRIMARY_COLOR;
+          closeButton.style.backgroundColor = "transparent";
+          closeButton.style.border = "0";
+          closeButton.style.padding = "8px 16px 16px 16px";
+          closeButton.style.outline = "none";
+          closeButton.style["-webkit-tap-highlight-color"] = "transparent";
+          closeButton.innerHTML = "&times;";
+          closeButton.addEventListener("click", () => dialog.close());
+          closeButton.addEventListener("pointerdown", highlight(closeButton, ABOUT_PRIMARY_HIGHLIGHTED_COLOR));
+          closeButton.addEventListener("pointerup", highlight(closeButton, ABOUT_PRIMARY_COLOR));
+          closeButton.addEventListener("pointerleave", highlight(closeButton, ABOUT_PRIMARY_COLOR));
+          dialog.appendChild(closeButton);
           return dialog;
         }
       };
@@ -20563,12 +21132,6 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
           __privateGet(this, _statsPanel).init(parent, wantStatsPanel);
           __privateGet(this, _fullscreenButton).init(parent, wantFullscreenButton);
           __privateGet(this, _watermark).init(parent);
-          for (const element of parent.children) {
-            if (element.style.getPropertyValue("pointer-events") == "")
-              element.style.pointerEvents = "auto";
-            if (element.style.getPropertyValue("z-index") == "")
-              element.style.zIndex = "1000000";
-          }
           const container = this._container;
           container.style.position = "absolute";
           container.style.left = container.style.top = "0px";
@@ -20576,6 +21139,17 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
           container.style.padding = container.style.margin = "0px";
           container.style.zIndex = String(zIndex);
           container.style.userSelect = "none";
+          container.style.setProperty("pointer-events", "none", "important");
+          for (const container2 of [this._internalContainer, this._container]) {
+            for (const element of container2.children) {
+              if (element.style.getPropertyValue("pointer-events") == "")
+                element.style.setProperty("pointer-events", "auto", "important");
+              if (container2 === this._internalContainer) {
+                const z = Math.max(1e6, zIndex + 1);
+                element.style.setProperty("z-index", String(z));
+              }
+            }
+          }
           this._visible = true;
         }
         /**
@@ -20623,11 +21197,11 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
   });
 
   // src/lib/core/viewport.ts
-  var import_speedy_vision28, ViewportEvent, DEFAULT_VIEWPORT_SETTINGS, BASE_ZINDEX, BACKGROUND_ZINDEX, FOREGROUND_ZINDEX, HUD_ZINDEX, RESIZE_THROTTLE_DELAY, ORIENTATION_POLLING_DURATION, ORIENTATION_POLLING_CYCLES, ViewportContainers, ViewportCanvases, ViewportFullscreenHelper, ViewportSnapshotter, ViewportResizer, ViewportResizeStrategy, InlineResizeStrategy, ImmersiveResizeStrategy, BestFitResizeStrategy, StretchResizeStrategy, CropResizeStrategy, Viewport;
+  var import_speedy_vision29, ViewportEvent, DEFAULT_VIEWPORT_SETTINGS, BASE_ZINDEX, BACKGROUND_ZINDEX, FOREGROUND_ZINDEX, HUD_ZINDEX, RESIZE_THROTTLE_DELAY, ORIENTATION_POLLING_DURATION, ORIENTATION_POLLING_CYCLES, ViewportContainers, ViewportCanvases, ViewportFullscreenHelper, ViewportSnapshotter, ViewportResizer, ViewportResizeStrategy, InlineResizeStrategy, ImmersiveResizeStrategy, BestFitResizeStrategy, StretchResizeStrategy, CropResizeStrategy, Viewport;
   var init_viewport = __esm({
     "src/lib/core/viewport.ts"() {
       "use strict";
-      import_speedy_vision28 = __toESM(require_speedy_vision(), 1);
+      import_speedy_vision29 = __toESM(require_speedy_vision(), 1);
       init_hud();
       init_vector2();
       init_utils();
@@ -20682,11 +21256,15 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
         init() {
           this._container.style.touchAction = "none";
           this._container.style.backgroundColor = "black";
+          this._container.style.setProperty("pointer-events", "none", "important");
+          this._subContainer.style.setProperty("pointer-events", "none", "important");
         }
         /**
          * Release
          */
         release() {
+          this._subContainer.style.removeProperty("pointer-events");
+          this._container.style.removeProperty("pointer-events");
           this._container.style.removeProperty("background-color");
           this._container.style.removeProperty("touch-action");
         }
@@ -20711,13 +21289,14 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
             FOREGROUND_ZINDEX
           );
           this._foregroundCanvas.style.background = "transparent";
+          this._foregroundCanvas.style.setProperty("pointer-events", "auto", "important");
           this._backgroundCanvas = this._styleCanvas(
             this._createCanvas(initialSize),
             BACKGROUND_ZINDEX
           );
           this._backgroundCanvas.hidden = true;
           this._foregroundCanvas.hidden = true;
-          const engineInfo = "encantar.js Free Edition version " + Utils.engineVersion;
+          const engineInfo = "encantar.js Hobby Edition version " + Utils.engineVersion;
           this._backgroundCanvas.dataset.arEngine = engineInfo;
           this._foregroundCanvas.dataset.arEngine = engineInfo;
           parent.appendChild(this._backgroundCanvas);
@@ -20769,13 +21348,14 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
          * @returns canvas
          */
         _styleCanvas(canvas, zIndex) {
-          canvas.style.position = "absolute";
-          canvas.style.left = "0px";
-          canvas.style.top = "0px";
-          canvas.style.width = "100%";
-          canvas.style.height = "100%";
-          canvas.style.zIndex = String(zIndex);
-          canvas.style.objectFit = "unset";
+          const style = canvas.style;
+          style.position = "absolute";
+          style.left = "0px";
+          style.top = "0px";
+          style.width = "100%";
+          style.height = "100%";
+          style.zIndex = String(zIndex);
+          style.objectFit = "unset";
           return canvas;
         }
       };
@@ -20814,11 +21394,11 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
           const container = this._container;
           if (container.requestFullscreen === void 0) {
             if (container.webkitRequestFullscreen === void 0)
-              return import_speedy_vision28.default.Promise.reject(new NotSupportedError());
+              return import_speedy_vision29.default.Promise.reject(new NotSupportedError());
             else if (!document.webkitFullscreenEnabled)
-              return import_speedy_vision28.default.Promise.reject(new AccessDeniedError());
+              return import_speedy_vision29.default.Promise.reject(new AccessDeniedError());
             container.webkitRequestFullscreen();
-            return new import_speedy_vision28.default.Promise((resolve, reject) => {
+            return new import_speedy_vision29.default.Promise((resolve, reject) => {
               setTimeout(() => {
                 if (container === document.webkitFullscreenElement) {
                   Utils.log("Entering fullscreen mode...");
@@ -20829,8 +21409,8 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
             });
           }
           if (!document.fullscreenEnabled)
-            return import_speedy_vision28.default.Promise.reject(new AccessDeniedError());
-          return new import_speedy_vision28.default.Promise((resolve, reject) => {
+            return import_speedy_vision29.default.Promise.reject(new AccessDeniedError());
+          return new import_speedy_vision29.default.Promise((resolve, reject) => {
             container.requestFullscreen({
               navigationUI: "hide"
             }).then(() => {
@@ -20847,11 +21427,11 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
           if (document.exitFullscreen === void 0) {
             const doc = document;
             if (doc.webkitExitFullscreen === void 0)
-              return import_speedy_vision28.default.Promise.reject(new NotSupportedError());
+              return import_speedy_vision29.default.Promise.reject(new NotSupportedError());
             else if (doc.webkitFullscreenElement === null)
-              return import_speedy_vision28.default.Promise.reject(new IllegalOperationError("Not in fullscreen mode"));
+              return import_speedy_vision29.default.Promise.reject(new IllegalOperationError("Not in fullscreen mode"));
             doc.webkitExitFullscreen();
-            return new import_speedy_vision28.default.Promise((resolve, reject) => {
+            return new import_speedy_vision29.default.Promise((resolve, reject) => {
               setTimeout(() => {
                 if (doc.webkitFullscreenElement === null) {
                   Utils.log("Exiting fullscreen mode...");
@@ -20862,8 +21442,8 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
             });
           }
           if (document.fullscreenElement === null)
-            return import_speedy_vision28.default.Promise.reject(new IllegalOperationError("Not in fullscreen mode"));
-          return new import_speedy_vision28.default.Promise((resolve, reject) => {
+            return import_speedy_vision29.default.Promise.reject(new IllegalOperationError("Not in fullscreen mode"));
+          return new import_speedy_vision29.default.Promise((resolve, reject) => {
             document.exitFullscreen().then(() => {
               Utils.log("Exiting fullscreen mode...");
               resolve();
@@ -20920,7 +21500,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
           ctx.imageSmoothingQuality = "high";
           ctx.drawImage(viewport._backgroundCanvas, 0, 0, canvas.width, canvas.height);
           ctx.drawImage(viewport.canvas, 0, 0, canvas.width, canvas.height);
-          return new import_speedy_vision28.default.Promise((resolve, reject) => {
+          return new import_speedy_vision29.default.Promise((resolve, reject) => {
             if ("transferToImageBitmap" in canvas) {
               try {
                 const bmp = canvas.transferToImageBitmap();
@@ -21427,7 +22007,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
   __export(main_exports, {
     Settings: () => Settings,
     Source: () => Source,
-    Speedy: () => import_speedy_vision29.default,
+    Speedy: () => import_speedy_vision30.default,
     Tracker: () => Tracker4,
     Vector2: () => Vector22,
     Vector3: () => Vector32,
@@ -21451,11 +22031,11 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
   function Vector32(x, y, z) {
     return new Vector3(x, y, z);
   }
-  var import_speedy_vision29, version, Tracker4, Source;
+  var import_speedy_vision30, version, Tracker4, Source;
   var init_main = __esm({
     "src/lib/main.ts"() {
       "use strict";
-      import_speedy_vision29 = __toESM(require_speedy_vision(), 1);
+      import_speedy_vision30 = __toESM(require_speedy_vision(), 1);
       init_settings2();
       init_session();
       init_tracker_factory();
@@ -21466,7 +22046,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
       init_utils();
       init_metadata();
       Utils.log(
-        `encantar.js Free Edition version ${Utils.engineVersion}. GPU-accelerated Augmented Reality for the web by Alexandre Martins. ` + AR_WEBSITE
+        `encantar.js Hobby Edition version ${Utils.engineVersion}. GPU-accelerated Augmented Reality library for the web by Alexandre Martins. ` + AR_WEBSITE
       );
       version = Utils.engineVersion;
       Tracker4 = TrackerFactory;
@@ -21478,7 +22058,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
   var require_lib = __commonJS({
     "src/lib/index.ts"(exports, module) {
       init_main();
-      window.Speedy = window.Speedy || import_speedy_vision29.default;
+      window.Speedy = window.Speedy || import_speedy_vision30.default;
       module.exports = main_exports;
     }
   });

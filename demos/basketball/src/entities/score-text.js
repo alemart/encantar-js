@@ -63,6 +63,7 @@ export class ScoreText extends Entity
         mesh.parent = ar.root;
         mesh.material = material;
         mesh.billboardMode = BABYLON.Mesh.BILLBOARDMODE_ALL;
+        mesh.renderingGroupId = 1;
 
         this._mesh = mesh;
     }

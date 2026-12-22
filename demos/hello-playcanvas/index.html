@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta name="application-name" content="Augmented Reality demo powered by encantar.js and PlayCanvas">
+        <meta name="description" content="WebAR demo of encantar.js, a GPU-accelerated Augmented Reality framework for the web">
+        <meta name="author" content="Alexandre Martins">
+        <meta name="license" content="Apache-2.0">
+        <meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1, maximum-scale=1">
+        <title>encantar.js WebAR demo with PlayCanvas</title>
+        <link href="../assets/demo.css" rel="stylesheet">
+        <script type="importmap">
+        {
+            "imports": {
+                "playcanvas": "https://cdn.jsdelivr.net/npm/playcanvas@2.24.3/+esm",
+                "encantar": "../../dist/encantar.module.min.js",
+                "playcanvas-with-encantar": "../../dist/integrations/playcanvas-with-encantar.mjs",
+                "scan-gimmick": "../../dist/addons/scan-gimmick.mjs"
+            }
+        }
+        </script>
+        <script type="module" src="demo.js"></script>
+    </head>
+    <body>
+        <div id="ar-viewport">
+            <canvas id="ar-canvas"></canvas>
+            <div id="ar-hud" hidden>
+                <a id="info" href="NOTICE.html" draggable="false" aria-description="Attribution notices"></a>
+            </div>
+        </div>
+    </body>
+</html>

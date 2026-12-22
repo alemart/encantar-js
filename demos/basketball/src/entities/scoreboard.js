@@ -146,7 +146,7 @@ export class Scoreboard extends PhysicsEntity
         this._mesh.rotate(BABYLON.Axis.Y, -Math.PI / 6);
 
         this._mesh.material = new BABYLON.StandardMaterial('ScoreboardMaterial');
-        this._mesh.material.diffuseColor = BABYLON.Color3.FromHexString('#110d7c');
+        this._mesh.material.diffuseColor = BABYLON.Color3.FromHexString('#292c42');
 
         this._units = await this._game.spawn(ScoreboardDigit);
         this._units.mesh.position = new BABYLON.Vector3(x, y, z);

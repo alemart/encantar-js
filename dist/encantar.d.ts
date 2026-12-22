@@ -1384,6 +1384,13 @@ declare module "geometry/vector3" {
          */
         _copyFrom(v: Vector3): Vector3;
         /**
+         * Copy this vector to v
+         * @param v a vector
+         * @returns this vector
+         * @internal
+         */
+        _copyTo(v: Vector3): Vector3;
+        /**
          * Normalize this vector
          * @returns this vector, normalized
          * @internal
@@ -1410,6 +1417,14 @@ declare module "geometry/vector3" {
          * @internal
          */
         _scale(s: number): Vector3;
+        /**
+         * Linear interpolation
+         * @param v other vector
+         * @param t in [0,1]; 0 maps to this, and 1 maps to v
+         * @returns this vector, modified after interpolation
+         * @internal
+         */
+        _lerp(v: Vector3, t: number): Vector3;
         /**
          * Compute the rotation q p q* in place, where q is a unit quaternion,
          * q* is its conjugate and multiplicative inverse, and p is this vector
@@ -1494,6 +1509,12 @@ declare module "geometry/quaternion" {
          */
         toString(): string;
         /**
+         * Clone this quaternion
+         * @returns a clone of this quaternion
+         * @internal
+         */
+        _clone(): Quaternion;
+        /**
          * Normalize this quaternion
          * @returns this quaternion, normalized
          * @internal
@@ -1506,22 +1527,36 @@ declare module "geometry/quaternion" {
          */
         _conjugate(): Quaternion;
         /**
+         * Scale this quaternion by a scalar
+         * @param s scalar
+         * @returns this quaternion, scaled
+         * @internal
+         */
+        _scale(s: number): Quaternion;
+        /**
          * Set the coordinates of this quaternion
-         * @param x x-coordinate
-         * @param y y-coordinate
-         * @param z z-coordinate
-         * @param w w-coordinate
+         * @param x x coordinate (imaginary)
+         * @param y y coordinate (imaginary)
+         * @param z z coordinate (imaginary)
+         * @param w w coordinate (real)
          * @returns this quaternion
          * @internal
          */
         _set(x: number, y: number, z: number, w: number): Quaternion;
         /**
-         * Copy q to this
+         * Copy q to this quaternion
          * @param q a quaternion
          * @returns this quaternion
          * @internal
          */
         _copyFrom(q: Quaternion): Quaternion;
+        /**
+         * Copy this quaternion to q
+         * @param q a quaternion
+         * @returns this quaternion
+         * @internal
+         */
+        _copyTo(q: Quaternion): Quaternion;
         /**
          * Convert a quaternion to a 3x3 rotation matrix
          * @returns a 3x3 rotation matrix
@@ -1536,11 +1571,416 @@ declare module "geometry/quaternion" {
          */
         _fromRotationMatrix(m: SpeedyMatrix): Quaternion;
         /**
-         * Clone this quaternion
-         * @returns a clone of this quaternion
+         * Dot product
+         * @param q a quaternion
+         * @returns the dot product between this and q
          * @internal
          */
-        _clone(): Quaternion;
+        _dot(q: Quaternion): number;
+        /**
+         * Spherical linear interpolation
+         * @param q unit quaternion
+         * @param t in [0,1]; 0 maps to this, and 1 maps to q
+         * @returns this quaternion, modified after interpolation
+         * @internal
+         */
+        _slerp(q: Quaternion, t: number): Quaternion;
+        /**
+         * Invert this quaternion
+         * @returns this quaternion, inverted
+         * @internal
+         */
+        _invert(): Quaternion;
+        /**
+         * Right multiplication, i.e., this * q
+         * @param q
+         * @returns this quaternion, multiplied
+         * @internal
+         */
+        _rightMultiply(q: Quaternion): Quaternion;
+        /**
+         * Left multiplication, i.e., p * this
+         * @param p
+         * @returns this quaternion, multiplied
+         * @internal
+         */
+        _leftMultiply(p: Quaternion): Quaternion;
+        /**
+         * Raise this quaternion to the m-th power
+         * @param m
+         * @returns this quaternion
+         * @internal
+         */
+        _pow(m: number): Quaternion;
+        /**
+         * Compute the logarithm of this quaternion
+         * @returns this quaternion, modified
+         * @internal
+         */
+        _log(): Quaternion;
+    }
+}
+declare module "geometry/vector2" {
+    /**
+     * A vector in 2D space
+     */
+    export class Vector2 {
+        /** x coordinate */
+        private _x;
+        /** y coordinate */
+        private _y;
+        /**
+         * Constructor
+         */
+        constructor(x?: number, y?: number);
+        /**
+         * Instantiate a zero vector
+         * @returns a new zero vector
+         */
+        static Zero(): Vector2;
+        /**
+         * Immutable zero vector
+         * @returns an immutable zero vector
+         */
+        static get ZERO(): Vector2;
+        /**
+         * The x coordinate of the vector
+         */
+        get x(): number;
+        /**
+         * The y coordinate of the vector
+         */
+        get y(): number;
+        /**
+         * The length of this vector
+         * @returns sqrt(x^2 + y^2)
+         */
+        length(): number;
+        /**
+         * Compute the dot product of this and v
+         * @param v a vector
+         * @returns the dot product of the vectors
+         */
+        dot(v: Vector2): number;
+        /**
+         * Compute the distance between points this and v
+         * @param v a vector / point
+         * @returns the distance between the points
+         */
+        distanceTo(v: Vector2): number;
+        /**
+         * Compute the direction from this to v
+         * @param v a vector
+         * @returns a new unit vector pointing to v from this
+         */
+        directionTo(v: Vector2): Vector2;
+        /**
+         * Compute a unit vector with the same direction as this
+         * @returns a new unit vector with the same direction as this
+         */
+        normalized(): Vector2;
+        /**
+         * Compute the sum between this vector and v
+         * @param v a vector
+         * @returns a new vector equal to the sum between this and v
+         */
+        plus(v: Vector2): Vector2;
+        /**
+         * Compute the difference between this vector and v
+         * @param v a vector
+         * @returns a new vector equal to the difference this - v
+         */
+        minus(v: Vector2): Vector2;
+        /**
+         * Compute the multiplication between this vector and a scale factor
+         * @param scale scalar quantity
+         * @returns a new vector equal to the multiplication between this and the scale factor
+         */
+        times(scale: number): Vector2;
+        /**
+         * Check if this and v have the same coordinates
+         * @param v a vector
+         * @returns true if this and v have the same coordinates
+         */
+        equals(v: Vector2): boolean;
+        /**
+         * Convert to string
+         * @returns a string
+         */
+        toString(): string;
+        /**
+         * Set the coordinates of this vector
+         * @param x x-coordinate
+         * @param y y-coordinate
+         * @returns this vector
+         * @internal
+         */
+        _set(x: number, y: number): Vector2;
+        /**
+         * Copy v to this vector
+         * @param v a vector
+         * @returns this vector
+         * @internal
+         */
+        _copyFrom(v: Vector2): Vector2;
+        /**
+         * Copy this vector to v
+         * @param v a vector
+         * @returns this vector
+         * @internal
+         */
+        _copyTo(v: Vector2): Vector2;
+        /**
+         * Normalize this vector
+         * @returns this vector, normalized
+         * @internal
+         */
+        _normalize(): Vector2;
+        /**
+         * Add v to this vector
+         * @param v a vector
+         * @returns this vector
+         * @internal
+         */
+        _add(v: Vector2): Vector2;
+        /**
+         * Subtract v from this vector
+         * @param v a vector
+         * @returns this vector
+         * @internal
+         */
+        _subtract(v: Vector2): Vector2;
+        /**
+         * Scale this vector by a scalar
+         * @param s scalar
+         * @returns this vector
+         * @internal
+         */
+        _scale(s: number): Vector2;
+        /**
+         * Linear interpolation
+         * @param v other vector
+         * @param t in [0,1]; 0 maps to this, and 1 maps to v
+         * @returns this vector, modified after interpolation
+         * @internal
+         */
+        _lerp(v: Vector2, t: number): Vector2;
+        /**
+         * Clone this vector
+         * @returns a clone of this vector
+         * @internal
+         */
+        _clone(): Vector2;
+    }
+}
+declare module "geometry/one-euro-filter" {
+    import { Quaternion } from "geometry/quaternion";
+    import { Vector3 } from "geometry/vector3";
+    /**
+     * This adapter/wrapper adds filtering utilities to objects
+     */
+    interface Filterable<T> {
+        /**
+         * The wrapped object
+         */
+        get value(): T;
+        /**
+         * Compute the magnitude of the wrapped object
+         * @returns a non-negative number
+         */
+        magnitude(): number;
+        /**
+         * Reset the wrapped object
+         * @returns this
+         */
+        reset(): this;
+        /**
+         * Copy src into the wrapped object
+         * @return this
+         */
+        copyFrom(src: T): this;
+        /**
+         * Interpolate
+         * @param src
+         * @param dest
+         * @param t interpolation factor (0 maps to src and 1 maps to dest)
+         * @returns this, with the result stored in the wrapped object
+         */
+        interpolate(src: T, dest: T, t: number): this;
+        /**
+         * Estimate the derivative ("velocity") at the current time
+         * @param curr
+         * @param prev
+         * @param dt delta time, a positive number
+         * @returns this, with the result stored in the wrapped object
+         */
+        differentiate(curr: T, prev: T, dt: number): this;
+    }
+    /**
+     * Exponential filter
+     */
+    abstract class LowPassFilter<T> {
+        /** initialization flag */
+        private _isInitialized;
+        /** smoothing factor */
+        private _alpha;
+        /** previous output */
+        private _prev;
+        /**
+         * Constructor
+         * @param filterable a filterable
+         */
+        constructor(filterable: Filterable<T>);
+        /**
+         * Reset the filter
+         */
+        reset(): void;
+        /**
+         * Apply the filter
+         * @param sample noisy sample
+         * @returns filtered sample
+         */
+        filter(sample: T): T;
+        /**
+         * The last filtered sample
+         */
+        get value(): T;
+        /**
+         * The wrapper around the value
+         * @internal
+         */
+        get _filterable(): Filterable<T>;
+        /**
+         * Smoothing factor in [0,1]
+         * 0 maps to the previous filtered output
+         * 1 maps to the new sample
+         */
+        get alpha(): number;
+        set alpha(value: number);
+    }
+    /**
+     * Low-pass filter for floating point numbers
+     */
+    export class LowPassFilterForNumbers extends LowPassFilter<number> {
+        constructor();
+    }
+    /**
+     * Low-pass filter for 2D vectors
+     */
+    /**
+     * Low-pass filter for 3D vectors
+     */
+    export class LowPassFilterForVector3s extends LowPassFilter<Vector3> {
+        constructor();
+    }
+    /**
+     * Low-pass filter for unit quaternions
+     */
+    export class LowPassFilterForQuaternions extends LowPassFilter<Quaternion> {
+        constructor();
+    }
+    /**
+     * One Euro Filter
+     */
+    abstract class OneEuroFilter<T> {
+        /** initialization flag */
+        private _isInitialized;
+        /** time in seconds indicating when the last sample was collected */
+        private _lastTime;
+        /** the inverse, in seconds, of the current estimate of the sampling rate */
+        private _deltaTime;
+        /** maximum delta time: use it if timestamps are noisy */
+        private _maxDeltaTime;
+        /** initial estimate of the sampling rate (Hz) */
+        private _samplingFrequencyEstimate;
+        /** beta coefficient: used to reduce lag */
+        private _beta;
+        /** minimum cutoff frequency (Hz): used to reduce jitter */
+        private _minCutoff;
+        /** cutoff frequency (Hz) of the filter for the derivative */
+        private _dCutoff;
+        /** estimate of the derivative of the signal at the current time */
+        private _derivative;
+        /** low-pass filter for the derivative of the signal */
+        private _derivativeFilter;
+        /** low-pass filter for the signal */
+        private _filter;
+        /**
+         * Constructor
+         * @param filter a filter for the signal
+         * @param derivativeFilter a filter for the derivative of the signal
+         * @param samplingFrequency an estimate of the sampling frequency in Hz
+         * @param beta beta coefficient, used to reduce lag
+         * @param minCutoff minimum cutoff frequency in Hz, used to reduce jitter
+         * @param dCutoff cutoff frequency of the derivative, in Hz
+         */
+        constructor(filter: LowPassFilter<T>, derivativeFilter: LowPassFilter<T>, samplingFrequency: number, beta?: number, minCutoff?: number, dCutoff?: number);
+        /**
+         * Reset the filter
+         */
+        reset(): void;
+        /**
+         * Apply the filter
+         * @param sample noisy sample
+         * @param timestamp in seconds
+         * @returns filtered sample
+         */
+        filter(sample: T, timestamp?: number): T;
+        /**
+         * The last filtered sample
+         */
+        get value(): T;
+        /**
+         * Beta coefficient (slope of the cutoff frequency): used to reduce lag
+         */
+        get beta(): number;
+        set beta(value: number);
+        /**
+         * Minimum cutoff frequency (Hz): used to reduce jitter
+         */
+        get minCutoff(): number;
+        set minCutoff(value: number);
+        /**
+         * Cutoff frequency (Hz) for the derivative of the signal
+         */
+        get dCutoff(): number;
+        set dCutoff(value: number);
+        /**
+         * Sampling frequency (Hz). We use an estimate if timestamps are unavailable
+         */
+        get samplingFrequency(): number;
+        /**
+         * Sampling frequency limit (Hz). Use it if timestamps are noisy
+         */
+        get samplingFrequencyLimit(): number | undefined;
+        set samplingFrequencyLimit(value: number | undefined);
+        /**
+         * Find a suitable alpha for the current sampling frequency
+         * @param cutoffFrequency in Hz
+         * @returns alpha for the exponential filter
+         */
+        private _findAlpha;
+    }
+    /**
+     * One Euro Filter for floating point numbers
+     */
+    export class OneEuroFilterForNumbers extends OneEuroFilter<number> {
+        constructor(samplingFrequency: number, beta?: number, minCutoff?: number, dCutoff?: number);
+    }
+    /**
+     * One Euro Filter for 2D vectors
+     */
+    /**
+     * One Euro Filter for 3D vectors
+     */
+    export class OneEuroFilterForVector3s extends OneEuroFilter<Vector3> {
+        constructor(samplingFrequency: number, beta?: number, minCutoff?: number, dCutoff?: number);
+    }
+    /**
+     * One Euro Filter for unit quaternions
+     */
+    export class OneEuroFilterForQuaternions extends OneEuroFilter<Quaternion> {
+        constructor(samplingFrequency: number, beta?: number, minCutoff?: number, dCutoff?: number);
     }
 }
 declare module "geometry/pose-filter" {
@@ -1549,16 +1989,14 @@ declare module "geometry/pose-filter" {
      * Smoothing filter for a pose
      */
     export class PoseFilter {
-        /** smooth rotation */
-        private _smoothRotation;
-        /** smooth translation */
-        private _smoothTranslation;
-        /** samples of rotations */
-        private _rotationSample;
-        /** samples of translations */
-        private _translationSample;
-        /** empty buffers? (i.e., no samples collected?) */
-        private _isEmpty;
+        /** position filter */
+        private _positionFilter;
+        /** orientation filter */
+        private _orientationFilter;
+        /** position helper */
+        private _position;
+        /** orientation helper */
+        private _orientation;
         /**
          * Constructor
          */
@@ -1570,11 +2008,12 @@ declare module "geometry/pose-filter" {
         /**
          * Feed the filter with a sample
          * @param sample 3x4 [ R | t ] matrix
+         * @param timestamp in seconds
          * @returns true on success
          */
-        feed(sample: SpeedyMatrix): boolean;
+        feed(sample: SpeedyMatrix, timestamp?: number): boolean;
         /**
-         * Run the filter
+         * Get a filtered pose
          * @returns a 3x4 [ R | t ] matrix
          */
         output(): SpeedyMatrix;
@@ -1721,6 +2160,12 @@ declare module "geometry/camera-model" {
          * @returns 3x4 matrix
          */
         private _estimatePose;
+        /**
+         * Check if the input is the identity matrix
+         * @param matrix
+         * @returns whether or not matrix == I
+         */
+        private _isIdentityMatrix;
     }
 }
 declare module "geometry/transform" {
@@ -1814,7 +2259,9 @@ declare module "geometry/transform" {
     }
 }
 declare module "geometry/pose" {
+    import { Quaternion } from "geometry/quaternion";
     import { Transform } from "geometry/transform";
+    import { Vector3 } from "geometry/vector3";
     /**
      * A pose represents a position and an orientation in 3D space
      */
@@ -1823,9 +2270,17 @@ declare module "geometry/pose" {
         private _transform;
         /**
          * Constructor
-         * @param transform usually a rigid transform in a 3D space (e.g., world space, viewer space or other)
+         * @param transform a rigid transform in a 3D space (e.g., world space, viewer space or other)
          */
         constructor(transform: Transform);
+        /**
+         * The position represented by the pose
+         */
+        get position(): Vector3;
+        /**
+         * The orientation represented by the pose
+         */
+        get orientation(): Quaternion;
         /**
          * A transform describing the position and the orientation
          * of the pose relative to the 3D space to which it belongs
@@ -1920,144 +2375,6 @@ declare module "geometry/view" {
          * Distance of the far plane
          */
         get far(): number;
-    }
-}
-declare module "geometry/vector2" {
-    /**
-     * A vector in 2D space
-     */
-    export class Vector2 {
-        /** x coordinate */
-        private _x;
-        /** y coordinate */
-        private _y;
-        /**
-         * Constructor
-         */
-        constructor(x?: number, y?: number);
-        /**
-         * Instantiate a zero vector
-         * @returns a new zero vector
-         */
-        static Zero(): Vector2;
-        /**
-         * Immutable zero vector
-         * @returns an immutable zero vector
-         */
-        static get ZERO(): Vector2;
-        /**
-         * The x coordinate of the vector
-         */
-        get x(): number;
-        /**
-         * The y coordinate of the vector
-         */
-        get y(): number;
-        /**
-         * The length of this vector
-         * @returns sqrt(x^2 + y^2)
-         */
-        length(): number;
-        /**
-         * Compute the dot product of this and v
-         * @param v a vector
-         * @returns the dot product of the vectors
-         */
-        dot(v: Vector2): number;
-        /**
-         * Compute the distance between points this and v
-         * @param v a vector / point
-         * @returns the distance between the points
-         */
-        distanceTo(v: Vector2): number;
-        /**
-         * Compute the direction from this to v
-         * @param v a vector
-         * @returns a new unit vector pointing to v from this
-         */
-        directionTo(v: Vector2): Vector2;
-        /**
-         * Compute a unit vector with the same direction as this
-         * @returns a new unit vector with the same direction as this
-         */
-        normalized(): Vector2;
-        /**
-         * Compute the sum between this vector and v
-         * @param v a vector
-         * @returns a new vector equal to the sum between this and v
-         */
-        plus(v: Vector2): Vector2;
-        /**
-         * Compute the difference between this vector and v
-         * @param v a vector
-         * @returns a new vector equal to the difference this - v
-         */
-        minus(v: Vector2): Vector2;
-        /**
-         * Compute the multiplication between this vector and a scale factor
-         * @param scale scalar quantity
-         * @returns a new vector equal to the multiplication between this and the scale factor
-         */
-        times(scale: number): Vector2;
-        /**
-         * Check if this and v have the same coordinates
-         * @param v a vector
-         * @returns true if this and v have the same coordinates
-         */
-        equals(v: Vector2): boolean;
-        /**
-         * Convert to string
-         * @returns a string
-         */
-        toString(): string;
-        /**
-         * Set the coordinates of this vector
-         * @param x x-coordinate
-         * @param y y-coordinate
-         * @returns this vector
-         * @internal
-         */
-        _set(x: number, y: number): Vector2;
-        /**
-         * Copy v to this vector
-         * @param v a vector
-         * @returns this vector
-         * @internal
-         */
-        _copyFrom(v: Vector2): Vector2;
-        /**
-         * Normalize this vector
-         * @returns this vector, normalized
-         * @internal
-         */
-        _normalize(): Vector2;
-        /**
-         * Add v to this vector
-         * @param v a vector
-         * @returns this vector
-         * @internal
-         */
-        _add(v: Vector2): Vector2;
-        /**
-         * Subtract v from this vector
-         * @param v a vector
-         * @returns this vector
-         * @internal
-         */
-        _subtract(v: Vector2): Vector2;
-        /**
-         * Scale this vector by a scalar
-         * @param s scalar
-         * @returns this vector
-         * @internal
-         */
-        _scale(s: number): Vector2;
-        /**
-         * Clone this vector
-         * @returns a clone of this vector
-         * @internal
-         */
-        _clone(): Vector2;
     }
 }
 declare module "geometry/ray" {
@@ -2258,7 +2575,6 @@ declare module "trackers/image-tracker/image-tracker" {
     import { SpeedyPoint2 } from 'speedy-vision/types/core/speedy-point';
     import { Viewer } from "geometry/viewer";
     import { Pose } from "geometry/pose";
-    import { CameraModel } from "geometry/camera-model";
     /** A trackable target */
     export interface TrackableImage extends Trackable {
         /** the pose of the target */
@@ -2292,15 +2608,17 @@ declare module "trackers/image-tracker/image-tracker" {
         readonly keypointsNIS?: SpeedyKeypoint[];
         /** optional polyline for visualizing & testing */
         readonly polylineNDC?: SpeedyPoint2[];
-        /** optional camera model for visualizing & testing */
-        readonly camera?: CameraModel;
     }
     /** All possible states of an Image Tracker */
     export type ImageTrackerStateName = 'initial' | 'training' | 'scanning' | 'pre-tracking-a' | 'pre-tracking-b' | 'tracking';
+    /** The name of the 3D plane associated to any tracked image in world space */
+    export type ImageTrackerTrackableImagePlane = 'xy' | 'xz';
     /** Options for instantiating an ImageTracker */
     export interface ImageTrackerOptions {
         /** resolution of the tracker; it helps define the AR screen space */
         resolution?: Resolution;
+        /** the name of the 3D plane associated to any tracked image in world space */
+        imagePlane?: ImageTrackerTrackableImagePlane;
     }
     /**
      * The ImageTracker tracks an image (one at a time)
@@ -2320,6 +2638,8 @@ declare module "trackers/image-tracker/image-tracker" {
         private readonly _database;
         /** the AR resolution size, used in GPU processing, defines the AR screen space */
         private _resolution;
+        /** the name of the 3D plane associated to any tracked image in world space */
+        private _imagePlane;
         /**
          * Constructor
          * @param options
@@ -2352,6 +2672,13 @@ declare module "trackers/image-tracker/image-tracker" {
          * @readonly
          */
         set resolution(resolution: Resolution);
+        /**
+         * The name of the 3D plane associated to any tracked image in world space.
+         * By default, tracked images are associated to the XY plane. Depending on
+         * your workflow, you may find it helpful to associate them with the XZ
+         * plane instead. You may set a different plane at instantiation time.
+         */
+        get imagePlane(): ImageTrackerTrackableImagePlane;
         /**
          * Size of the AR screen space, in pixels
          * @internal

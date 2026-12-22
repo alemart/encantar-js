@@ -18,7 +18,7 @@ function main()
     const game = new BasketballGame();
 
     if(typeof encantar === 'undefined')
-        throw new Error(`Can't find the babylon.js plugin for encantar.js`);
+        throw new Error(`Can't find the babylon.js & encantar.js integration script`);
 
     encantar(game).catch(error => {
         alert(error.message);

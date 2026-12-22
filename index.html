@@ -1,676 +1,397 @@
-
 <!doctype html>
-<html lang="en" class="no-js">
-  <head>
-    
-      <meta charset="utf-8">
-      <meta name="viewport" content="width=device-width,initial-scale=1">
-      
-        <meta name="description" content="encantar.js is a high performance and open source Augmented Reality framework for creating WebAR experiences.">
-      
-      
-        <meta name="author" content="Alexandre Martins">
-      
-      
-        <link rel="canonical" href="https://encantar.dev/">
-      
-      
-      
-        <link rel="next" href="demos/">
-      
-      
-      <link rel="icon" href="img/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.15">
-    
-    
-      
-        <title>encantar.js: GPU-accelerated Augmented Reality library for the web</title>
-      
-    
-    
-
-      <link rel="stylesheet" href="assets/stylesheets/main.342714a4.min.css">
-      
-        
-        <link rel="stylesheet" href="assets/stylesheets/palette.06af60db.min.css">
-      
-      
-
-
-    
-<style>
-:root {
-  --max-width: 42rem;
-  --border-radius: 22px;
-  --hpad: 1rem;
-  --highlighted: #ffd500;
-}
-body {
-  color: var(--md-default-fg-color--light);
-  background-color: var(--md-default-bg-color);
-}
-.md-main__inner {
-  max-width: 100% !important;
-  margin-top: 0 !important;
-}
-.md-content__inner {
-  margin: 0 !important;
-  padding: 0 !important;
-}
-.md-content__inner::before {
-  height: 0 !important;
-}
-.md-footer {
-  color: var(--md-footer-fg-color);
-  text-align: center;
-  padding: 0 var(--hpad);
-}
-.md-footer .md-copyright {
-  max-width: var(--max-width);
-  margin-left: auto;
-  margin-right: auto;
-}
-.md-footer a {
-  color: var(--md-footer-fg-color--light);
-}
-/*.md-typeset h1 {
-  font-weight: 400;
-}*/
-.md-copyright {
-  color: var(--md-footer-fg-color--light);
-}
-
-
-
-
-#title {
-  text-align: center;
-  padding: 1.0rem var(--hpad) 0.5rem var(--hpad);
-  background-image: linear-gradient(180deg,rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 1) 100%), url('img/enchanted-sky.webp');
-  background-size: cover;
-  background-position: center;
-}
-#title h1 {
-  margin: 0;
-  font-size: 3.0rem;
-  font-weight: bold;
-  color: #ffc;
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
-}
-#title h2 {
-  margin: 0.5rem 0 0 0;
-  font-size: 1.35rem;
-  font-weight: bold;
-  color: #ffc;
-  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5);
-}
-#title video {
-  width: 100%;
-  max-width: var(--max-width);
-  border-radius: var(--border-radius);
-  margin: 1rem auto;
-}
-
-
-
-
-#topics {
-  max-width: var(--max-width);
-  margin-left: auto;
-  margin-right: auto;
-  padding: 0 var(--hpad);
-  text-align: center;
-}
-#topics article {
-  margin: 2rem 0;
-  padding: 1.2rem;
-  border-radius: var(--border-radius);
-  background-image: linear-gradient(0deg, white 0%, lemonchiffon 100%);
-}
-#topics article:first-child {
-  margin-top: 0.5rem;
-}
-#topics article h1 {
-  margin-bottom: 1.0rem;
-}
-#topics article a.md-button {
-  margin-top: 1.0rem;
-}
-#topics article p {
-  margin: 0;
-}
-#topics article img {
-  width: 100%;
-  height: auto;
-  border-radius: 16px;
-  margin-top: 1.0rem;
-}
-#topics article ul {
-  list-style: none;
-  display: flex;
-  margin: 0;
-}
-#topics article ul li {
-  min-width: 33.33%;
-  max-width: 50%;
-  display: flex;
-  align-items: center;
-  margin: 0;
-}
-#topics article ul li img {
-  border-radius: 0;
-}
-
-
-
-
-#download {
-  background-image: linear-gradient(0deg,rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 1) 100%), url('img/enchanted-sky.webp');
-  background-size: cover;
-  background-position: right bottom;
-  /*min-height: 342px;*/
-}
-#download article {
-  max-width: var(--max-width);
-  margin-left: auto;
-  margin-right: auto;
-  padding: 2rem var(--hpad);
-  font-size: 1.1em;
-  text-align: center;
-  color: #555;
-}
-#download article h1 {
-  margin: 0;
-}
-#download article p {
-  margin: 1.5rem 3.5rem;
-  font-size: 1.05em;
-}
-#download article footer {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-evenly;
-}
-#download article footer > * {
-  margin: 0.5rem 0;
-}
-
-
-
-
-dialog {
-  /*background-color: var(--md-default-bg-color);*/
-  background-color: whitesmoke;
-  color: var(--md-default-fg-color--light);
-  text-align: center;
-  padding: 0;
-  border: 0;
-  border-radius: 24px;
-  box-shadow: 10px 10px 10px rgba(0, 0, 0, 0.2);
-  transition: opacity 0.5s ease;
-}
-
-dialog .wrapper {
-  padding: 1.5rem;
-}
-
-dialog[open] {
-  opacity: 1;
-}
-
-dialog:not([open]) {
-  opacity: 0;
-  pointer-events: none;
-}
-
-dialog::backdrop {
-  backdrop-filter: blur(8px);
-  transition: backdrop-filter 0.5s ease;
-}
-
-dialog h1 {
-  margin: 1.0rem 0;
-  font-size: 1.4rem;
-}
-
-dialog .close {
-  position: absolute;
-  top: 0.3rem;
-  right: 0.8rem;
-  font-size: 1.35rem;
-  color: var(--md-default-fg-color--light);
-  cursor: pointer;
-}
-
-html:has(dialog[open]) {
-  overflow: hidden;
-}
-
-dialog label {
-  display: flex;
-  align-items: center;
-  text-align: left;
-  margin-bottom: 1rem;
-}
-
-dialog footer {
-  margin-top: 1rem;
-}
-
-dialog input[type="radio"] {
-  position: absolute;
-  opacity: 0;
-}
-
-dialog button[type="submit"] {
-  margin-top: 0.75rem;
-  width: 100%;
-}
-
-dialog label:hover {
-  cursor: pointer;
-}
-
-.custom-radio {
-  min-width: 24px;
-  width: 24px;
-  height: 24px;
-  background-color: var(--md-primary-bg-color);
-  border-radius: 50%;
-  border: 2px solid var(--md-default-fg-color--light);
-  margin-right: 0.75rem;
-}
-
-.custom-radio:hover, label:hover > .custom-radio {
-  background-color: var(--md-default-bg-color--lighter);
-}
-
-.custom-radio:after {
-  content: "";
-  display: block;
-  position: relative;
-  top: 4px;
-  left: 4px;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: var(--md-primary-fg-color);
-  visibility: hidden;
-}
-
-input[type="radio"]:checked ~ .custom-radio {
-  border-color: var(--md-primary-fg-color);
-}
-
-input[type="radio"]:checked ~ .custom-radio:after {
-  visibility: visible;
-}
-
-
-
-
-.reveal {
-  opacity: 1;
-  transition: transform 0.5s ease-out, opacity 0.5s ease-out;
-}
-.reveal.unrevealed {
-  opacity: 0;
-  transform: translateY(5rem);
-}
-
-
-
-
-@media screen and (min-width: 768px) {
-  #title h1 { font-size: 4.0rem; }
-  #title h2 { font-size: 1.6rem; }
-  #topics { text-align: justify; }
-  #topics > article img { margin-top: initial; }
-  #topics > article { display: flex; flex-direction: row; justify-content: space-between; align-items: center; }
-  #topics > article:nth-child(2n+1) > div:nth-child(2) { min-width: calc(var(--max-width) * 0.4); margin-left: 32px; }
-  #topics > article:nth-child(2n) > div:nth-child(2) { min-width: calc(var(--max-width) * 0.4); margin-right: 32px; order: -1; }
-}
-
-@media screen and (min-width: 992px) {
-  #topics { padding: 0; }
-  #download article footer > * { margin: 0; }
-}
-</style>
-
-    
-
-
-      
-    
-<script data-goatcounter="https://encantar-js.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-    var salad = 'nbjmup;tvqqpsuAfodboubs/efw';
-    var link = salad.split('').map(c => String.fromCharCode(c.charCodeAt(0)-1)).join('');
-    document.querySelectorAll('a.contact-link').forEach(function(a) {
-        a.href = link;
-        if(a.innerText.length == 0)
-            a.innerText = link.substring(7);
-    });
-});
-</script>
-
-
-    
-      
-        
-        
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
-        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
-      
-    
-    
-      <link rel="stylesheet" href="style/extra.css">
-    
-    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
-    
-      
-
-    
-    
-    
-<meta property="og:title" content="Home - encantar.js: GPU-accelerated Augmented Reality library for the web">
-<meta property="og:description" content="encantar.js is a high performance and open source Augmented Reality framework for creating WebAR experiences.">
-<meta property="og:url" content="https://encantar.dev/">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="en_US">
-<meta property="robots" content="index, follow">
-
-  </head>
-  
-  
-    
-    
-    
-    
-    
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="yellow">
-  
-    
-    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
-    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
-    <label class="md-overlay" for="__drawer"></label>
-    <div data-md-component="skip">
-      
-    </div>
-    <div data-md-component="announce">
-      
-    </div>
-    
-    
-    <div class="md-container" data-md-component="container">
-      
-      
-      <main class="md-main" data-md-component="main">
-        <div class="md-main__inner md-grid">
-          
-          
-            <div class="md-content" data-md-component="content">
-              <article class="md-content__inner md-typeset">
-                
-<header id="title">
-  <h1>encantar.js</h1>
-  <h2>High performance Web AR framework &mdash; no app required!</h2>
-  <br>
-<!--
-  <video autoplay loop muted playsinline controls poster="img/aframe-cat.webp">
-    <source src="img/aframe-cat.mp4" type="video/mp4" />
-    <source src="img/aframe-cat.webm" type="video/webm" />
-  </video>
--->
-</header>
-
-
-
-
-<section id="topics">
-  <article class="reveal">
-    <div>
-      <h1>Web AR for all devices</h1>
-      <p>Create Augmented Reality experiences for iOS, Android and even Desktops! All devices are supported, including those without native capabilities for AR / WebXR. User experience is frictionless, with no need to download apps!</p>
-      <a href="demos/hello-aframe/poster.html" target="_blank" class="md-button" id="try-demo">Try a demo</a>
-    </div>
-    <div>
-      <img src="img/mage.gif" alt="A mage in Augmented Reality" loading="lazy">
-    </div>
-  </article>
-  <article class="reveal">
-    <div>
-      <h1>High performance</h1>
-      <p>A modern web browser is all that is required for a high performance experience, thanks to a powerful combination of GPU acceleration, WebAssembly and mathemagical wizardry. The result? A smooth user experience!</p>
-      <a href="demos/basketball/poster.html" target="_blank" class="md-button" id="play-game">Play a game</a>
-    </div>
-    <div>
-      <img src="img/demo-basketball.gif" alt="Magic AR Basketball Game" loading="lazy">
-    </div>
-  </article>
-  <article class="reveal">
-    <div>
-      <h1>No vendor lock-in</h1>
-      <p>Tomorrow the platform you rely on shuts down, leaving you and many other creators in distress. Sounds familiar? Open Source offers a cost-effective alternative with no recurring fees. You're in control!</p>
-      <a href="https://github.com/alemart/encantar-js" rel="external" target="_blank" class="md-button" id="browse-source">Browse the source</a>
-    </div>
-    <div style="text-align:center">
-      <img src="img/open-source.png" alt="Open Source" loading="lazy" style="width:50%">
-    </div>
-  </article>
-  <article class="reveal">
-    <div>
-      <h1>Easy to use and to deploy</h1>
-      <p>encantar.js may be combined with A-Frame, babylon.js, three.js, or any 3D engine &ndash; you choose! Also, all processing is performed on the user's device. A static web page is all you need!</p>
-      <a href="demos/" target="_blank" class="md-button" id="try-more-demos">See for yourself</a>
-    </div>
-    <div>
-      <ul>
-        <li><img src="img/logo-aframe.png" alt="A-Frame logo" loading="lazy"></li>
-        <li><img src="img/logo-babylon.png" alt="babylon.js logo" loading="lazy"></li>
-        <li><img src="img/logo-three.png" alt="three.js logo" loading="lazy"></li>
-      </ul>
-    </div>
-  </article>
-  <article class="reveal">
-    <div>
-      <h1>Image Tracking</h1>
-      <p>Bring images to life! Create enchanted posters, ads, books, murals and more with Image Tracking, also known as Marker Tracking or Natural Feature Tracking. Scan your own images to start the WebAR experience &ndash; all in the browser!</p>
-      <a href="guidelines-for-images/" target="_blank" class="md-button" id="guidelines-for-images">View the Guidelines</a>
-    </div>
-    <div>
-      <img src="img/demo-cat.gif" alt="A cat in Augmented Reality" loading="lazy">
-    </div>
-  </article>
-  <article class="reveal">
-    <div>
-      <h1>Add-Ons</h1>
-      <p>Add-Ons enrich the core of encantar.js with magical additional features, such as easy to use Buttons for triggering events, as well as a pre-built Video Player for enchanting posters, murals, business cards and more!</p>
-      <a href="addons/" target="_blank" class="md-button" id="explore-addons">Explore the Add-Ons</a>
-    </div>
-    <div>
-      <img src="img/video-player.gif" alt="Video player for web-based Augmented Reality" loading="lazy">
-    </div>
-  </article>
-  <article class="reveal">
-    <div>
-      <h1>Documentation</h1>
-      <p>Extensive documentation accompanies the software. While you can quickly get magic done just by modifying the demos, the API Spellbook provides magical formulae and a comprehensive view of the technical aspects of AR magic.</p>
-      <a href="api/" target="_blank" class="md-button" id="open-api-reference">Explore the API</a>
-    </div>
-    <div>
-      <img src="img/witch-coder.webp" alt="Cartoon" loading="lazy">
-    </div>
-  </article>
-</section>
-
-
-
-
-<section id="download">
-  <article>
-    <h1>Download</h1>
-    <p>encantar.js is created by <a href="https://github.com/alemart" target="_blank" id="author-name">Alexandre Martins</a>. It's based on <a href="https://github.com/alemart/speedy-vision" target="_blank" rel="external" id="speedy-vision">speedy-vision</a>, a computer vision library created by the same author.</p>
-    <footer>
-      <!--
-      <button class="md-button md-button--primary" id="download-button" onclick="document.getElementById('download-dialog').showModal()">Download encantar.js</button>
-      -->
-      <a class="md-button md-button--primary" id="download-button" href="download/">Download encantar.js</a>
-    </footer>
-  </article>
-</section>
-
-
-
-
-<dialog id="download-dialog" onclick="event.target === this && this.close()">
-  <div class="wrapper">
-    <h1>Select an option</h1>
-    <form autocomplete="off" onsubmit="location.href = this.elements.option.value; return false">
-      <label>
-        <input type="radio" name="option" value="/buy" checked>
-        <span class="custom-radio"></span>
-        <div>
-          <strong>Professional Edition</strong><br>
-          You're making proprietary software.
-        </div>
-      </label>
-      <label>
-        <input type="radio" name="option" value="https://github.com/alemart/encantar-js#download">
-        <span class="custom-radio"></span>
-        <div>
-          <strong>Free Edition</strong><br>
-          You're making free software.
-        </div>
-      </label>
-      <label>
-        <input type="radio" name="option" value="/addons">
-        <span class="custom-radio"></span>
-        <div>
-          <strong>Add-Ons</strong><br>
-          Extras for rich AR experiences.
-        </div>
-      </label>
-      <footer>
-        <button type="submit" class="md-button md-button--primary">OK</button>
-      </footer>
-    </form>
-  </div>
-  <button class="close" onclick="this.parentNode.close()">&times;</button>
-</dialog>
-
-
-
-
-
-<footer></footer>
-
-
-              </article>
-            </div>
-          
-          
-<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
-        </div>
-        
-      </main>
-      
-    </div>
-    <div class="md-dialog" data-md-component="dialog">
-      <div class="md-dialog__inner md-typeset"></div>
-    </div>
-    
-    
-    
-      
-      <script id="__config" type="application/json">{"base": ".", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.footer"], "search": "assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
-    
-    
-
-      <script src="assets/javascripts/bundle.56ea9cef.min.js"></script>
-      
-        <script src="js/extra.js"></script>
-      
-    
-<script>
-(function() {
-
-window.addEventListener('load', function() {
-  setupDialogPolyfill();
-  setupReveal();
-  setupCounter();
-
-  if(location.hash == '#download') {
-    location.href = 'https://github.com/alemart/encantar-js#download';
-    //document.querySelector('#download-dialog').showModal();
-  }
-});
-
-function setupDialogPolyfill()
-{
-  if(typeof HTMLDialogElement !== 'undefined')
-    return;
-
-  const link = document.createElement('link');
-  link.rel = 'stylesheet';
-  link.href = 'style/dialog-polyfill.css';
-  document.head.prepend(link);
-
-  const script = document.createElement('script');
-  script.onload = registerDialogs;
-  script.src = 'js/dialog-polyfill.js';
-  document.head.append(script);
-
-  function registerDialogs()
-  {
-    document.querySelectorAll('dialog').forEach(function(dialog) {
-      dialogPolyfill.registerDialog(dialog);
-      dialog.classList.add('fixed');
-    });
-  }
-}
-
-function setupReveal()
-{
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>encantar.js: GPU-accelerated Augmented Reality library for the web</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="encantar.js is a high performance and open source Augmented Reality framework for creating WebAR experiences.">
+  <meta name="author" content="Alexandre Martins">
+  <meta property="og:title" content="Home - encantar.js: GPU-accelerated Augmented Reality library for the web">
+  <meta property="og:description" content="encantar.js is a high performance and open source Augmented Reality framework for creating WebAR experiences.">
+  <meta property="og:url" content="https://encantar.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="robots" content="index, follow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
+  <script data-goatcounter="https://encantar-js.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <script>
+window.addEventListener('load', () => {
   if(typeof IntersectionObserver === 'undefined')
     return;
 
-  const observer = new IntersectionObserver(function(entries) {
+  const ratio = 0.25;
+  const observer = new IntersectionObserver(entries => {
     for(const entry of entries) {
-      if(entry.intersectionRatio >= 0.125)
+      if(entry.intersectionRatio >= ratio)
         entry.target.classList.remove('unrevealed');
-      /*else if(entry.intersectionRatio == 0.0)
-        entry.target.classList.add('unrevealed');*/
     }
-  }, { threshold: [0, 0.125] });
+  }, { threshold: [0, ratio] });
 
-  document.querySelectorAll('.reveal').forEach(function(reveal) {
-    reveal.classList.add('unrevealed');
-    observer.observe(reveal);
-  });
+  const reveals = {
+    'article:nth-child(odd)': 'reveal-left',
+    'article:nth-child(even)': 'reveal-right',
+    'section:not(#about) h2': 'reveal',
+    '#about': 'reveal-left',
+  };
+
+  for(const [selector, className] of Object.entries(reveals)) {
+    for(const element of document.querySelectorAll(selector)) {
+        element.classList.add(className);
+        element.classList.add('unrevealed');
+        observer.observe(element);
+    }
+  }
+});
+  </script>
+  <style>
+:root {
+  --white: #ffffff;
+  --violet: #6d28d9;
+  --violet-deep: #4c1d95;
+  --violet-bright: #7c3aed;
+  --gold: #ffd500;
+  --gold-warm: #f59e0b;
+  --gold-soft: #fef08a;
+  --card-bg: #8549e6;
+  --secondary-button: #8e55eb;
+  --primary-button: #1e1b4b;
+  --radius: 1.25rem;
+  --max-width: 56rem;
 }
 
-function setupCounter()
-{
-  const t = setInterval(function() {
-    if(window.goatcounter && window.goatcounter.count) {
-      document.querySelectorAll('a, button').forEach(el =>
-        el.id && el.addEventListener('click', function() {
-          window.goatcounter.count({
-            path: el.id,
-            event: true,
-          });
-        })
-      );
-      clearInterval(t);
-    }
-  }, 500);
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
-})();
-</script>
+html {
+  scroll-behavior: smooth;
+  font-size: 18px;
+}
 
-  </body>
+body {
+  margin: 0;
+  font-family: "Lato", sans-serif;
+  color: var(--white);
+  background: linear-gradient(180deg, var(--violet-bright) 0%, var(--violet) 45%, var(--violet-deep) 100%);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+#intro > *,
+main > section {
+  max-width: var(--max-width);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+#intro {
+  padding: 4rem 1.25rem 2.5rem;
+  text-align: center;
+}
+
+#intro h1 {
+  margin: 0 auto;
+  text-align: center;
+  font-size: min(5.5rem, 15vw);
+  font-weight: bold;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--white);
+  text-shadow: 0 0 32px rgba(255, 255, 255, 0.85);
+}
+
+#intro h2 {
+  margin: 1.5rem auto 0;
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--gold-soft);
+}
+
+#intro p {
+  margin: 1.2rem auto 0;
+  color: var(--white);
+  font-size: 1.26rem;
+}
+
+#intro p strong {
+  color: var(--white);
+  font-weight: bold;
+}
+
+#intro em {
+  font-style: normal;
+  font-weight: bold;
+  color: var(--gold-soft);
+  text-decoration: none;
+}
+
+#intro nav {
+  margin: 2rem auto;
+}
+
+#intro nav a {
+  width: 100%;
+}
+
+a.button, a.primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.7rem 1.65rem;
+  border: none;
+  border-radius: 9999px;
+  font-size: 1.0rem;
+  font-weight: bold;
+  text-decoration: none;
+  background-color: var(--white);
+  color: var(--secondary-button);
+  box-shadow: 0 6px 18px rgba(30, 27, 75, 0.22);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+
+a.primary-button {
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-warm) 100%);
+  color: var(--primary-button);
+}
+
+a.button:hover, a.primary-button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+}
+
+a.primary-button:hover {
+  box-shadow: 0 12px 28px rgba(255, 213, 0, 0.45);
+}
+
+#intro figure {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 2.5rem auto 0;
+  border: none;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 18px 42px rgba(30, 27, 75, 0.35);
+}
+
+#intro figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+main {
+  padding: 0 1.25rem;
+}
+
+main > section {
+  padding: 3rem 0;
+}
+
+section h2 {
+  margin: 0 0 2rem;
+  text-align: center;
+  font-size: 1.8rem;
+  font-weight: bold;
+  letter-spacing: -0.02em;
+  color: var(--white);
+}
+
+section > div {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+article {
+  padding: 1.75rem;
+  border: none;
+  border-radius: var(--radius);
+  background-color: var(--card-bg);
+  color: var(--white);
+  box-shadow: 0 14px 32px rgba(30, 27, 75, 0.22);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+article:hover {
+  transform: scale(1.02);
+}
+
+#next-steps article {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+#next-steps article a {
+  margin-top: 0.5rem;
+  padding-top: 0.7rem;
+}
+
+article h3 {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: bold;
+  color: var(--white);
+}
+
+article p {
+  margin: 0.5rem 0 0;
+  color: var(--white);
+  font-size: 1rem;
+}
+
+#about {
+  text-align: center;
+  padding-bottom: 4.5rem;
+  background-image: url(img/site-footer.png);
+  background-size: 70%;
+  background-repeat: no-repeat;
+  background-position: 50% 100%;
+}
+
+#about p {
+  max-width: 40rem;
+  margin: 0 auto 1.75rem;
+  color: var(--white);
+  font-size: 1.1rem;
+}
+
+#about p a {
+  color: var(--gold);
+  font-weight: bold;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 213, 0, 0.6);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  margin-top: 1.75rem;
+}
+
+#about p a:hover {
+  color: var(--gold-soft);
+}
+
+.reveal, .reveal-left, .reveal-right {
+  opacity: 1;
+  transition: transform 0.5s ease-out, opacity 0.5s ease-out;
+}
+
+.reveal.unrevealed {
+  opacity: 0;
+  transform: translateY(2rem);
+}
+
+.reveal-left.unrevealed {
+  opacity: 0;
+  transform: translateX(-5rem);
+}
+
+.reveal-right.unrevealed {
+  opacity: 0;
+  transform: translateX(5rem);
+}
+
+@media (min-width: 540px) {
+  #intro nav a {
+    width: auto;
+  }
+}
+
+@media (min-width: 700px) {
+  #intro {
+    padding: 3.5rem 1.5rem 3.5rem;
+  }
+
+  main > section {
+    padding: 4rem 0;
+  }
+
+  section > div {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+}
+  </style>
+</head>
+<body>
+
+<header id="intro">
+  <h1>encant<em>ar</em>.js</h1>
+  <h2>Create AR for the browser. Self-host. No app store.</h2>
+  <p>Just scan a QR code and you're instantly in. Run on <em>any</em> device.</p>
+  <nav>
+    <a href="#why" class="primary-button">Get started</a>
+  </nav>
+  <figure>
+    <a href="img/site-poster.webp" target="_blank">
+      <img src="img/site-poster.webp" alt="Augmented Reality demo poster with QR code">
+    </a>
+  </figure>
+</header>
+
+<main>
+
+  <section id="why">
+    <h2>Why encantar.js</h2>
+    <div>
+      <article>
+        <h3>WebAR on any device</h3>
+        <p>Run WebAR on iOS, Android, and even Desktops! No need for native AR support / WebXR. No app installs or experimental browser flags &mdash; just standard web.</p>
+      </article>
+      <article>
+        <h3>Self-hosted &amp; open source</h3>
+        <p>Your WebAR project is just a static website that you can host anywhere, with no lock-in or gatekeeping. Open source puts you in control.</p>
+      </article>
+      <article>
+        <h3>Blazing fast Augmented Reality</h3>
+        <p>encantar.js delivers 60 FPS lightweight WebAR thanks to a powerful combination of GPU acceleration, WebAssembly, and mathemagical wizardry.</p>
+      </article>
+      <article>
+        <h3>Bring your tools</h3>
+        <p>Choose your preferred 3D framework or library. Official integrations exist for A-Frame, Babylon.js, PlayCanvas, and Three.js.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="next-steps">
+    <h2>What to do next</h2>
+    <div>
+      <article>
+        <h3>Start with No Code</h3>
+        <p>Get started by visually editing the AR Starter Kit. Customize a working WebAR project in minutes, with no coding required.</p>
+        <a href="/api/integration-playcanvas" class="primary-button">Quick start</a>
+      </article>
+      <article>
+        <h3>Bring images to life</h3>
+        <p>Create enchanted posters, flyers, books, murals, business cards, and more with Image Tracking and in your preferred 3D engine.</p>
+        <a href="/demos" class="primary-button">Try the demos</a>
+      </article>
+      <article>
+        <h3>Learn WebAR</h3>
+        <p>Dive into the technical aspects of Augmented Reality for the web. Learn the magical recipes and formulae with a step-by-step guide.</p>
+        <a href="/tutorial" class="button">Read the tutorial</a>
+      </article>
+      <article>
+        <h3>Browse the source code</h3>
+        <p>encantar.js is open source software. It makes WebAR technology accessible to everyone, regardless of background or budget.</p>
+        <a href="https://github.com/alemart/encantar-js" target="_blank" class="button">View on GitHub</a>
+      </article>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2>About</h2>
+    <p>encantar.js is created by <a href="https://github.com/alemart" target="_blank">Alexandre Martins</a>, a software engineer from Brazil. It's based on <a href="https://github.com/alemart/speedy-vision" target="_blank">speedy-vision</a>, a computer vision library created by the same author.</p>
+    <a href="/contact" class="button">Get in touch</a>
+  </section>
+
+</main>
+
+</body>
 </html>
