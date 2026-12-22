@@ -2,7 +2,7 @@ site_name: "encantar.js: GPU-accelerated Augmented Reality library for the web"
 site_url: https://encantar.dev
 site_author: Alexandre Martins
 site_description: encantar.js is a high performance and open source Augmented Reality framework for creating WebAR experiences.
-copyright: Copyright &copy; 2022 - present Alexandre Martins
+copyright: Copyright &copy; 2022-2026 Alexandre Martins
 
 repo_name: alemart/encantar-js
 repo_url: https://github.com/alemart/encantar-js
@@ -61,18 +61,10 @@ dev_addr: 127.0.0.1:8008
 
 nav:
   - 'Home': 'index.md'
-  - 'Try encantar.js':
+  - 'Try WebAR':
     - 'Demos': 'demos.md'
     - 'Download': 'download.md'
-  - 'Add-Ons':
-    - 'Add-Ons': 'addons/index.md'
-    - 'AR Button': 'addons/ar-button.md'
-    - 'AR Clickable': 'addons/ar-clickable.md'
-    - 'Video Player': 'addons/ar-video-player.md'
-    - 'Take Photos': 'addons/ar-snapshot-button.md'
-    - 'Asset Manager': 'addons/asset-manager.md'
-    - 'More Add-Ons': 'addons/more-addons.md'
-  - 'Learn WebAR':
+  - 'Tutorial':
     - 'Introduction': 'tutorial/index.md'
     - 'Concepts': 'tutorial/concepts.md'
     - 'Set up a web server': 'tutorial/set-up-a-web-server.md'
@@ -139,7 +131,15 @@ nav:
       - 'SpeedySize': 'api/speedy-size.md'
       - 'SpeedyMatrix': 'api/speedy-matrix.md'
       - 'SpeedyPromise': 'api/speedy-promise.md'
-  - 'Get support':
+  - 'Add-Ons':
+    - 'Add-Ons': 'addons/index.md'
+    - 'AR Button': 'addons/ar-button.md'
+    - 'AR Clickable': 'addons/ar-clickable.md'
+    - 'Video Player': 'addons/ar-video-player.md'
+    - 'Take Photos': 'addons/ar-snapshot-button.md'
+    - 'Asset Manager': 'addons/asset-manager.md'
+    - 'More Add-Ons': 'addons/more-addons.md'
+  - 'Help':
     - 'Support & consulting': 'contact.md'
     - 'FAQ': 'faq.md'
     - 'Guidelines for Images': 'guidelines-for-images.md'
