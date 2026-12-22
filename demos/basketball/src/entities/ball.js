@@ -20,7 +20,7 @@ const THREE_POINT_THRESHOLD = 5.5;
 const SHOOT_ANGLE = Math.PI / 4;
 
 /** Shoot sensitivity multiplier (y and z axes) */
-const SHOOT_SENSITIVITY = 1.35;
+const SHOOT_SENSITIVITY = 1.0;
 
 /** Shoot sensitivity multiplier (x-axis) */
 const SHOOT_HORIZONTAL_SENSITIVITY = 0.5;
