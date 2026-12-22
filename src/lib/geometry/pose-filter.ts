@@ -34,13 +34,13 @@ const SAMPLING_RATE = 60;
 const POSITION_MINCUTOFF = 1.0;
 
 /** Beta parameter for the position - adjust to reduce lag */
-const POSITION_BETA = 1.2; // 0.8;
+const POSITION_BETA = 1.2;
 
 /** Minimum cutoff frequency for the orientation - adjust to reduce jitter */
-const ORIENTATION_MINCUTOFF = 0.25; //0.5;
+const ORIENTATION_MINCUTOFF = 0.05;
 
 /** Beta parameter for the orientation - adjust to reduce lag */
-const ORIENTATION_BETA = (180 / Math.PI) * 0.03; //0.05;
+const ORIENTATION_BETA = (180 / Math.PI) * 0.0125;
 
 
 
