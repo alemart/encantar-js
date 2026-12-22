@@ -32,15 +32,22 @@ import { PoseFilter } from './pose-filter';
 import { NumericalError } from '../utils/errors';
 
 /**
- * A guess of the horizontal field-of-view of a typical main camera, in degrees
+ * A guess of the horizontal field-of-view of a typical main camera of a phone,
+ * in degrees
  *
- * Video stabilization crops the frame and reduces the FOV; the actual HFOV of main
- * cameras of typical phones may be around 73.7deg (24mm full-frame equivalent)
+ * The closer this parameter matches the actual value, the better the estimated
+ * pose. At the time of this writing, we're unable to query this parameter via
+ * WebRTC. Depending on the type of camera (main, ultra-wide, selfie), this will
+ * vary wildly. The HFOV may be completely unavailable as well, such as when
+ * using pre-recorded videos as input (no metadata?)
+ *
+ * Video stabilization crops the frame and reduces the FOV; the actual HFOV of
+ * main cameras of typical phones may be around 73.7deg (24mm full-frame equivalent)
  *
  * Legacy iOS cameras: https://developer.apple.com/library/archive/documentation/DeviceInformation/Reference/iOSDeviceCompatibility/Cameras/Cameras.html
  * FOV table: https://www.photonstophotos.net/GeneralTopics/Lenses/Field_of_View_Values_for_Common_Focal_Lengths.htm
  */
-const HFOV_GUESS = 60;
+const HFOV_GUESS = 70; //60;
 
 /** The default scale of the image plane. The scale affects the focal length */
 const DEFAULT_SCALE = 2; // the length of the [-1,+1] interval
@@ -66,7 +73,7 @@ const U0 = 6;
 /** Index of the vertical position of the principal point in the camera intrinsics matrix */
 const V0 = 7;
 
-/** Number of iterations used to refine the estimated pose */
+/** Maximum number of iterations used to refine the estimated pose */
 const POSE_REFINEMENT_ITERATIONS = 30;
 
 /** Maximum number of iterations used when refining the translation vector */
@@ -495,6 +502,7 @@ export class CameraModel
         t[0] = scale * h13;
         t[1] = scale * h23;
         t[2] = scale * h33;
+        //t = this._refineTranslation(normalizedHomography, r, t);
 
         // done!
         return Speedy.Matrix(3, 3, r.concat(t));
@@ -881,6 +889,12 @@ export class CameraModel
             residual.setToSync(residual.times(rt.inverse()));
             //console.log("rt",rt.toString());
             //console.log("residual",residual.toString());
+            if(this._isIdentityMatrix(rt)) {
+                // the less iterations, the greater the likelihood of a better pose
+                // the better the intrinsics, the better the pose
+                //console.log("stop pose refinement at iteration #", k+1);
+                break;
+            }
         }
         //console.log('-----------');
 
@@ -895,5 +909,28 @@ export class CameraModel
 
         // done!
         return Speedy.Matrix(3, 4, r.concat(t));
+    }
+
+    /**
+     * Check if the input is the identity matrix
+     * @param matrix
+     * @returns whether or not matrix == I
+     */
+    private _isIdentityMatrix(matrix: SpeedyMatrix, tolerance: number = EPSILON): boolean
+    {
+        const r = matrix.rows;
+
+        if(r != matrix.columns)
+            return false;
+
+        const m = matrix.read(), r1 = r+1;
+        for(let i = r*r - 1; i >= 0; i--) {
+            const observed = m[i];
+            const expected = +(i % r1 == 0);
+            if(Math.abs(observed - expected) > tolerance)
+                return false;
+        }
+
+        return true;
     }
 }
