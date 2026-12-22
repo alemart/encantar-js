@@ -25,6 +25,8 @@ Get started by forking the AR Starter Kit in the PlayCanvas Editor. Just set the
 
 Using encantar.js in the PlayCanvas Editor is a great choice for creating WebAR content. The Editor is an excellent collaborative visual authoring tool. If you've ever used Unity, you'll find it familiar. Using the Editor is optional: it's also possible to work [solely with code](/demos/hello-playcanvas/poster.html){ ._blank }, though doing so is out of the scope of this tutorial. The PlayCanvas Editor makes WebAR authoring easy to both beginners and experienced developers, and it's the focus of this tutorial.
 
+[![PlayCanvas Editor](../img/playcanvas-editor.webp)](../img/playcanvas-editor.webp){ ._blank }
+
 ### Configure the Editor
 
 First of all, [enter the PlayCanvas Editor](https://playcanvas.com/editor){ ._blank } and create a new **Empty Project** (WebXR is **not** required). Once you do, follow these steps:
