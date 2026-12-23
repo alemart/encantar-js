@@ -5,7 +5,7 @@
  * https://github.com/alemart/encantar-js
  *
  * @license GPL-3.0-or-later
- * Date: 2026-12-22T20:16:43.420Z
+ * Date: 2026-12-23T00:42:35.007Z
 */
 var AR = (() => {
   var __create = Object.create;
@@ -13123,7 +13123,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
   var init_metadata = __esm({
     "src/lib/utils/metadata.ts"() {
       "use strict";
-      AR_FLAGS = true ? Number(0) : 0;
+      AR_FLAGS = true ? Number(1) : 0;
       AR_VERSION = true ? String("0.5.1") : "0.0.0-unknown";
       AR_WEBSITE = true ? String("https://github.com/alemart/encantar-js") : "https://github.com/alemart/encantar-js";
     }

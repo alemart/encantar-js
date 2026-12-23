@@ -5,7 +5,7 @@
  * https://github.com/alemart/encantar-js
  *
  * @license GPL-3.0-or-later
- * Date: 2026-12-22T20:16:44.083Z
+ * Date: 2026-12-23T00:42:35.766Z
 */
 var __create = Object.create;
 var __defProp = Object.defineProperty;
@@ -13110,7 +13110,7 @@ function parseHeight(resolution) {
 }
 
 // src/lib/utils/metadata.ts
-var AR_FLAGS = true ? Number(0) : 0;
+var AR_FLAGS = true ? Number(1) : 0;
 var AR_VERSION = true ? String("0.5.1") : "0.0.0-unknown";
 var AR_WEBSITE = true ? String("https://github.com/alemart/encantar-js") : "https://github.com/alemart/encantar-js";
 
