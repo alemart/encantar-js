@@ -1,5 +1,15 @@
 # Release notes
 
+## 0.5.1 - December 22nd, 2026
+
+* Added PlayCanvas integration
+* Implemented the One Euro Filter for quaternions, vectors, and scalars
+* Improved the pose filter
+* Added an option to associate target images to the XZ plane
+* Created a new landing page
+* Wrote a PlayCanvas tutorial
+* Made assorted changes and additions
+
 ## 0.5.0 - June 11th, 2026
 
 * Relicensed the core library and the plugins to the GPL
