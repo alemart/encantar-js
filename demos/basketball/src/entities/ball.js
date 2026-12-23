@@ -14,7 +14,7 @@ import { GameEvent } from '../core/events.js';
 const BALL_RADIUS = 0.27;
 
 /** Minimum distance for scoring 3 points */
-const THREE_POINT_THRESHOLD = 5.5;
+const THREE_POINT_THRESHOLD = 4.0;
 
 /** Shoot angle */
 const SHOOT_ANGLE = Math.PI / 4;
