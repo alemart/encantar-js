@@ -1,11 +1,11 @@
 /*!
- * encantar.js Hobby Edition version 0.5.1
+ * encantar.js Hobby Edition version 0.5.2-wip
  * GPU-accelerated Augmented Reality library for the web
  * Copyright 2022-2026 Alexandre Martins <alemartf at gmail.com>
  * https://github.com/alemart/encantar-js
  *
  * @license GPL-3.0-or-later
- * Date: 2026-12-23T00:42:35.766Z
+ * Date: 2026-12-24T01:56:34.204Z
 */
 var __create = Object.create;
 var __defProp = Object.defineProperty;
@@ -13110,8 +13110,8 @@ function parseHeight(resolution) {
 }
 
 // src/lib/utils/metadata.ts
-var AR_FLAGS = true ? Number(1) : 0;
-var AR_VERSION = true ? String("0.5.1") : "0.0.0-unknown";
+var AR_FLAGS = true ? Number(0) : 0;
+var AR_VERSION = true ? String("0.5.2-wip") : "0.0.0-unknown";
 var AR_WEBSITE = true ? String("https://github.com/alemart/encantar-js") : "https://github.com/alemart/encantar-js";
 
 // src/lib/utils/utils.ts
